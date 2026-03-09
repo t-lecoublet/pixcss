@@ -1,0 +1,22 @@
+
+@layer components {
+  .details {
+    @apply border border-gray-200 rounded-lg overflow-hidden;
+  }
+
+  .details-summary {
+    @apply px-4 py-3 bg-gray-50 cursor-pointer flex items-center justify-between;
+  }
+
+  .details-summary:hover {
+    @apply bg-gray-100;
+  }
+
+  .details-content {
+    @apply px-4 py-3 border-t border-gray-200;
+  }
+
+  details[open] .details-chevron {
+    @apply rotate-180;
+  }
+}

@@ -1,0 +1,22 @@
+
+@layer components {
+  .border-3d {
+    @apply border-t-2 border-r-2 border-b-2 border-l-2;
+  }
+
+  .border-3d-light {
+    border-top-color: rgba(255, 255, 255, 0.3);
+    border-left-color: rgba(255, 255, 255, 0.3);
+    border-right-color: rgba(0, 0, 0, 0.3);
+    border-bottom-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .border-inset {
+    @apply shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)];
+  }
+}
+
+@utility border-color-* {
+  --pix-border-color: #{value};
+  border-color: var(--pix-border-color);
+}

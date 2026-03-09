@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@import "./library/src/components/button.css";
+@import "./library/src/components/input.css";
+@import "./library/src/components/card.css";
+@import "./library/src/components/toggle.css";
+@import "./library/src/components/tooltip.css";
+@import "./library/src/components/notif.css";
+@import "./library/src/components/details.css";
+@import "./library/src/components/drawer.css";
+@import "./library/src/components/border.css";
+@import "./library/src/components/code.css";
+@import "./library/src/components/container.css";
+
+@theme {
+  --font-sans: "Noto Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,28 @@
+@theme {
+  --pix-btn-bg: var(--pix-btn-value, var(--color-gray-500));
+  --pix-btn-top: color-mix(in oklch, var(--pix-btn-value, var(--color-gray-500)), white 80%);
+  --pix-btn-right: color-mix(in oklch, var(--pix-btn-value, var(--color-gray-500)), white 50%);
+  --pix-btn-bottom: color-mix(in oklch, var(--pix-btn-value, var(--color-gray-500)), black 45%);
+  --pix-btn-left: color-mix(in oklch, var(--pix-btn-value, var(--color-gray-500)), black 25%);
+  --pix-btn-hover: color-mix(in oklch, var(--pix-btn-value, var(--color-gray-500)), black 8%);
+}
+
+@layer components {
+  .btn {
+    @apply select-none cursor-pointer text-white uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base h-12 px-6 py-0;
+    text-decoration: none;
+    pointer-events: all;
+    font-family: Noto Sans, sans-serif;
+    background-color: var(--pix-btn-bg);
+    align-items: center;
+    transition: transform 0.2s, background-color 0.2s;
+    border-top: 3px solid var(--pix-btn-top);
+    border-right: 3px solid var(--pix-btn-right);
+    border-bottom: 3px solid var(--pix-btn-bottom);
+    border-left: 3px solid var(--pix-btn-left);
+  }
+}
+
+@utility btn-* {
+  --pix-btn-value: --value(--color);
+}

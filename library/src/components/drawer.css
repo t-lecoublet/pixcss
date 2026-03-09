@@ -1,0 +1,43 @@
+
+@layer components {
+  .drawer {
+    @apply fixed inset-y-0 left-0 w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 z-40;
+  }
+
+  .drawer.drawer-open {
+    @apply translate-x-0;
+  }
+
+  .drawer-right {
+    @apply left-auto right-0 translate-x-full;
+  }
+
+  .drawer-right.drawer-open {
+    @apply translate-x-0;
+  }
+
+  .drawer-overlay {
+    @apply fixed inset-0 bg-black/50 opacity-0 invisible transition-opacity duration-300 z-30;
+  }
+
+  .drawer-overlay.drawer-open {
+    @apply opacity-100 visible;
+  }
+
+  .drawer-header {
+    @apply px-4 py-3 border-b border-gray-200;
+  }
+
+  .drawer-body {
+    @apply px-4 py-3;
+  }
+
+  .drawer-footer {
+    @apply px-4 py-3 border-t border-gray-200 absolute bottom-0 w-full;
+  }
+}
+
+@utility drawer-* {
+  --pix-drawer-bg: #{value};
+  background-color: var(--pix-drawer-bg);
+}

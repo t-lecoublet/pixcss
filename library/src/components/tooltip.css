@@ -1,0 +1,45 @@
+
+@layer components {
+  .tooltip {
+    @apply relative inline-block;
+  }
+
+  .tooltip-content {
+    @apply absolute z-50 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg shadow-lg;
+    @apply opacity-0 invisible transition-opacity duration-200;
+  }
+
+  .tooltip:hover .tooltip-content {
+    @apply opacity-100 visible;
+  }
+
+  .tooltip-top .tooltip-content {
+    @apply bottom-full left-1/2 -translate-x-1/2 mb-2;
+  }
+
+  .tooltip-bottom .tooltip-content {
+    @apply top-full left-1/2 -translate-x-1/2 mt-2;
+  }
+
+  .tooltip-left .tooltip-content {
+    @apply right-full top-1/2 -translate-y-1/2 mr-2;
+  }
+
+  .tooltip-right .tooltip-content {
+    @apply left-full top-1/2 -translate-y-1/2 ml-2;
+  }
+}
+
+@utility tooltip-border-* {
+  --pix-tooltip-border: #{value};
+}
+
+@utility tooltip-bg-* {
+  --pix-tooltip-bg: #{value};
+  background-color: var(--pix-tooltip-bg);
+}
+
+@utility tooltip-text-* {
+  --pix-tooltip-text: #{value};
+  color: var(--pix-tooltip-text);
+}
