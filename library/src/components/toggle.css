@@ -1,0 +1,52 @@
+
+@layer components {
+  .toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full transition-colors;
+    background-color: #808080;
+  }
+
+  .toggle.toggle-checked {
+    background-color: #3b82f6;
+  }
+
+  .toggle-knob {
+    @apply inline-block h-4 w-4 transform rounded-full bg-white transition-transform;
+  }
+
+  .toggle.toggle-checked .toggle-knob {
+    @apply translate-x-6;
+  }
+
+  .toggle:not(.toggle-checked) .toggle-knob {
+    @apply translate-x-1;
+  }
+
+  .toggle-xs {
+    @apply h-4 w-8;
+  }
+
+  .toggle-xs .toggle-knob {
+    @apply h-3 w-3;
+  }
+
+  .toggle-xs.toggle-checked .toggle-knob {
+    @apply translate-x-4;
+  }
+
+  .toggle-lg {
+    @apply h-8 w-14;
+  }
+
+  .toggle-lg .toggle-knob {
+    @apply h-6 w-6;
+  }
+
+  .toggle-lg.toggle-checked .toggle-knob {
+    @apply translate-x-7;
+  }
+}
+
+@utility toggle-* {
+  --pix-toggle-bg: #{value};
+  background-color: var(--pix-toggle-bg);
+}

@@ -1,0 +1,15 @@
+@import "./src/components/button.css";
+@import "./src/components/input.css";
+@import "./src/components/card.css";
+@import "./src/components/toggle.css";
+@import "./src/components/tooltip.css";
+@import "./src/components/notif.css";
+@import "./src/components/details.css";
+@import "./src/components/drawer.css";
+@import "./src/components/border.css";
+@import "./src/components/code.css";
+@import "./src/components/container.css";
+
+@theme {
+  --font-pix: "Noto Sans", sans-serif;
+}

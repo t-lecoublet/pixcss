@@ -1,0 +1,27 @@
+
+@layer components {
+  .notif {
+    @apply px-4 py-3 rounded-lg flex items-start gap-3;
+  }
+
+  .notif-info {
+    @apply bg-blue-50 text-blue-800 border-l-4 border-blue-500;
+  }
+
+  .notif-success {
+    @apply bg-green-50 text-green-800 border-l-4 border-green-500;
+  }
+
+  .notif-warning {
+    @apply bg-yellow-50 text-yellow-800 border-l-4 border-yellow-500;
+  }
+
+  .notif-error {
+    @apply bg-red-50 text-red-800 border-l-4 border-red-500;
+  }
+}
+
+@utility notif-* {
+  --pix-notif-bg: #{value};
+  background-color: var(--pix-notif-bg);
+}

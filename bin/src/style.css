@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "pixcss";
+
+@theme {
+  --font-sans: "Noto Sans", sans-serif;
+}
