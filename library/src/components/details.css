@@ -1,22 +1,27 @@
-
 @layer components {
-  .details {
-    @apply border border-gray-200 rounded-lg overflow-hidden;
-  }
+  details {
+    @apply relative w-full px-2;
 
-  .details-summary {
-    @apply px-4 py-3 bg-gray-50 cursor-pointer flex items-center justify-between;
-  }
+    & > summary {
+      @apply relative list-none uppercase font-bold mb-3 select-none;
 
-  .details-summary:hover {
-    @apply bg-gray-100;
-  }
+      &::-webkit-details-marker {
+        @apply hidden;
+      }
 
-  .details-content {
-    @apply px-4 py-3 border-t border-gray-200;
-  }
+      &::marker {
+        @apply hidden;
+      }
 
-  details[open] .details-chevron {
-    @apply rotate-180;
+      &::after {
+        content: '';
+        clip-path: polygon(0% 0%, 0% 25%, 14.286% 25%, 14.286% 50%, 28.572% 50%, 28.572% 75%, 42.858% 75%, 42.858% 100%, 57.142% 100%, 57.142% 75%, 71.428% 75%, 71.428% 50%, 85.714% 50%, 85.714% 25%, 100% 25%, 100% 0%, 85.714% 0%, 85.714% 25%, 71.428% 25%, 71.428% 50%, 57.142% 50%, 57.142% 75%, 42.858% 75%, 42.858% 50%, 28.572% 50%, 28.572% 25%, 14.286% 25%, 14.286% 0%);
+        @apply block h-2 absolute right-0 bg-black top-[calc(50%-0.25rem)] aspect-[14/8];
+      }
+    }
+
+    &[open] > summary::after {
+      @apply rotate-180;
+    }
   }
 }

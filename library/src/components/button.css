@@ -14,9 +14,122 @@
     border-bottom: 3px solid color-mix(in oklch, var(--pix-btn-value), black 45%);
     border-left: 3px solid color-mix(in oklch, var(--pix-btn-value), black 25%);
 
+    &:active {
+      transform: scale(0.95);
+    }
+
     &:hover {
       background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
     }
+
+    &.btn-outline {
+      @apply bg-transparent;
+      outline: 3px solid var(--pix-btn-value);
+      outline-offset: -3px;
+      color: var(--pix-btn-value);
+      fill: var(--pix-btn-value);
+
+      &:hover, &:hover * {
+        background-color: var(--pix-btn-value);
+        @apply text-white;
+        fill: currentColor;
+      }
+
+      & path {
+        fill: var(--pix-btn-value);
+        @apply stroke-2;
+      }
+    }
+
+    &.corner-void {
+      @apply h-[calc(3rem-6px)] mt-[3px] mx-[3px];
+    }
+
+    &.corner-round {
+      @apply h-[calc(3rem-12px)] mt-[6px];
+      transform-style: preserve-3d;
+
+      &::after {
+        transition: background-color 0.2s;
+      }
+    }
+
+    &.btn-xs {
+      @apply text-xs h-8 px-4 py-0;
+
+      &.corner-void {
+        @apply h-[calc(2rem-6px)] mt-[3px];
+      }
+
+      &.corner-round {
+        @apply h-[calc(2rem-12px)] mt-[6px];
+      }
+    }
+
+    &.btn-sm {
+      @apply text-sm h-10 px-5 py-0;
+
+      &.corner-void {
+        @apply h-[calc(2.5rem-6px)] mt-[3px];
+      }
+
+      &.corner-round {
+        @apply h-[calc(2.5rem-12px)] mt-[6px];
+      }
+    }
+
+    &.btn-md {
+      @apply text-base h-12 px-6 py-0;
+
+      &.corner-void {
+        @apply h-[calc(3rem-6px)] mt-[3px];
+      }
+
+      &.corner-round {
+        @apply h-[calc(3rem-12px)] mt-[6px];
+      }
+    }
+
+    &.btn-lg {
+      @apply text-lg h-14 px-7;
+
+      &.corner-void {
+        @apply h-[calc(3.5rem-6px)] mt-[3px];
+      }
+
+      &.corner-round {
+        @apply h-[calc(3.5rem-12px)] mt-[6px];
+      }
+    }
+
+    &.btn-square {
+      @apply aspect-square p-0 inline-flex justify-center items-center;
+
+      &.corner-round {
+        aspect-ratio: auto;
+        @apply w-12;
+      }
+
+      &.btn-xs.corner-round {
+        @apply w-8;
+      }
+
+      &.btn-sm.corner-round {
+        @apply w-10;
+      }
+
+      &.btn-lg.corner-round {
+        @apply w-14;
+      }
+    }
+  }
+
+  .items-center > .btn.corner-void {
+    margin-top: 0;
+  }
+
+  .items-center > .btn.corner-round {
+    margin-top: 0;
   }
 }
 

@@ -1,18 +1,9 @@
-
 @layer components {
+  .container-component {
+    @apply relative w-full;
+  }
+
   .container-pix {
-    @apply mx-auto px-4 max-w-7xl;
-  }
-
-  .container-pix-sm {
-    @apply mx-auto px-4 max-w-3xl;
-  }
-
-  .container-pix-lg {
-    @apply mx-auto px-4 max-w-5xl;
-  }
-
-  .container-pix-fluid {
-    @apply mx-auto px-4 w-full;
+    @apply mx-auto px-4 w-full max-w-7xl;
   }
 }

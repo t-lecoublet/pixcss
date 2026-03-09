@@ -1,22 +1,32 @@
-
 @layer components {
-  .border-3d {
-    @apply border-t-2 border-r-2 border-b-2 border-l-2;
+  .corner-full {
+    border-radius: 9999px;
   }
 
-  .border-3d-light {
-    border-top-color: rgba(255, 255, 255, 0.3);
-    border-left-color: rgba(255, 255, 255, 0.3);
-    border-right-color: rgba(0, 0, 0, 0.3);
-    border-bottom-color: rgba(0, 0, 0, 0.3);
+  .corner-void {
+    clip-path: polygon(
+      3px 0%, calc(100% - 3px) 0%,
+      100% 3px, 100% calc(100% - 3px),
+      calc(100% - 3px) 100%, 3px 100%,
+      0% calc(100% - 3px), 0% 3px
+    );
   }
 
-  .border-inset {
-    @apply shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)];
+  .corner-round {
+    border-radius: 6px;
   }
-}
 
-@utility border-color-* {
-  --pix-border-color: #{value};
-  border-color: var(--pix-border-color);
+  .corner-x {
+    border-top-left-radius: 9999px;
+    border-bottom-left-radius: 9999px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .corner-y {
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
 }
