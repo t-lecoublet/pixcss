@@ -1,146 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIXCSS Playground</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-</head>
-<body>
-  <div id="app">
-    <div class="container-pix py-12">
-      <h1 class="text-4xl font-bold text-gray-900 mb-8">PIXCSS Playground</h1>
-      <p class="text-lg text-gray-600 mb-12">Test your TailwindCSS v4 components</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PIXCSS Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div class="container-pix py-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">PIXCSS Playground</h1>
+        <p class="text-lg text-gray-600 mb-12">
+          Test your TailwindCSS v4 components
+        </p>
 
-      <!-- Buttons -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Buttons</h2>
-        <div class="flex flex-wrap gap-4 mb-4">
-          <button class="btn">Default</button>
-          <button class="btn btn-red-500">Red 500</button>
-          <button class="btn btn-blue-500">Blue 500</button>
-          <button class="btn btn-green-500">Green 500</button>
-          <button class="btn btn-lime-500">Lime 500</button>
-          <button class="btn btn-[#ff00ff]">Custom Magenta</button>
-        </div>
-        <div class="flex flex-wrap gap-4 mb-4">
-          <button class="btn btn-outline">Outline</button>
-          <button class="btn btn-outline btn-red-500">Outline Red</button>
-          <button class="btn btn-outline btn-blue-500">Outline Blue</button>
-        </div>
-        <div class="flex flex-wrap gap-4 mb-4">
-          <button class="btn btn-xs">XS</button>
-          <button class="btn btn-sm">SM</button>
-          <button class="btn btn-md">MD</button>
-          <button class="btn btn-lg">LG</button>
-        </div>
-        <div class="flex flex-wrap gap-4">
-          <button class="btn btn-square btn-red-500">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </button>
-          <button class="btn btn-square btn-blue-500">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v20M2 12h20"/>
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- Inputs -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Inputs</h2>
-        <div class="flex flex-wrap gap-4 mb-4">
-          <input type="text" class="input" placeholder="Default">
-          <input type="text" class="input input-error" placeholder="Error">
-          <input type="text" class="input input-success" placeholder="Success">
-        </div>
-        <div class="flex flex-wrap gap-4">
-          <input type="text" class="input input-xs" placeholder="XS">
-          <input type="text" class="input input-sm" placeholder="SM">
-          <input type="text" class="input input-md" placeholder="MD">
-          <input type="text" class="input input-lg" placeholder="LG">
-        </div>
-      </section>
-
-      <!-- Toggles -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Toggles</h2>
-        <div class="flex flex-wrap gap-4 items-center">
-          <button class="toggle" aria-checked="false">
-            <span class="toggle-knob"></span>
-          </button>
-          <button class="toggle toggle-checked" aria-checked="true">
-            <span class="toggle-knob"></span>
-          </button>
-          <button class="toggle toggle-xs" aria-checked="false">
-            <span class="toggle-knob"></span>
-          </button>
-          <button class="toggle toggle-lg" aria-checked="false">
-            <span class="toggle-knob"></span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Cards -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Cards</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="card">
-            <div class="card-header">
-              <h3 class="text-lg font-semibold">Card Title</h3>
-            </div>
-            <div class="card-body">
-              <p class="text-gray-600">This is a basic card component.</p>
-            </div>
-            <div class="card-footer">
-              <button class="btn btn-sm btn-blue-500">Action</button>
-            </div>
+        <!-- Buttons -->
+        <section class="mb-12">
+          <h2 class="text-2xl font-semibold mb-4">Buttons</h2>
+          <div class="flex flex-wrap gap-4 mb-4">
+            <button class="btn">Default</button>
+            <button class="btn btn-red-800">Red 500</button>
+            <button class="btn btn-blue-500">Blue 500</button>
+            <button class="btn btn-green-500">Green 500</button>
+            <button class="btn btn-lime-500">Lime 500</button>
+            <button class="btn btn-[#ff00ff]">Custom Magenta</button>
           </div>
-          <div class="card card-bordered">
-            <div class="card-header">
-              <h3 class="text-lg font-semibold">Bordered Card</h3>
-            </div>
-            <div class="card-body">
-              <p class="text-gray-600">Card with border instead of shadow.</p>
-            </div>
+          <div class="flex flex-wrap gap-4 mb-4">
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-outline btn-red-500">Outline Red</button>
+            <button class="btn btn-outline btn-blue-500">Outline Blue</button>
           </div>
-        </div>
-      </section>
+          <div class="flex flex-wrap gap-4 mb-4">
+            <button class="btn btn-xs">XS</button>
+            <button class="btn btn-sm">SM</button>
+            <button class="btn btn-md">MD</button>
+            <button class="btn btn-lg">LG</button>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <button class="btn btn-square btn-red-500">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                />
+              </svg>
+            </button>
+            <button class="btn btn-square btn-blue-500">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 2v20M2 12h20" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <button class="btn">basic</button>
+            <button class="btn corner-full">full</button>
+            <button class="btn corner-full">full</button>
+            <button class="btn corner-void">void</button>
+            <button class="btn corner-round">round</button>
+            <button class="btn btn-outline">void</button>
+          </div>
+        </section>
 
-      <!-- Notifications -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Notifications</h2>
-        <div class="flex flex-col gap-4">
-          <div class="notif notif-info">This is an info notification</div>
-          <div class="notif notif-success">This is a success notification</div>
-          <div class="notif notif-warning">This is a warning notification</div>
-          <div class="notif notif-error">This is an error notification</div>
-        </div>
-      </section>
-
-      <!-- Container -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Container</h2>
-        <div class="container-pix bg-gray-100 p-4 rounded-lg">
-          <p class="text-gray-600">Standard container (max-w-7xl)</p>
-        </div>
-      </section>
-
-      <!-- Code -->
-      <section class="mb-12">
-        <h2 class="text-2xl font-semibold mb-4">Code</h2>
-        <div class="code-block mb-4">
-const hello = "world";
-console.log(hello);
-        </div>
-        <p>This is inline <span class="code-inline">code</span> example.</p>
-      </section>
+      </div>
     </div>
-  </div>
-  <script type="module" src="/src/main.js"></script>
-</body>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

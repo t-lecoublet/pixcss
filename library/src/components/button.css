@@ -1,21 +1,44 @@
 @layer components {
   .btn {
     --pix-btn-value: var(--color-gray-500);
+    --pix-border-size: 3px;
 
-    @apply select-none cursor-pointer text-white uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base h-12 px-6 py-0;
-    text-decoration: none;
-    pointer-events: all;
-    font-family: Noto Sans, sans-serif;
+    color: white;
+    fill: currentColor;
+
+    --pix-color-top: color-mix(in oklch, var(--pix-btn-value), white 80%);
+    --pix-color-right: color-mix(in oklch, var(--pix-btn-value), white 50%);
+    --pix-color-bottom: color-mix(in oklch, var(--pix-btn-value), black 45%);
+    --pix-color-left: color-mix(in oklch, var(--pix-btn-value), black 25%);
+
+    @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base h-12 px-6 py-0;
+
     background-color: var(--pix-btn-value);
     align-items: center;
-    transition: transform 0.2s, background-color 0.2s;
-    border-top: 3px solid color-mix(in oklch, var(--pix-btn-value), white 80%);
-    border-right: 3px solid color-mix(in oklch, var(--pix-btn-value), white 50%);
-    border-bottom: 3px solid color-mix(in oklch, var(--pix-btn-value), black 45%);
-    border-left: 3px solid color-mix(in oklch, var(--pix-btn-value), black 25%);
+
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
 
     &:hover {
       background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  @supports (color: oklch(from white calc(1 - round(l, 1)) 0 h)) {
+    .btn {
+      --pix-fg-derived: oklch(
+        from var(--pix-btn-value)
+        calc(1 - round(l, 1))
+        0
+        h
+      );
+
+      color: var(--pix-fg-derived);
     }
   }
 }
