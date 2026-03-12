@@ -3,4 +3,61 @@
 
 @theme {
   --font-sans: "Noto Sans", sans-serif;
+
+  --global-color: oklch(26.659% 0.07527 5.853);
+
+  --pix-color-top: var(--global-color);
+  --pix-color-right: var(--global-color);
+  --pix-color-bottom: var(--global-color);
+  --pix-color-left: var(--global-color);
+  --pix-background-color: var(--global-color);
+
+  --color-primary: oklch(53.44% 0.20434 14.217);
+  --color-primary-content: oklch(0% 0 0);
+}
+
+.container-component {
+
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  min-width: 18rem;
+  max-width: 64rem;
+
+  --color: #42122040;
+  background-color: #f3f3f37e;
+  background-image:
+    linear-gradient(
+      0deg,
+      transparent 24%,
+      var(--color) 25%,
+      var(--color) 26%,
+      transparent 27%,
+      transparent 74%,
+      var(--color) 75%,
+      var(--color) 76%,
+      transparent 77%,
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent 24%,
+      var(--color) 25%,
+      var(--color) 26%,
+      transparent 27%,
+      transparent 74%,
+      var(--color) 75%,
+      var(--color) 76%,
+      transparent 77%,
+      transparent
+    );
+  background-size: 55px 55px;
 }

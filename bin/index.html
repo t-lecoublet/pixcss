@@ -1,83 +1,74 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PIXCSS Playground</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="app">
-      <div class="container-pix py-12">
-        <h1 class="text-4xl font-bold text-gray-900 mb-8">PIXCSS Playground</h1>
-        <p class="text-lg text-gray-600 mb-12">
-          Test your TailwindCSS v4 components
-        </p>
 
-        <!-- Buttons -->
-        <section class="mb-12">
-          <h2 class="text-2xl font-semibold mb-4">Buttons</h2>
-          <div class="flex flex-wrap gap-4 mb-4">
-            <button class="btn">Default</button>
-            <button class="btn btn-red-800">Red 500</button>
-            <button class="btn btn-blue-500">Blue 500</button>
-            <button class="btn btn-green-500">Green 500</button>
-            <button class="btn btn-lime-500">Lime 500</button>
-            <button class="btn btn-[#ff00ff]">Custom Magenta</button>
-          </div>
-          <div class="flex flex-wrap gap-4 mb-4">
-            <button class="btn btn-outline">Outline</button>
-            <button class="btn btn-outline btn-red-800">Outline Red</button>
-            <button class="btn btn-outline btn-blue-500">Outline Blue</button>
-          </div>
-          <div class="flex flex-wrap gap-4 mb-4">
-            <button class="btn btn-xs">XS</button>
-            <button class="btn btn-sm">SM</button>
-            <button class="btn btn-md">MD</button>
-            <button class="btn btn-lg">LG</button>
-          </div>
-          <div class="flex flex-wrap gap-4">
-            <button class="btn btn-square btn-red-500">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
-                />
-              </svg>
-            </button>
-            <button class="btn btn-square btn-blue-500">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M12 2v20M2 12h20" />
-              </svg>
-            </button>
-          </div>
-          <div class="flex flex-wrap gap-4">
-            <button class="btn btn-orange-800">basic</button>
-            <button class="btn corner-full btn-orange-800">full</button>
-            <button class="btn corner-void btn-orange-800">void</button>
-            <button class="btn corner-round btn-orange-800">round</button>
-            <button class="btn btn-outline btn-orange-800">void</button>
-          </div>
-        </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXCSS Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
 
-      </div>
+<body>
+  <div id="app">
+    <div class="container-pix py-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-8">PIXCSS Playground</h1>
+
+      <!-- Buttons -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold mb-4">Buttons</h2>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn">Default</button>
+          <button class="btn btn-red-800">Red 500</button>
+          <button class="btn btn-[#ff00ff]">Custom Magenta</button>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-outline btn-blue-500">Outline Blue</button>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn btn-xs">XS</button>
+          <button class="btn btn-sm">SM</button>
+          <button class="btn btn-md">MD</button>
+          <button class="btn btn-lg">LG</button>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn btn-square btn-red-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </button>
+          <button class="btn btn-square btn-blue-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <button class="btn btn-orange-800">basic</button>
+          <button class="btn corner-full btn-orange-800">full</button>
+          <button class="btn corner-void btn-orange-800">void</button>
+          <button class="btn corner-round btn-orange-800">round</button>
+          <button class="btn btn-outline btn-orange-800">void</button>
+        </div>
+      </section>
+
     </div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+
+    <div
+      class="container-component corner-void">
+      <button class="btn btn-lg btn-primary corner-full">Large</button>
+      <button class="btn btn-md corner-full">Medium</button>
+      <button class="btn btn-sm corner-full">Small</button>
+      <button class="btn btn-xs corner-full">Tiny</button>
+    </div>
+
+
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
