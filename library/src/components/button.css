@@ -1,7 +1,6 @@
 @layer components {
   .btn {
-    --pix-btn-value: var(--color-gray-500);
-    --pix-border-size: 3px;
+    --pix-btn-value: var(--color-gray-600);
 
     color: white;
     fill: currentColor;
@@ -11,14 +10,19 @@
     --pix-color-bottom: color-mix(in oklch, var(--pix-btn-value), black 45%);
     --pix-color-left: color-mix(in oklch, var(--pix-btn-value), black 25%);
 
-    @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base h-12 px-6 py-0;
+    @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base;
+
+    --pix-btn-base-height: 3rem;
+    padding: 0 calc(var(--pix-btn-base-height) / 2);
+    height: var(--pix-btn-base-height);
 
     background-color: var(--pix-btn-value);
     align-items: center;
 
+    --pix-btn-transition-duration: 0.2s;
     transition:
-      transform 0.2s,
-      background-color 0.2s;
+      transform var(--pix-btn-transition-duration),
+      background-color var(--pix-btn-transition-duration);
 
     &:hover {
       background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
@@ -27,7 +31,71 @@
     &:active {
       transform: scale(0.95);
     }
+
+
+    &.btn-outline {
+      background-color: transparent;
+      outline: var(--pix-border-size) solid var(--pix-btn-value);
+      outline-offset: calc(-1 * var(--pix-border-size));
+      fill: currentColor;
+
+      &:hover,
+      &:hover * {
+        background-color: var(--pix-btn-value);
+        fill: currentColor;
+      }
+
+      &:not(:hover) {
+        color: var(--pix-btn-value);
+
+      }
+
+      path {
+        fill: var(--pix-btn-value);
+        stroke-width: 2;
+      }
+    }
+
+
+    &.corner-void {
+      height: calc(var(--pix-btn-base-height) - calc(2 * var(--pix-border-size)));
+      margin: var(--pix-border-size);
+    }
+
+    &.corner-round {
+      height: calc(--pix-btn-base-height - calc(4 * var(--pix-border-size)));
+      margin: calc(2 * var(--pix-border-size));
+
+      &::after {
+        transition: background-color var(--pix-btn-transition-duration);
+      }
+    }
+
+    &.btn-xs {
+      @apply text-xs;
+      --pix-btn-base-height: 2rem;
+    }
+
+    &.btn-sm {
+      @apply text-sm;
+      --pix-btn-base-height: 2.5rem;
+    }
+
+    &.btn-md {
+      @apply text-base;
+      --pix-btn-base-height: 3rem;
+    }
+
+    &.btn-lg {
+      @apply text-lg;
+      --pix-btn-base-height: 3.5rem;
+    }
+
   }
+
+  /* .items-center > .btn.corner-void, .items-center > .btn.corner-round {
+    margin-top: 0;
+  } */
 
   @supports (color: oklch(from white calc(1 - round(l, 1)) 0 h)) {
     .btn {

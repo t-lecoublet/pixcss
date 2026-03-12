@@ -1,3 +1,4 @@
+@import "./src/components/theme.css";
 @import "./src/components/button.css";
 @import "./src/components/input.css";
 @import "./src/components/card.css";
