@@ -91,6 +91,14 @@
       --pix-btn-base-height: 3.5rem;
     }
 
+    &.btn-square {
+      padding: 0;
+      display: grid;
+      place-items: center;
+      width: var(--pix-btn-base-height);
+      aspect-ratio: 1 / 1;
+    }
+
   }
 
   /* .items-center > .btn.corner-void, .items-center > .btn.corner-round {
