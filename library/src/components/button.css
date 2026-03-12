@@ -1,8 +1,9 @@
 @layer components {
   .btn {
     --pix-btn-value: var(--color-gray-600);
+    --pix-btn-fg: white;
 
-    color: white;
+    color: var(--pix-btn-fg);
     fill: currentColor;
 
     --pix-color-top: color-mix(in oklch, var(--pix-btn-value), white 80%);
@@ -108,18 +109,17 @@
 
   @supports (color: oklch(from white calc(1 - round(l, 1)) 0 h)) {
     .btn {
-      --pix-fg-derived: oklch(
+      --pix-btn-fg: oklch(
         from var(--pix-btn-value)
         calc(1 - round(l, 1))
         0
         h
       );
-
-      color: var(--pix-fg-derived);
     }
   }
 }
 
 @utility btn-* {
   --pix-btn-value: --value(--color, [color]);
+  --pix-btn-fg: --value(--color-*-content);
 }
