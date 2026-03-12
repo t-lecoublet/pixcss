@@ -1,45 +1,152 @@
-
 @layer components {
   .tooltip {
-    @apply relative inline-block;
-  }
+    --pix-tlp-value: var(--color-gray-600);
+    --pix-tlp-fg: white;
+    --pix-tlp-before-url: url('data:image/svg+xml;utf8,<svg width="1.8521mm" height="1.8604mm" version="1.1" viewBox="0 0 1.8521 1.8604" xmlns="http://www.w3.org/2000/svg"><path id="c" d="m0.52917 0v0.26872h0.79375v-0.26872h-0.52917zm0.79375 0.26872v0.26458h0.26458v-0.26458zm0.26458 0.26458v0.79788h-0.26458v0.26458h0.26458v-0.26252h0.26458v-0.79995zm-0.26458 1.0625h-0.79375v0.26458h0.79375zm-0.79375 0v-0.26458h-0.26458v0.26458zm-0.26458-0.26458v-0.79788h-0.26458v0.79788zm0-0.79788h0.26458v-0.26458h-0.26458z" fill="currentColor" /></svg>');
+    --pix-tlp-after-url: url('data:image/svg+xml;utf8,<svg width=".79375mm" height=".52917mm" version="1.1" viewBox="0 0 .79375 .52917" xmlns="http://www.w3.org/2000/svg"><path d="m0.26458 0.52917v-0.26458h-0.26458v-0.26458h0.79375v0.26458h-0.26458v0.26458z" fill="currentColor"/></svg>');
 
-  .tooltip-content {
-    @apply absolute z-50 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg shadow-lg;
-    @apply opacity-0 invisible transition-opacity duration-200;
-  }
+    position: relative;
+    display: inline-block;
 
-  .tooltip:hover .tooltip-content {
-    @apply opacity-100 visible;
-  }
+    &::before,
+    &::after {
+      all: inherit;
+      position: absolute;
+      visibility: hidden;
+      opacity: 0;
+      transition: all 0.2s ease;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+      color: var(--pix-tlp-fg);
+    }
 
-  .tooltip-top .tooltip-content {
-    @apply bottom-full left-1/2 -translate-x-1/2 mb-2;
-  }
+    &::before {
+      content: attr(tooltip-content);
+      max-width: 30rem;
+      text-align: center;
+      white-space: normal;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      width: max-content;
+      top: auto;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--pix-tlp-fg);
 
-  .tooltip-bottom .tooltip-content {
-    @apply top-full left-1/2 -translate-x-1/2 mt-2;
-  }
+      border-image-slice: 3 3 3 3;
+      border-image-width: 9px 9px 9px 9px;
+      border-image-outset: 0px 0px 0px 0px;
+      border-image-repeat: stretch stretch;
+      border-image-source: var(--pix-tlp-before-url);
+      border-style: solid 1px;
+      background-color: var(--pix-tlp-value);
+      border-radius: 40px;
+    }
 
-  .tooltip-left .tooltip-content {
-    @apply right-full top-1/2 -translate-y-1/2 mr-2;
-  }
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: calc(100%);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 6px;
+      background-image: var(--pix-tlp-after-url);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
 
-  .tooltip-right .tooltip-content {
-    @apply left-full top-1/2 -translate-y-1/2 ml-2;
+    &.tooltip-top {
+      &::before {
+        top: auto;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      &::after {
+        bottom: calc(100%);
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    &.tooltip-left {
+      &::before {
+        bottom: auto;
+        top: 50%;
+        right: calc(100% + 6px);
+        left: auto;
+        transform: translateY(-50%);
+      }
+      &::after {
+        bottom: auto;
+        top: 50%;
+        right: calc(100%);
+        left: auto;
+        transform: translateY(-50%) rotate(270deg);
+      }
+    }
+
+    &.tooltip-right {
+      &::before {
+        bottom: auto;
+        top: 50%;
+        left: calc(100% + 6px);
+        right: auto;
+        transform: translateY(-50%);
+      }
+      &::after {
+        bottom: auto;
+        top: 50%;
+        left: calc(100%);
+        right: auto;
+        transform: translateY(-50%) rotate(90deg);
+      }
+    }
+
+    &.tooltip-bottom {
+      &::before {
+        top: calc(100% + 6px);
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      &::after {
+        top: calc(100%);
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%) rotate(180deg);
+      }
+      &:has(.btn.corner-round)::before {
+        top: calc(100% + 12px);
+      }
+      &:has(.btn.corner-round)::after {
+        top: calc(100% + 6px);
+      }
+    }
+
+    &:hover::before,
+    &:hover::after,
+    &.open::before,
+    &.open::after {
+      visibility: visible;
+      opacity: 1;
+    }
+    &.hide::before,
+    &.hide::after {
+      visibility: hidden;
+      opacity: 0;
+    }
   }
 }
 
-@utility tooltip-border-* {
-  --pix-tooltip-border: #{value};
-}
-
-@utility tooltip-bg-* {
-  --pix-tooltip-bg: #{value};
-  background-color: var(--pix-tooltip-bg);
-}
-
-@utility tooltip-text-* {
-  --pix-tooltip-text: #{value};
-  color: var(--pix-tooltip-text);
+@utility tooltip-* {
+  --pix-tlp-value: --value(--color, [color]);
+  --pix-tlp-fg: --value(--color-*-content);
 }

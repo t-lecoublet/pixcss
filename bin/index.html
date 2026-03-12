@@ -58,12 +58,46 @@
     </div>
 
 
-    <div
-      class="container-component corner-void">
+    <div class="container-component corner-void">
       <button class="btn btn-lg btn-primary corner-full">Large</button>
       <button class="btn btn-md corner-full">Medium</button>
       <button class="btn btn-sm corner-full">Small</button>
       <button class="btn btn-xs corner-full">Tiny</button>
+    </div>
+
+    <div class="container-component corner-void flex-col py-12!">
+      <div tooltip-content="tooltip" class="tooltip tooltip-top open tooltip-red-500">
+        <button class="btn btn-xs w-24 corner-full">top</button>
+      </div>
+      <div tooltip-content="tooltip" class="tooltip tooltip-right open">
+        <button class="btn btn-xs w-24 corner-full">right</button>
+      </div>
+      <div tooltip-content="tooltip" class="tooltip tooltip-left open">
+        <button class="btn btn-xs w-24 corner-full">left</button>
+      </div>
+      <div tooltip-content="tooltip" class="tooltip tooltip-bottom open">
+        <button class="btn btn-xs w-24 corner-full">bottom</button>
+      </div>
+    </div>
+
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-switch corner-full" />
+      <input type="checkbox" class="toggle-switch corner-void" />
+
+      <input type="checkbox" class="toggle-switch toggle-horizontal corner-full" />
+      <input type="checkbox" class="toggle-switch toggle-horizontal corner-void" />
+    </div>
+
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-classic" />
+      <input type="checkbox" class="toggle-classic corner-void" />
+      <input type="checkbox" class="toggle-classic corner-full" />
+    </div>
+
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-classic toggle-sm" />
+      <input type="checkbox" class="toggle-classic toggle-sm corner-void" />
+      <input type="checkbox" class="toggle-classic toggle-sm corner-full" />
     </div>
 
 
