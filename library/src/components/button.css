@@ -61,12 +61,10 @@
 
     &.corner-void {
       height: calc(var(--pix-base-height) - calc(2 * var(--pix-border-size)));
-      margin: var(--pix-border-size);
     }
 
     &.corner-round {
       height: calc(--pix-base-height - calc(4 * var(--pix-border-size)));
-      margin: calc(2 * var(--pix-border-size));
 
       &::after {
         transition: background-color var(--pix-btn-transition-duration);
