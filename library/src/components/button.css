@@ -9,12 +9,13 @@
     --pix-color-right: color-mix(in oklch, var(--pix-btn-value), white 50%);
     --pix-color-bottom: color-mix(in oklch, var(--pix-btn-value), black 45%);
     --pix-color-left: color-mix(in oklch, var(--pix-btn-value), black 25%);
+    --pix-background-color: var(--pix-btn-value);
 
     @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base;
 
-    --pix-btn-base-height: 3rem;
-    padding: 0 calc(var(--pix-btn-base-height) / 2);
-    height: var(--pix-btn-base-height);
+    --pix-base-height: 3rem;
+    padding: 0 calc(var(--pix-base-height) / 2);
+    height: var(--pix-base-height);
 
     background-color: var(--pix-btn-value);
     align-items: center;
@@ -58,12 +59,12 @@
 
 
     &.corner-void {
-      height: calc(var(--pix-btn-base-height) - calc(2 * var(--pix-border-size)));
+      height: calc(var(--pix-base-height) - calc(2 * var(--pix-border-size)));
       margin: var(--pix-border-size);
     }
 
     &.corner-round {
-      height: calc(--pix-btn-base-height - calc(4 * var(--pix-border-size)));
+      height: calc(--pix-base-height - calc(4 * var(--pix-border-size)));
       margin: calc(2 * var(--pix-border-size));
 
       &::after {
@@ -73,29 +74,29 @@
 
     &.btn-xs {
       @apply text-xs;
-      --pix-btn-base-height: 2rem;
+      --pix-base-height: 2rem;
     }
 
     &.btn-sm {
       @apply text-sm;
-      --pix-btn-base-height: 2.5rem;
+      --pix-base-height: 2.5rem;
     }
 
     &.btn-md {
       @apply text-base;
-      --pix-btn-base-height: 3rem;
+      --pix-base-height: 3rem;
     }
 
     &.btn-lg {
       @apply text-lg;
-      --pix-btn-base-height: 3.5rem;
+      --pix-base-height: 3.5rem;
     }
 
     &.btn-square {
       padding: 0;
       display: grid;
       place-items: center;
-      width: var(--pix-btn-base-height);
+      width: var(--pix-base-height);
       aspect-ratio: 1 / 1;
     }
 

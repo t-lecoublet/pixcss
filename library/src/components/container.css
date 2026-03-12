@@ -1,18 +1,98 @@
-
 @layer components {
-  .container-pix {
-    @apply mx-auto px-4 max-w-7xl;
+  .corner-full {
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-color-top),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom),
+      inset var(--pix-border-size) 0 var(--pix-color-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right);
+
+    &.corner-reverse {
+      box-shadow:
+        inset 0 var(--pix-border-size) var(--pix-color-bottom),
+        inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-top),
+        inset var(--pix-border-size) 0 var(--pix-color-right),
+        inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-left);
+    }
   }
 
-  .container-pix-sm {
-    @apply mx-auto px-4 max-w-3xl;
+  .corner-void {
+    box-shadow:
+      0 calc(var(--pix-border-size) * -1) var(--pix-color-top),
+      0 var(--pix-border-size) var(--pix-color-bottom),
+      calc(var(--pix-border-size) * -1) 0 var(--pix-color-left),
+      var(--pix-border-size) 0 var(--pix-color-right);
+
+    &corner-reverse {
+      box-shadow:
+        0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom),
+        0 var(--pix-border-size) var(--pix-color-top),
+        calc(var(--pix-border-size) * -1) 0 var(--pix-color-right),
+        var(--pix-border-size) 0 var(--pix-color-left);
+    }
   }
 
-  .container-pix-lg {
-    @apply mx-auto px-4 max-w-5xl;
+  .corner-x {
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-color-top),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom);
+    &.corner-reverse {
+      box-shadow:
+        inset 0 var(--pix-border-size) var(--pix-color-bottom),
+        inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-top);
+    }
   }
 
-  .container-pix-fluid {
-    @apply mx-auto px-4 w-full;
+  .corner-y {
+    box-shadow:
+      inset var(--pix-border-size) 0 var(--pix-color-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right);
+    &.corner-reverse {
+      box-shadow:
+        inset var(--pix-border-size) 0 var(--pix-color-right),
+        inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-left);
+    }
+  }
+
+  .corner-round {
+    border-left: solid var(--pix-color-left) var(--pix-border-size);
+    border-right: solid var(--pix-color-right) var(--pix-border-size);
+
+    &::after {
+      content: "";
+      top: calc(var(--pix-border-size) * -1);
+      left: var(--pix-border-size);
+      position: absolute;
+      width: calc(100% - calc(var(--pix-border-size) * 2));
+      height: calc(100% + calc(var(--pix-border-size) * 2));
+      transform: translateZ(-1px);
+      background-color: var(--pix-background-color);
+      box-shadow:
+        0 calc(var(--pix-border-size) * -1) var(--pix-color-top),
+        0 var(--pix-border-size) var(--pix-color-bottom),
+        calc(var(--pix-border-size) * -1) 0 var(--pix-color-left),
+        var(--pix-border-size) 0 var(--pix-color-right);
+      z-index: -1;
+    }
+
+    &.corner-reverse {
+      border-left: solid var(--pix-color-right) var(--pix-border-size);
+      border-right: solid var(--pix-color-left) var(--pix-border-size);
+
+      &::after {
+        border-top: solid var(--pix-color-bottom) var(--pix-border-size);
+        border-bottom: solid var(--pix-color-top) var(--pix-border-size);
+      }
+
+      &:before {
+        border-left: solid var(--pix-color-right) var(--pix-border-size);
+        border-right: solid var(--pix-color-left) var(--pix-border-size);
+      }
+    }
+  }
+
+  .toggle-switch.corner-round,
+  .toggle-switch.corner-round::after {
+    box-shadow: none !important;
+    border: none;
   }
 }
