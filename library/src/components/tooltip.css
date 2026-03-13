@@ -156,11 +156,22 @@
       opacity: 0;
     }
   }
+
+  @supports (color: oklch(from white calc(1 - round(l, 1)) 0 h)) {
+    .tooltip {
+      --pix-tlp-fg: oklch(
+        from var(--pix-tlp-value)
+        calc(1 - round(l, 1))
+        0
+        h
+      );
+    }
+  }
 }
 
 @utility tooltip-* {
   --pix-tlp-value: --value(--color, [color]);
-  --pix-tlp-fg: --value(--color-* -content);
+  --pix-tlp-fg: --value(--color-*-content);
 }
 
 @utility tooltip-text-* {
