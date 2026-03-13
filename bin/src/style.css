@@ -32,32 +32,39 @@
   min-width: 18rem;
   max-width: 64rem;
 
-  --color: #42122040;
+  --container-color: #42122040;
   background-color: #f3f3f37e;
   background-image:
     linear-gradient(
       0deg,
       transparent 24%,
-      var(--color) 25%,
-      var(--color) 26%,
+      var(--container-color) 25%,
+      var(--container-color) 26%,
       transparent 27%,
       transparent 74%,
-      var(--color) 75%,
-      var(--color) 76%,
+      var(--container-color) 75%,
+      var(--container-color) 76%,
       transparent 77%,
       transparent
     ),
     linear-gradient(
       90deg,
       transparent 24%,
-      var(--color) 25%,
-      var(--color) 26%,
+      var(--container-color) 25%,
+      var(--container-color) 26%,
       transparent 27%,
       transparent 74%,
-      var(--color) 75%,
-      var(--color) 76%,
+      var(--container-color) 75%,
+      var(--container-color) 76%,
       transparent 77%,
       transparent
     );
   background-size: 55px 55px;
+}
+
+
+.mycard {
+  background: rgb(115, 115, 206);
+  padding: 3rem;
+  border-radius: 0.5rem;
 }

@@ -2,32 +2,30 @@
   .btn {
     --pix-btn-value: var(--color-gray-600);
     --pix-btn-fg: white;
-
-    color: var(--pix-btn-fg);
-    fill: currentColor;
-
     --pix-color-top: color-mix(in oklch, var(--pix-btn-value), white 80%);
     --pix-color-right: color-mix(in oklch, var(--pix-btn-value), white 50%);
     --pix-color-bottom: color-mix(in oklch, var(--pix-btn-value), black 45%);
     --pix-color-left: color-mix(in oklch, var(--pix-btn-value), black 25%);
     --pix-background-color: var(--pix-btn-value);
+    --pix-base-height: 3rem;
+    --pix-btn-transition-duration: 0.2s;
+
+    color: var(--pix-btn-fg);
+    fill: currentColor;
 
     @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base;
 
-    --pix-base-height: 3rem;
     padding: 0 calc(var(--pix-base-height) / 2);
     height: var(--pix-base-height);
-
-    background-color: var(--pix-btn-value);
+    background-color: var(--pix-background-color);
     align-items: center;
 
-    --pix-btn-transition-duration: 0.2s;
     transition:
       transform var(--pix-btn-transition-duration),
       background-color var(--pix-btn-transition-duration);
 
     &:hover {
-      background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
+      background-color: color-mix(in oklch, var(--pix-background-color), black 8%);
     }
 
     &:active {
@@ -43,7 +41,7 @@
 
       &:hover,
       &:hover * {
-        background-color: var(--pix-btn-value);
+        background-color: var(--pix-background-color);
         fill: currentColor;
       }
 
@@ -64,7 +62,7 @@
     }
 
     &.corner-round {
-      height: calc(--pix-base-height - calc(4 * var(--pix-border-size)));
+      height: calc(var(--pix-base-height) - calc(4 * var(--pix-border-size)));
 
       &::after {
         transition: background-color var(--pix-btn-transition-duration);
