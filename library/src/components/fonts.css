@@ -1,0 +1,31 @@
+/* Pixel fonts shipped with the library. The url() paths are relative to this
+   file; Tailwind / Vite rebase them when the consumer imports the library. */
+@font-face {
+  font-family: "IdreesInc-Regular";
+  src: url("../fonts/IdreesInc-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IdreesInc-Bold";
+  src: url("../fonts/IdreesInc-Bold.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IdreesInc-Mono";
+  src: url("../fonts/IdreesInc-Mono.otf") format("opentype");
+  font-display: swap;
+}
+
+@utility cube-font {
+  font-family: "IdreesInc-Regular";
+}
+
+@utility cube-font-bold {
+  font-family: "IdreesInc-Bold";
+}
+
+@utility cube-font-mono {
+  font-family: "IdreesInc-Mono";
+}

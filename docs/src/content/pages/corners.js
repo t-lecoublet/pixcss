@@ -1,0 +1,141 @@
+import { p, ex, note, table } from '../helpers';
+
+export default {
+  slug: 'corners',
+  title: 'Corners',
+  lead: `<p>The pixel borders used by every component, available on any element.
+    A border is four lines, one per side, each with its own color.</p>`,
+  sections: [
+    {
+      id: 'styles',
+      title: 'Styles',
+      items: [
+        p(`Five classes decide which lines are drawn and where.`),
+        ex(
+          `<div class="corner-full corner-[#421220] doc-swatch">corner-full</div>
+<div class="corner-void corner-[#421220] doc-swatch">corner-void</div>
+<div class="corner-x corner-[#421220] doc-swatch">corner-x</div>
+<div class="corner-y corner-[#421220] doc-swatch">corner-y</div>
+<div class="corner-round corner-[#421220] [--pix-background-color:white] doc-swatch">corner-round</div>`,
+          { stage: 'gap-6' },
+        ),
+        table(
+          ['Class', 'Lines', 'Position'],
+          [
+            ['corner-full', 'top, right, bottom, left', 'inside the box'],
+            ['corner-void', 'top, right, bottom, left', 'outside the box, the four corner pixels stay empty'],
+            ['corner-x', 'top and bottom', 'inside the box'],
+            ['corner-y', 'left and right', 'inside the box'],
+            ['corner-round', 'top, right, bottom, left', 'around the box, with one pixel cut in each corner'],
+          ],
+        ),
+      ],
+    },
+    {
+      id: 'colors',
+      title: 'Colors',
+      items: [
+        p(`<code>corner-{color}</code> colors the four lines. It takes theme colors, arbitrary colors and named colors, like every color class.`),
+        ex(`<div class="corner-full corner-red-500 doc-swatch">red-500</div>
+<div class="corner-full corner-emerald-600 doc-swatch">emerald-600</div>
+<div class="corner-full corner-[#6d28d9] doc-swatch">#6d28d9</div>
+<div class="corner-full corner-primary doc-swatch">primary</div>
+<div class="corner-void corner-sky-500 doc-swatch">void</div>
+<div class="corner-round corner-amber-500 [--pix-background-color:white] doc-swatch">round</div>`),
+      ],
+    },
+    {
+      id: 'sides',
+      title: 'One side at a time',
+      items: [
+        p(`<code>corner-top-{color}</code>, <code>corner-right-{color}</code>, <code>corner-bottom-{color}</code> and <code>corner-left-{color}</code> each color one line. Combined with <code>corner-{color}</code>, the side class wins.`),
+        ex(`<div class="corner-full corner-[#d4d4d4] corner-top-red-500 doc-swatch">top</div>
+<div class="corner-full corner-[#d4d4d4] corner-right-red-500 doc-swatch">right</div>
+<div class="corner-full corner-[#d4d4d4] corner-bottom-red-500 doc-swatch">bottom</div>
+<div class="corner-full corner-[#d4d4d4] corner-left-red-500 doc-swatch">left</div>`),
+        p(`Two light sides and two dark sides give the classic bevel. Swap them and the block sinks.`),
+        ex(`<div class="corner-full corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">raised</div>
+<div class="corner-full corner-top-zinc-600 corner-right-zinc-600 corner-bottom-white corner-left-white bg-zinc-300 px-6 py-4">sunken</div>
+<div class="corner-void corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">raised, void</div>`),
+        p(`A transparent side hides a line. <code>transparent</code> is not a theme color, so it goes in brackets: <code>corner-top-[transparent]</code>. Here <code>corner-x</code> keeps only its bottom line, as an underline.`),
+        ex(`<a href="#" class="corner-x corner-top-[transparent] corner-bottom-[#E15F40] px-1 py-2 cube-font text-xl">A pixel underline</a>
+<div class="corner-full corner-[transparent] corner-left-[#E15F40] bg-white px-6 py-3">A quote bar</div>`),
+      ],
+    },
+    {
+      id: 'reverse',
+      title: 'Reverse',
+      items: [
+        p(`<code>corner-reverse</code> swaps top with bottom and left with right, without touching the colors. Toggle it to press a block in.`),
+        ex(`<div class="corner-full corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">normal</div>
+<div class="corner-full corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">corner-reverse</div>
+<button class="btn btn-[#E15F40] corner-round">normal</button>
+<button class="btn btn-[#E15F40] corner-round corner-reverse">corner-reverse</button>`),
+      ],
+    },
+    {
+      id: 'round',
+      title: 'Rounded corners',
+      items: [
+        p(`<code>corner-round</code> draws its top and bottom lines outside the element, two pixels above and below. The fill of that extra area comes from <code>--pix-background-color</code>, not from a <code>bg-*</code> class.`),
+        ex(`<div class="corner-round corner-[#421220] [--pix-background-color:#fde68a] px-6 py-2">--pix-background-color</div>
+<div class="corner-round corner-[#421220] bg-amber-200 px-6 py-2">bg-amber-200 only</div>`),
+        note(`Components set <code>--pix-background-color</code> for you: on a <code>btn</code>, <code>corner-round</code> just works. On a plain element, set the variable as in the first box.`),
+      ],
+    },
+    {
+      id: 'size',
+      title: 'Thickness',
+      items: [
+        p(`All lines are one <code>--pix-border-size</code> thick (3px by default). Change it for one element, one area or the whole site.`),
+        ex(`<div class="corner-full corner-[#421220] [--pix-border-size:1px] doc-swatch">1px</div>
+<div class="corner-full corner-[#421220] doc-swatch">3px</div>
+<div class="corner-full corner-[#421220] [--pix-border-size:6px] doc-swatch">6px</div>
+<div class="corner-round corner-[#421220] [--pix-background-color:white] [--pix-border-size:6px] doc-swatch">6px</div>
+<div class="corner-void corner-[#421220] [--pix-border-size:9px] doc-swatch">9px</div>`,
+          { stage: 'gap-8' },
+        ),
+      ],
+    },
+    {
+      id: 'box-model',
+      title: 'Space taken',
+      items: [
+        p(`Borders are painted with shadows, not with the CSS <code>border</code> property, so they behave differently from one style to the next.`),
+        table(
+          ['Class', 'Painted with', 'Space'],
+          [
+            ['corner-full', 'inset shadows', 'none added: the lines cover the edge of the padding'],
+            ['corner-void', 'outer shadows', 'a margin of one border on each side'],
+            ['corner-x / corner-y', 'inset shadows', 'none added'],
+            ['corner-round', 'side borders and a pseudo-element', 'side borders, plus a vertical margin of two borders'],
+          ],
+        ),
+        note(`Because <code>corner-full</code> is an inset shadow, a child with a background that touches the edge covers it. Add padding of at least one border, or use <code>corner-void</code>.`),
+      ],
+    },
+    {
+      id: 'reference',
+      title: 'Reference',
+      items: [
+        table(
+          ['Class', 'Role'],
+          [
+            ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style'],
+            ['corner-reverse', 'swap top with bottom and left with right'],
+            ['corner-{color}', 'color of the four lines'],
+            ['corner-top-{color} / -right- / -bottom- / -left-', 'color of one line'],
+          ],
+        ),
+        table(
+          ['Variable', 'Default', 'Role'],
+          [
+            ['--pix-border-size', '3px', 'thickness of the lines'],
+            ['--pix-color-top / -right / -bottom / -left', 'none', 'color of each line'],
+            ['--pix-background-color', 'none', 'fill used by <code>corner-round</code>'],
+          ],
+        ),
+      ],
+    },
+  ],
+};

@@ -1,43 +1,69 @@
-
 @layer components {
-  .drawer {
-    @apply fixed inset-y-0 left-0 w-64 bg-white shadow-lg transform -translate-x-full transition-transform duration-300 z-40;
-  }
+  .sidebar {
+    .sidebar-toggle {
+      display: none;
+    }
 
-  .drawer.drawer-open {
-    @apply translate-x-0;
-  }
+    &:not(.static) {
+      position: absolute;
+      width: 0;
+      height: 0;
 
-  .drawer-right {
-    @apply left-auto right-0 translate-x-full;
-  }
+      .sidebar-side {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 320px;
+        max-width: 100%;
+        height: 100%;
+        background: #fff;
+        transition: transform 0.16s;
+        transform: translateX(-100%);
+        z-index: 999;
+      }
 
-  .drawer-right.drawer-open {
-    @apply translate-x-0;
-  }
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: #00000016;
+        z-index: 998;
+        height: 100%;
+        height: 100dvh;
+        width: 100vw;
+        width: 100dvw;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity ease-in-out 0.16s,
+          visibility ease-in-out 0.16s;
+      }
 
-  .drawer-overlay {
-    @apply fixed inset-0 bg-black/50 opacity-0 invisible transition-opacity duration-300 z-30;
-  }
+      .sidebar-toggle:checked ~ .sidebar-overlay {
+        visibility: visible;
+        opacity: 1;
+      }
 
-  .drawer-overlay.drawer-open {
-    @apply opacity-100 visible;
-  }
+      .sidebar-right {
+        transform: translateX(100vw);
+      }
 
-  .drawer-header {
-    @apply px-4 py-3 border-b border-gray-200;
-  }
+      .sidebar-toggle:checked ~ .sidebar-side,
+      &.sidebar-open .sidebar-side {
+        transform: translateX(0);
+      }
 
-  .drawer-body {
-    @apply px-4 py-3;
-  }
+      .sidebar-toggle:checked ~ .sidebar-side.sidebar-right,
+      &.sidebar-open .sidebar-side.sidebar-right {
+        transform: translateX(calc(100vw - 100%));
+      }
+    }
 
-  .drawer-footer {
-    @apply px-4 py-3 border-t border-gray-200 absolute bottom-0 w-full;
+    &.static {
+      position: relative;
+      display: grid;
+      width: 100%;
+      grid-auto-columns: max-content auto;
+    }
   }
-}
-
-@utility drawer-* {
-  --pix-drawer-bg: #{value};
-  background-color: var(--pix-drawer-bg);
 }

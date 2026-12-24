@@ -1,0 +1,13 @@
+/*
+ * Smoke test, not shipped: `npm run check` compiles the library the way a
+ * consumer would and fails if any component file no longer builds.
+ * The library itself has no build step: index.css is what gets imported.
+ */
+@import "tailwindcss";
+@import "./index.css";
+
+@source inline("btn btn-red-500 btn-[#ff00ff] btn-outline btn-square corner-full corner-void corner-round corner-reverse corner-[#421220] corner-top-blue-500");
+@source inline("toggle-switch toggle-horizontal toggle-classic toggle-sm toggle-blue-500 notif notif-shadow notif-lime-500 input input-lg");
+@source inline("btn-xs btn-sm md:btn-md btn-lg input-xs input-sm sm:input-md");
+@source inline("tooltip tooltip-left tooltip-bg-orange-500 tooltip-text-white tooltip-border-purple-600 tooltip-cube-font");
+@source inline("card card-expo code sidebar border-custom border-custom-wood before:border-image-width-[30px] cube-font cube-font-mono");

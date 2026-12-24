@@ -9,13 +9,11 @@
     "./style": "./index.css"
   },
   "files": [
-    "dist",
+    "index.css",
     "src"
   ],
   "scripts": {
-    "build": "npx @tailwindcss/cli -i ./src/index.css -o ./dist/index.css --minify",
-    "dev": "npx @tailwindcss/cli -i ./src/index.css -o ./dist/index.css --watch",
-    "prepublishOnly": "npm run build"
+    "check": "tailwindcss -i ./check.css -o ./dist/check.css"
   },
   "keywords": [
     "tailwindcss",
@@ -41,6 +39,5 @@
     "@tailwindcss/cli": "^4.0.0",
     "tailwindcss": "^4.0.0"
   },
-  "dependencies": {
-  }
+  "dependencies": {}
 }

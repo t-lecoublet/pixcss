@@ -23,7 +23,7 @@
       calc(var(--pix-border-size) * -1) 0 var(--pix-color-left),
       var(--pix-border-size) 0 var(--pix-color-right);
 
-    &corner-reverse {
+    &.corner-reverse {
       box-shadow:
         0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom),
         0 var(--pix-border-size) var(--pix-color-top),
@@ -36,6 +36,7 @@
     box-shadow:
       inset 0 var(--pix-border-size) var(--pix-color-top),
       inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom);
+
     &.corner-reverse {
       box-shadow:
         inset 0 var(--pix-border-size) var(--pix-color-bottom),
@@ -47,6 +48,7 @@
     box-shadow:
       inset var(--pix-border-size) 0 var(--pix-color-left),
       inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right);
+
     &.corner-reverse {
       box-shadow:
         inset var(--pix-border-size) 0 var(--pix-color-right),
@@ -54,64 +56,107 @@
     }
   }
 
+  /*
+   * corner-round: pixel-rounded corners (one diagonal step).
+   * The element keeps its left/right borders. The ::after sits behind the
+   * content (isolation + z-index: -1), sticks out 2 border sizes above and
+   * below, and draws the top/bottom lines and the 4 corner pixels as
+   * background layers. Its fill is a real background-color, so it follows
+   * --pix-background-color and can be transitioned (hover).
+   */
   .corner-round {
-    margin: calc(2 * var(--pix-border-size));
-    border-left: solid var(--pix-color-left) var(--pix-border-size);
-    border-right: solid var(--pix-color-right) var(--pix-border-size);
-    position: relative;
-    background-color: aqua;
-    isolation: isolate;
-    &::after {
-      content: "";
-      top: calc(var(--pix-border-size) * -1);
-      left: var(--pix-border-size);
-      position: absolute;
-      width: calc(100% - calc(var(--pix-border-size) * 2));
-      height: calc(100% + calc(var(--pix-border-size) * 2));
-      background-color: red;
-      /* box-shadow:
-        0 calc(var(--pix-border-size) * -1) var(--pix-color-top),
-        0 var(--pix-border-size) var(--pix-color-bottom),
-        calc(var(--pix-border-size) * -1) 0 var(--pix-color-left),
-        var(--pix-border-size) 0 var(--pix-color-right); */
-      z-index: -1;
-    }
+    --pix-round-top: var(--pix-color-top);
+    --pix-round-right: var(--pix-color-right);
+    --pix-round-bottom: var(--pix-color-bottom);
+    --pix-round-left: var(--pix-color-left);
 
-    &::before {
-      content: "";
-      top: calc(var(--pix-border-size) * -1);
-      left: 0;
-      position: absolute;
-      width: 100%;
-      height: calc(100% + calc(var(--pix-border-size) * 2));
-      border: solid var(--pix-border-size);
-      border-left:0;
-      border-right:0;
-      border-top-color: var(--pix-color-left);
-      border-bottom-color: var(--pix-color-right);
-      z-index: -1;
-    }
+    position: relative;
+    isolation: isolate;
+    margin-block: calc(2 * var(--pix-border-size));
+    border-left: var(--pix-border-size) solid var(--pix-round-left);
+    border-right: var(--pix-border-size) solid var(--pix-round-right);
 
     &.corner-reverse {
-      border-left: solid var(--pix-color-right) var(--pix-border-size);
-      border-right: solid var(--pix-color-left) var(--pix-border-size);
+      --pix-round-top: var(--pix-color-bottom);
+      --pix-round-right: var(--pix-color-left);
+      --pix-round-bottom: var(--pix-color-top);
+      --pix-round-left: var(--pix-color-right);
+    }
 
-      &::after {
-        border-top: solid var(--pix-color-bottom) var(--pix-border-size);
-        border-bottom: solid var(--pix-color-top) var(--pix-border-size);
-      }
-
-      &:before {
-        border-left: solid var(--pix-color-right) var(--pix-border-size);
-        border-right: solid var(--pix-color-left) var(--pix-border-size);
-      }
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: calc(-2 * var(--pix-border-size)) 0;
+      pointer-events: none;
+      background-color: var(--pix-background-color);
+      background-repeat: no-repeat;
+      background-image:
+        linear-gradient(var(--pix-round-top), var(--pix-round-top)),
+        linear-gradient(var(--pix-round-bottom), var(--pix-round-bottom)),
+        linear-gradient(var(--pix-round-left), var(--pix-round-left)),
+        linear-gradient(var(--pix-round-left), var(--pix-round-left)),
+        linear-gradient(var(--pix-round-right), var(--pix-round-right)),
+        linear-gradient(var(--pix-round-right), var(--pix-round-right));
+      background-size:
+        calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size),
+        calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size),
+        var(--pix-border-size) var(--pix-border-size),
+        var(--pix-border-size) var(--pix-border-size),
+        var(--pix-border-size) var(--pix-border-size),
+        var(--pix-border-size) var(--pix-border-size);
+      background-position:
+        var(--pix-border-size) 0,
+        var(--pix-border-size) 100%,
+        0 var(--pix-border-size),
+        0 calc(100% - var(--pix-border-size)),
+        100% var(--pix-border-size),
+        100% calc(100% - var(--pix-border-size));
+      /* cut the 4 outer corner pixels */
+      clip-path: polygon(
+        var(--pix-border-size) 0,
+        calc(100% - var(--pix-border-size)) 0,
+        calc(100% - var(--pix-border-size)) var(--pix-border-size),
+        100% var(--pix-border-size),
+        100% calc(100% - var(--pix-border-size)),
+        calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)),
+        calc(100% - var(--pix-border-size)) 100%,
+        var(--pix-border-size) 100%,
+        var(--pix-border-size) calc(100% - var(--pix-border-size)),
+        0 calc(100% - var(--pix-border-size)),
+        0 var(--pix-border-size),
+        var(--pix-border-size) var(--pix-border-size)
+      );
     }
   }
-
 
   .toggle-switch.corner-round,
   .toggle-switch.corner-round::after {
     box-shadow: none !important;
     border: none;
   }
+}
+
+/* Corner colors: corner-red-500, corner-[#421220], corner-top-blue-500, ... */
+@utility corner-* {
+  --pix-color-top: --value(--color, [color]);
+  --pix-color-right: --value(--color, [color]);
+  --pix-color-bottom: --value(--color, [color]);
+  --pix-color-left: --value(--color, [color]);
+}
+
+@utility corner-top-* {
+  --pix-color-top: --value(--color, [color]);
+}
+
+@utility corner-right-* {
+  --pix-color-right: --value(--color, [color]);
+}
+
+@utility corner-bottom-* {
+  --pix-color-bottom: --value(--color, [color]);
+}
+
+@utility corner-left-* {
+  --pix-color-left: --value(--color, [color]);
 }

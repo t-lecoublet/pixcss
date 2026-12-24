@@ -1,52 +1,252 @@
-
+/*
+ * <input type="checkbox" class="toggle-switch corner-full" />
+ * <input type="checkbox" class="toggle-switch toggle-horizontal corner-void" />
+ * <input type="checkbox" class="toggle-classic toggle-sm corner-full" />
+ * Color: toggle-blue-500, toggle-[#D95C40]
+ */
 @layer components {
-  .toggle {
-    @apply relative inline-flex h-6 w-11 items-center rounded-full transition-colors;
-    background-color: #808080;
+  .toggle-switch {
+    --pix-deg: 180deg;
+    --pix-background-color: #808080;
+    --pix-gradient-light: #c9c9c9;
+    --pix-gradient-dark: #535252;
+    --pix-color-top: rgb(52 16 31);
+    --pix-color-right: rgb(52 16 31);
+    --pix-color-bottom: rgb(52 16 31);
+    --pix-color-left: rgb(52 16 31);
+    --pix-switch-color: #fff;
+
+    position: relative;
+    cursor: pointer;
+    appearance: none;
+    width: 24px;
+    height: 48px;
+    margin: var(--pix-border-size);
+    background: linear-gradient(
+      var(--pix-deg),
+      var(--pix-gradient-dark) 0%,
+      var(--pix-gradient-dark) 50%,
+      var(--pix-background-color) 50%,
+      var(--pix-background-color) 80%,
+      var(--pix-gradient-light) 80%,
+      var(--pix-gradient-light) 83%,
+      var(--pix-gradient-dark) 83%,
+      var(--pix-gradient-dark) 100%
+    );
+
+    &:checked {
+      --pix-deg: 0deg;
+      background: linear-gradient(
+        var(--pix-deg),
+        var(--pix-background-color) 0%,
+        var(--pix-background-color) 50%,
+        var(--pix-gradient-dark) 50%,
+        var(--pix-gradient-dark) 80%,
+        var(--pix-gradient-light) 80%,
+        var(--pix-gradient-light) 83%,
+        var(--pix-background-color) 83%,
+        var(--pix-background-color) 100%
+      );
+    }
+
+    /* the "O" (off) mark, which becomes the "I" (on) mark when checked */
+    &::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      aspect-ratio: 1;
+      bottom: calc(100% - 20px);
+      left: calc(100% - 20px);
+      width: auto;
+      background: transparent;
+      border-radius: 50%;
+      border: solid 2px var(--pix-switch-color);
+      opacity: 0.85;
+    }
+
+    &:checked::before {
+      bottom: 4px;
+      border: 0;
+      border-radius: 0;
+      width: 2px;
+      left: calc(50% - 1px);
+      background-color: var(--pix-switch-color);
+    }
+
+    &.corner-full {
+      width: calc(24px + 2 * var(--pix-border-size));
+      height: calc(48px + 2 * var(--pix-border-size));
+      margin: 0;
+
+      &.corner-reverse {
+        box-shadow: none;
+      }
+
+      &::before {
+        bottom: calc(100% - 20px - var(--pix-border-size));
+        left: calc(100% - 20px - var(--pix-border-size));
+      }
+
+      &:checked::before {
+        bottom: calc(4px + var(--pix-border-size));
+        left: calc(50% - 1px);
+      }
+    }
+
+    &.toggle-horizontal {
+      --pix-deg: 90deg;
+      width: 48px;
+      height: 24px;
+
+      &:checked {
+        --pix-deg: -90deg;
+      }
+
+      &::before {
+        left: calc(25% - 8px);
+      }
+
+      &:checked::before {
+        bottom: calc(50% - 1px);
+        left: calc(75% - 8px);
+        width: 16px;
+        height: 2px;
+      }
+
+      &.corner-full {
+        width: calc(48px + 2 * var(--pix-border-size));
+        height: calc(24px + 2 * var(--pix-border-size));
+      }
+    }
   }
 
-  .toggle.toggle-checked {
-    background-color: #3b82f6;
-  }
+  .toggle-classic {
+    --pix-background-color: #d1d1d1;
+    --pix-gradient-light: #e6e6e6;
+    --pix-gradient-dark: #2e2e2e;
+    --pix-inside-shadow-box: #fff;
+    --pix-color-top: #000;
+    --pix-color-right: #000;
+    --pix-color-bottom: #000;
+    --pix-color-left: #000;
 
-  .toggle-knob {
-    @apply inline-block h-4 w-4 transform rounded-full bg-white transition-transform;
-  }
+    position: relative;
+    cursor: pointer;
+    appearance: none;
+    width: 48px;
+    height: 18px;
+    margin: 6px 3px;
+    background: var(--pix-gradient-dark);
+    transition: all 0.3s;
 
-  .toggle.toggle-checked .toggle-knob {
-    @apply translate-x-6;
-  }
+    &:checked {
+      background: var(--pix-background-color);
+    }
 
-  .toggle:not(.toggle-checked) .toggle-knob {
-    @apply translate-x-1;
-  }
+    /* knob outline */
+    &::before {
+      content: "";
+      position: absolute;
+      height: calc(100% + 6px);
+      aspect-ratio: 1;
+      bottom: -3px;
+      left: 0;
+      background: #000;
+      transition: left 0.15s;
+      box-shadow:
+        0 -3px #000,
+        0 3px #000,
+        -3px 0 #000,
+        3px 0 #000;
+    }
 
-  .toggle-xs {
-    @apply h-4 w-8;
-  }
+    /* knob */
+    &::after {
+      content: "";
+      position: absolute;
+      height: 100%;
+      aspect-ratio: 1;
+      bottom: 0;
+      left: 3px;
+      background: #fff;
+      transition: left 0.15s;
+      box-shadow:
+        0 -3px var(--pix-inside-shadow-box),
+        0 3px var(--pix-inside-shadow-box),
+        -3px 0 var(--pix-inside-shadow-box),
+        3px 0 var(--pix-inside-shadow-box);
+    }
 
-  .toggle-xs .toggle-knob {
-    @apply h-3 w-3;
-  }
+    &:checked::before {
+      left: calc(100% - 23px);
+    }
 
-  .toggle-xs.toggle-checked .toggle-knob {
-    @apply translate-x-4;
-  }
+    &:checked::after {
+      left: calc(100% - 20px);
+    }
 
-  .toggle-lg {
-    @apply h-8 w-14;
-  }
+    &.toggle-sm {
+      height: 12px;
+      margin: 9px;
+      width: 36px;
 
-  .toggle-lg .toggle-knob {
-    @apply h-6 w-6;
-  }
+      &:checked::before {
+        left: calc(100% - 18px);
+      }
 
-  .toggle-lg.toggle-checked .toggle-knob {
-    @apply translate-x-7;
+      &:checked::after {
+        left: calc(100% - 15px);
+      }
+    }
+
+    &.corner-full {
+      height: 24px;
+      margin: 3px 0;
+      width: 54px;
+
+      &::before {
+        height: 100%;
+        bottom: 0;
+        left: 3px;
+      }
+
+      &::after {
+        height: calc(100% - 6px);
+        bottom: 3px;
+        left: 6px;
+      }
+
+      &:checked::before {
+        left: calc(100% - 26px);
+      }
+
+      &:checked::after {
+        left: calc(100% - 23px);
+      }
+    }
+
+    &.toggle-sm.corner-full {
+      height: 18px;
+      margin: 6px;
+      width: 42px;
+
+      &:checked::before {
+        left: calc(100% - 21px);
+      }
+
+      &:checked::after {
+        left: calc(100% - 18px);
+      }
+    }
   }
 }
 
+/*
+ * The utility sets the derived shades itself, so the defaults above stay the
+ * hand-picked greys and only a colored toggle is computed.
+ */
 @utility toggle-* {
-  --pix-toggle-bg: #{value};
-  background-color: var(--pix-toggle-bg);
+  --pix-background-color: --value(--color, [color]);
+  --pix-gradient-light: color-mix(in oklch, --value(--color, [color]), white 50%);
+  --pix-gradient-dark: color-mix(in srgb, --value(--color, [color]), black 40%);
 }

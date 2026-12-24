@@ -1,0 +1,177 @@
+import { p, ex, code, note, list, table } from '../helpers';
+
+export default {
+  slug: 'variants',
+  title: 'Variants',
+  lead: `<p>Every component follows the same four ideas: a base class, one color that
+    everything else is derived from, a border style, and a size. Learn them once and
+    you can guess most class names.</p>`,
+  sections: [
+    {
+      id: 'grammar',
+      title: 'The grammar',
+      items: [
+        p(`A PIX element is described by a handful of classes that each answer one question.`),
+        table(
+          ['Class', 'Question', 'Examples'],
+          [
+            ['btn', 'What is it?', '<code>btn</code> <code>input</code> <code>notif</code> <code>tooltip</code> <code>card</code>'],
+            ['btn-red-500', 'Which color?', '<code>btn-lime-600</code> <code>notif-[#421220]</code> <code>toggle-primary</code>'],
+            ['corner-full', 'Which border?', '<code>corner-void</code> <code>corner-round</code> <code>corner-x</code> <code>corner-y</code>'],
+            ['btn-sm', 'Which size?', '<code>btn-xs</code> <code>btn-lg</code> <code>input-sm</code> <code>toggle-sm</code>'],
+            ['btn-outline', 'Which look?', '<code>btn-square</code> <code>notif-shadow</code> <code>toggle-horizontal</code>'],
+          ],
+        ),
+        ex(`<button class="btn">btn</button>
+<button class="btn btn-red-500">+ color</button>
+<button class="btn btn-red-500 corner-full">+ border</button>
+<button class="btn btn-red-500 corner-full btn-sm">+ size</button>`),
+      ],
+    },
+    {
+      id: 'one-color',
+      title: 'One color in, the rest derived',
+      items: [
+        p(`You give a component one color. It becomes the fill, and the library computes four border shades from it plus a text color that stays readable. Change the color and the whole relief follows.`),
+        ex(`<button class="btn btn-red-500 corner-full">red-500</button>
+<button class="btn btn-amber-300 corner-full">amber-300</button>
+<button class="btn btn-emerald-700 corner-full">emerald-700</button>
+<button class="btn btn-[#6d28d9] corner-full">#6d28d9</button>
+<button class="btn btn-black corner-full">black</button>`),
+        p(`The color accepts three kinds of value:`),
+        list([
+          `a color of your Tailwind theme: <code>btn-red-500</code>, <code>notif-lime-400</code>;`,
+          `an arbitrary color in brackets: <code>btn-[#3c8527]</code>, <code>btn-[rgb(60_133_39)]</code>;`,
+          `a named color you added to the theme: <code>btn-primary</code> (see <a href="/docs/customization#theme-colors">Customization</a>).`,
+        ]),
+      ],
+    },
+    {
+      id: 'sides',
+      title: 'Four sides: top, right, bottom, left',
+      items: [
+        p(`A pixel border is four independent lines. The light comes from the top right: the top side is the lightest, then the right; the bottom is the darkest, then the left. That is what makes a flat rectangle look like a raised block.`),
+        ex(
+          `<div class="corner-full corner-top-sky-400 corner-right-lime-500 corner-bottom-rose-500 corner-left-amber-400 bg-white px-10 py-8 text-center" style="--pix-border-size: 10px">
+  <span class="text-sky-500">top</span> ·
+  <span class="text-lime-600">right</span> ·
+  <span class="text-rose-500">bottom</span> ·
+  <span class="text-amber-500">left</span>
+</div>`,
+        ),
+        p(`Each side is a CSS variable, and each has its own utility. <code>corner-{color}</code> paints the four sides at once, the side utilities repaint one of them.`),
+        table(
+          ['Class', 'Variable', 'Default shade on a button'],
+          [
+            ['corner-top-{color}', '<code>--pix-color-top</code>', 'the color mixed with 80% white'],
+            ['corner-right-{color}', '<code>--pix-color-right</code>', 'the color mixed with 50% white'],
+            ['corner-bottom-{color}', '<code>--pix-color-bottom</code>', 'the color mixed with 45% black'],
+            ['corner-left-{color}', '<code>--pix-color-left</code>', 'the color mixed with 25% black'],
+            ['corner-{color}', 'all four', '-'],
+          ],
+        ),
+        ex(`<button class="btn btn-blue-600 corner-full">derived</button>
+<button class="btn btn-blue-600 corner-full corner-black">one color</button>
+<button class="btn btn-blue-600 corner-full corner-black corner-bottom-yellow-400">one side</button>
+<button class="btn btn-blue-600 corner-full corner-top-white corner-bottom-blue-950">two sides</button>`),
+        p(`<code>corner-reverse</code> swaps top with bottom and left with right. The light now comes from below, and the block looks pressed in.`),
+        ex(`<button class="btn btn-[#3c8527] corner-full">raised</button>
+<button class="btn btn-[#3c8527] corner-full corner-reverse">pressed</button>
+<button class="btn btn-[#3c8527] corner-round">raised</button>
+<button class="btn btn-[#3c8527] corner-round corner-reverse">pressed</button>`),
+      ],
+    },
+    {
+      id: 'shapes',
+      title: 'Border styles',
+      items: [
+        p(`The <code>corner-*</code> classes decide where the four lines are drawn. They work on components and on any element.`),
+        ex(
+          `<div class="corner-full corner-[#421220] doc-swatch">corner-full</div>
+<div class="corner-void corner-[#421220] doc-swatch">corner-void</div>
+<div class="corner-x corner-[#421220] doc-swatch">corner-x</div>
+<div class="corner-y corner-[#421220] doc-swatch">corner-y</div>
+<div class="corner-round corner-[#421220] [--pix-background-color:white] doc-swatch">corner-round</div>`,
+          { stage: 'gap-6' },
+        ),
+        table(
+          ['Class', 'Draws', 'Effect on the size'],
+          [
+            ['corner-full', 'four lines inside the box', 'none: the border eats into the padding'],
+            ['corner-void', 'four lines outside the box, corners left empty', 'adds a margin of one border'],
+            ['corner-x', 'top and bottom lines only', 'none'],
+            ['corner-y', 'left and right lines only', 'none'],
+            ['corner-round', 'four lines with one pixel cut in each corner', 'sticks out by two borders above and below'],
+          ],
+        ),
+        note(`Components compensate for you: a <code>btn</code> is 48px tall on screen whether it is <code>corner-full</code>, <code>corner-void</code> or <code>corner-round</code>, so mixed borders still line up. See <a href="/docs/corners">Corners</a> for the full reference.`),
+      ],
+    },
+    {
+      id: 'sizes',
+      title: 'Sizes',
+      items: [
+        p(`Buttons and inputs share one scale, so a field and its button always have the same height.`),
+        table(
+          ['Suffix', 'Height', 'Classes'],
+          [
+            ['-xs', '2rem (32px)', '<code>btn-xs</code> <code>input-xs</code>'],
+            ['-sm', '2.5rem (40px)', '<code>btn-sm</code> <code>input-sm</code>'],
+            ['-md', '3rem (48px), the default', '<code>btn-md</code> <code>input-md</code>'],
+            ['-lg', '3.5rem (56px)', '<code>btn-lg</code> <code>input-lg</code>'],
+          ],
+        ),
+        ex(
+          `<div class="flex gap-2"><input class="input input-xs corner-full w-40" placeholder="input-xs" /><button class="btn btn-xs corner-full">btn-xs</button></div>
+<div class="flex gap-2"><input class="input input-sm corner-full w-40" placeholder="input-sm" /><button class="btn btn-sm corner-full">btn-sm</button></div>
+<div class="flex gap-2"><input class="input input-md corner-full w-40" placeholder="input-md" /><button class="btn btn-md corner-full">btn-md</button></div>
+<div class="flex gap-2"><input class="input input-lg corner-full w-40" placeholder="input-lg" /><button class="btn btn-lg corner-full">btn-lg</button></div>`,
+          { stage: 'flex-col' },
+        ),
+      ],
+    },
+    {
+      id: 'tailwind-variants',
+      title: 'Tailwind variants',
+      items: [
+        p(`Colors, corner colors, sizes and fonts are Tailwind utilities. Every Tailwind variant applies to them: <code>hover:</code>, <code>focus:</code>, <code>md:</code>, <code>dark:</code>, <code>group-hover:</code>...`),
+        ex(`<button class="btn btn-slate-600 hover:btn-red-500 corner-full">hover: color</button>
+<button class="btn btn-slate-600 corner-full hover:corner-yellow-300">hover: border</button>
+<button class="btn btn-slate-600 corner-full btn-sm md:btn-lg">sm, then lg from md</button>
+<button class="btn btn-slate-600 corner-full hover:cube-font">hover: font</button>`),
+        p(`Classes that change the structure of a component are written as they are, without a variant:`),
+        table(
+          ['Kind', 'Classes', 'Variants'],
+          [
+            ['color', '<code>btn-{color}</code> <code>notif-{color}</code> <code>toggle-{color}</code> <code>tooltip-{color}</code> <code>corner-{color}</code>', 'yes'],
+            ['size', '<code>btn-xs</code> ... <code>btn-lg</code>, <code>input-xs</code> ... <code>input-lg</code>', 'yes'],
+            ['font', '<code>cube-font</code> <code>cube-font-bold</code> <code>cube-font-mono</code>', 'yes'],
+            ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>corner-reverse</code> <code>btn-outline</code> <code>btn-square</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>tooltip-top</code> ...', 'no'],
+          ],
+          { plain: true },
+        ),
+      ],
+    },
+    {
+      id: 'overrides',
+      title: 'Plain Tailwind still wins',
+      items: [
+        p(`Components live in Tailwind's <code>components</code> layer, below utilities. Any utility you add overrides the component, with no <code>!</code> needed: padding, width, letter case, font weight, text color.`),
+        ex(`<button class="btn btn-indigo-600 corner-full">default</button>
+<button class="btn btn-indigo-600 corner-full normal-case tracking-normal">normal-case</button>
+<button class="btn btn-indigo-600 corner-full px-12">px-12</button>
+<button class="btn btn-indigo-600 corner-full text-yellow-300 font-black">text-yellow-300</button>`),
+        code(
+          `/* what the library ships, simplified */
+@layer components {
+  .btn { height: var(--pix-base-height); color: var(--pix-btn-fg); }
+}
+
+/* utilities come later in the cascade: they set variables or override properties */
+@utility btn-sm { --pix-base-height: 2.5rem; }
+@utility btn-*  { --pix-btn-value: --value(--color, [color]); }`,
+        ),
+      ],
+    },
+  ],
+};

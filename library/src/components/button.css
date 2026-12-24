@@ -8,12 +8,14 @@
     --pix-color-left: color-mix(in oklch, var(--pix-btn-value), black 25%);
     --pix-background-color: var(--pix-btn-value);
     --pix-base-height: 3rem;
+    --pix-btn-font-size: var(--text-base);
     --pix-btn-transition-duration: 0.2s;
 
     color: var(--pix-btn-fg);
     fill: currentColor;
 
-    @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2 text-base;
+    @apply select-none cursor-pointer uppercase text-center not-italic font-medium leading-normal tracking-wider inline-flex shrink-0 flex-wrap justify-center relative gap-2;
+    font-size: var(--pix-btn-font-size);
 
     padding: 0 calc(var(--pix-base-height) / 2);
     height: var(--pix-base-height);
@@ -24,14 +26,14 @@
       transform var(--pix-btn-transition-duration),
       background-color var(--pix-btn-transition-duration);
 
+    /* hover changes the variable, so corner-round's ::after follows */
     &:hover {
-      background-color: color-mix(in oklch, var(--pix-background-color), black 8%);
+      --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
     }
 
     &:active {
       transform: scale(0.95);
     }
-
 
     &.btn-outline {
       background-color: transparent;
@@ -41,13 +43,12 @@
 
       &:hover,
       &:hover * {
-        background-color: var(--pix-background-color);
+        background-color: var(--pix-btn-value);
         fill: currentColor;
       }
 
       &:not(:hover) {
         color: var(--pix-btn-value);
-
       }
 
       path {
@@ -56,37 +57,16 @@
       }
     }
 
-
     &.corner-void {
-      height: calc(var(--pix-base-height) - calc(2 * var(--pix-border-size)));
+      height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
     }
 
     &.corner-round {
-      height: calc(var(--pix-base-height) - calc(4 * var(--pix-border-size)));
+      height: calc(var(--pix-base-height) - 4 * var(--pix-border-size));
 
       &::after {
         transition: background-color var(--pix-btn-transition-duration);
       }
-    }
-
-    &.btn-xs {
-      @apply text-xs;
-      --pix-base-height: 2rem;
-    }
-
-    &.btn-sm {
-      @apply text-sm;
-      --pix-base-height: 2.5rem;
-    }
-
-    &.btn-md {
-      @apply text-base;
-      --pix-base-height: 3rem;
-    }
-
-    &.btn-lg {
-      @apply text-lg;
-      --pix-base-height: 3.5rem;
     }
 
     &.btn-square {
@@ -95,24 +75,55 @@
       place-items: center;
       width: var(--pix-base-height);
       aspect-ratio: 1 / 1;
-    }
 
+      /* the void border is outside the box: shrink the width like the height */
+      &.corner-void {
+        width: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
+      }
+    }
   }
 
-  /* .items-center > .btn.corner-void, .items-center > .btn.corner-round {
-    margin-top: 0;
-  } */
-
-  @supports (color: oklch(from white calc(1 - round(l, 1)) 0 h)) {
+  /*
+   * Automatic text color: white on the button color, black once it is light.
+   * The switch happens at --pix-contrast-threshold, an oklch lightness:
+   * 0.72 by default (white text on red-500, blue-500...), 0.5 for a plain
+   * "darker half white, lighter half black" rule. A theme color with a
+   * matching --color-*-content (btn-primary) overrides it through the
+   * utility below.
+   */
+  @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
     .btn {
       --pix-btn-fg: oklch(
         from var(--pix-btn-value)
-        calc(1 - round(l, 1))
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
         0
         h
       );
     }
   }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: btn-sm md:btn-md
+ */
+@utility btn-xs {
+  --pix-base-height: 2rem;
+  --pix-btn-font-size: var(--text-xs);
+}
+
+@utility btn-sm {
+  --pix-base-height: 2.5rem;
+  --pix-btn-font-size: var(--text-sm);
+}
+
+@utility btn-md {
+  --pix-base-height: 3rem;
+  --pix-btn-font-size: var(--text-base);
+}
+
+@utility btn-lg {
+  --pix-base-height: 3.5rem;
+  --pix-btn-font-size: var(--text-lg);
 }
 
 @utility btn-* {

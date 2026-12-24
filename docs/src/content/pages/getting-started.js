@@ -1,0 +1,65 @@
+import { p, ex, code, note, list } from '../helpers';
+
+export default {
+  slug: 'getting-started',
+  title: 'Getting started',
+  lead: `<p>PIX CSS is a pixel-art component library for Tailwind CSS v4. It is plain CSS:
+    no JavaScript plugin, no config file, nothing to build. You import one stylesheet and
+    write classes.</p>`,
+  sections: [
+    {
+      id: 'install',
+      title: 'Install',
+      items: [
+        p(`You need a project that already runs <a href="https://tailwindcss.com/docs/installation" target="_blank" rel="noopener">Tailwind CSS v4</a>. Then add the package:`),
+        code(`npm install pixcss`, 'plaintext'),
+        p(`Import it in your main stylesheet, right after Tailwind:`),
+        code(`@import "tailwindcss";
+@import "pixcss";`),
+        p(`That is the whole setup. The three pixel fonts ship with the package and are declared by the import, so there is no font file to copy.`),
+      ],
+    },
+    {
+      id: 'first-component',
+      title: 'Your first component',
+      items: [
+        p(`A component is one base class (<code>btn</code>), a color (<code>btn-red-500</code>) and a border style (<code>corner-full</code>). The color can be any color of your Tailwind theme or an arbitrary value.`),
+        ex(`<button class="btn btn-red-500 corner-full">Play</button>
+<button class="btn btn-[#3c8527] corner-round">Continue</button>
+<button class="btn btn-outline btn-blue-500">Options</button>`),
+        p(`From that single color the library derives the four border shades and picks a readable text color. You never write the shades yourself, unless you want to.`),
+      ],
+    },
+    {
+      id: 'how-to-read',
+      title: 'How to read these pages',
+      items: [
+        p(`Every example shows the result on top and the exact markup that produced it below. The preview is rendered from the printed code, so what you copy is what you see.`),
+        list([
+          `<a href="/docs/variants">Variants</a> explains the logic shared by all components: border styles, the four sides, colors, sizes.`,
+          `<a href="/docs/customization">Customization</a> lists the CSS variables and shows how to change them globally or locally.`,
+          `Each component page ends with a table of its classes and variables.`,
+        ]),
+      ],
+    },
+    {
+      id: 'browser-support',
+      title: 'Browser support',
+      items: [
+        p(`PIX CSS targets the same browsers as Tailwind CSS v4. Shades are computed with <code>color-mix()</code> and the automatic text color with relative color syntax.`),
+        note(`In a browser without relative color syntax, the automatic text color falls back to white. Set the text color yourself (<code>text-black</code>) on light buttons if you support such browsers.`),
+      ],
+    },
+    {
+      id: 'from-v3',
+      title: 'Coming from the Tailwind 3 plugin',
+      items: [
+        p(`The JavaScript plugin is gone. Remove it from the <code>plugins</code> array of <code>tailwind.config.js</code> and import the stylesheet as shown above. Class names are unchanged.`),
+        list([
+          `Sizes (<code>btn-sm</code>, <code>input-lg</code>) are now real utilities, so <code>md:btn-lg</code> works.`,
+          `The important modifier moved to the end in Tailwind 4: <code>!flex</code> becomes <code>flex!</code>.`,
+        ]),
+      ],
+    },
+  ],
+};
