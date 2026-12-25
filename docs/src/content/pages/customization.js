@@ -231,8 +231,10 @@ export default {
             ['--font-cube', 'system monospace', 'pixel font of <code>font-cube</code>: name yours here, see <a href="/docs/fonts">Fonts</a>'],
             ['--font-cube-bold', 'system monospace', 'pixel font of <code>font-cube-bold</code>'],
             ['--font-cube-mono', 'system monospace', 'pixel font of <code>font-cube-mono</code>'],
+            ['--pix-license', 'a line of text', 'names the library and its licence in the CSS you ship: not a setting, see below'],
           ],
         ),
+        note(`<code>--pix-license</code> draws nothing. It is the one variable to leave alone: it is how the library and its <a href="/docs/getting-started#licence">licence</a> stay identified in a minified stylesheet, where comments are gone, and the licence asks you not to remove or change it.`),
         p(`Buttons and inputs:`),
         table(
           ['Variable', 'Default', 'Role'],

@@ -1,16 +1,27 @@
-# PIXCSS
+<div align="center">
 
-Pixel-art components for Tailwind CSS v4. Plain CSS: no JavaScript plugin, no
-config file, nothing to build.
+<a href="https://pixcss.com"><img src="https://pixcss.com/logo.svg" alt="PIX CSS logo" width="120" height="120"></a>
 
-```html
-<button class="btn btn-red-500 corner-full">Play</button>
-```
+<h1>PIX CSS</h1>
 
-One base class (`btn`), one color (`btn-red-500`, any color of your theme or
-`btn-[#hex]`) and one border style (`corner-full`, `corner-void`,
-`corner-round`). The library derives the border shades and a readable text
-color from that single color.
+<p>
+  <b>Pixel-art components for Tailwind CSS v4.</b><br>
+  Plain CSS: no JavaScript plugin, no config file.
+</p>
+
+<p>
+  <a href="https://pixcss.com/docs/getting-started">Documentation</a> ·
+  <a href="https://pixcss.com/docs/button">Components</a> ·
+  <a href="https://pixcss.com/docs/customization">Customization</a> ·
+  <a href="LICENCE.md">Licence</a> ·
+  <a href="https://github.com/t-lecoublet/PIXCSS/blob/main/TARIFS.md">Prices</a>
+</p>
+
+<a href="https://pixcss.com"><img src="https://pixcss.com/readme/hero.png" alt="A game screen built with PIX CSS: dialog box, buttons, form fields, alert, key caps, character card, inventory and score table" width="900"></a>
+
+</div>
+
+PIX CSS is in beta: class names and looks can still change.
 
 ## Install
 
@@ -25,17 +36,42 @@ npm install pixcss
 @import "pixcss";
 ```
 
+```html
+<button class="btn btn-red-500 corner-full">Play</button>
+```
+
+<img src="https://pixcss.com/readme/quick.png" alt="Six Play buttons: three border styles in red, then green, yellow and black" width="640">
+
+One base class (`btn`), one color (`btn-red-500`, any color of your theme or
+`btn-[#hex]`) and one border style (`corner-full`, `corner-void`,
+`corner-round`). The library works out the border shades and a readable text
+color from that single color.
+
 ## What is inside
 
-Button, input, checkbox, radio, toggle, card, notif, alert, progress, key cap,
-tooltip, code window, details, sidebar, the `corner-*` borders and a few image
-frames.
+[Button](https://pixcss.com/docs/button),
+[input](https://pixcss.com/docs/input),
+[checkbox](https://pixcss.com/docs/checkbox),
+[radio](https://pixcss.com/docs/radio),
+[toggle](https://pixcss.com/docs/toggle),
+[card](https://pixcss.com/docs/card),
+[notif](https://pixcss.com/docs/notif),
+[alert](https://pixcss.com/docs/alert),
+[progress](https://pixcss.com/docs/progress),
+[key cap](https://pixcss.com/docs/kbd),
+[tooltip](https://pixcss.com/docs/tooltip),
+[code window](https://pixcss.com/docs/code),
+[details](https://pixcss.com/docs/details),
+[sidebar](https://pixcss.com/docs/sidebar),
+the [`corner-*` borders](https://pixcss.com/docs/corners) and a few
+[image frames](https://pixcss.com/docs/frames).
 
 - Colors and sizes are Tailwind utilities, so variants work:
   `hover:btn-emerald-500`, `md:btn-lg`, `dark:corner-white`.
 - Everything is driven by CSS variables (`--pix-border-size`,
   `--pix-btn-value`...) that you can set in `@theme`, on a container or on one
-  element.
+  element. They are listed on the
+  [customization page](https://pixcss.com/docs/customization).
 - Theme colors work out of the box: declare `--color-primary` and
   `--color-primary-content` in `@theme`, write `btn-primary`.
 - Buttons, fields and toggles have their disabled, invalid and keyboard-focus
@@ -67,22 +103,27 @@ With a prefix (`@import "tailwindcss" prefix(tw)`) the classes take it like
 Tailwind's own: `tw:btn tw:btn-red-500 tw:corner-full`. The names a component
 only reads keep their spelling: `btn-outline`, `card-content`, `tooltip-open`...
 
+The import also adds one variable, `--pix-license`, that names the library and
+its licence in your stylesheet. It draws nothing; the licence asks you to leave
+it in place.
+
 ## Fonts
 
 The pixel fonts of the documentation are not in the package. Download them
 from the [`fonts` folder](https://github.com/t-lecoublet/PIXCSS/tree/main/fonts)
 of the repository, declare them with `@font-face` and name them in
 `--font-cube`, `--font-cube-bold` and `--font-cube-mono`. The classes
-`font-cube`, `font-cube-bold` and `font-cube-mono` then use them.
+`font-cube`, `font-cube-bold` and `font-cube-mono` then use them. The
+[fonts page](https://pixcss.com/docs/fonts) shows the CSS to write.
 
 ## Documentation
 
-Every component, with live examples, is documented in the `docs` app of the
-[repository](https://github.com/t-lecoublet/PIXCSS).
+Every component, with live examples and the code to copy, is on
+[pixcss.com](https://pixcss.com/docs/getting-started).
 
 ## Licence
 
-PIXCSS is free for non-commercial use only. It is not open source.
+PIX CSS is free for non-commercial use only. It is not open source.
 
 Any use that brings, directly or indirectly, money, goods, services or any
 other economic advantage (an online shop, a site with ads, a paid product, a
@@ -92,6 +133,7 @@ licence.
 
 The binding text is [LICENCE.md](LICENCE.md) (French, with an English
 translation). The prices of the commercial licence are in
-[TARIFS.md](https://github.com/t-lecoublet/PIXCSS/blob/main/TARIFS.md).
+[TARIFS.md](https://github.com/t-lecoublet/PIXCSS/blob/main/TARIFS.md). To ask
+for a commercial licence, write to pixcss@proton.me.
 Versions before 1.0.0 are not covered by this licence and are no longer
 offered.

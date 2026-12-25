@@ -140,9 +140,9 @@ const codeWithout = `<section class="bg-[white] border-[solid] border-[gray] asp
                     <article class="point corner-full corner-[#421220]">
                         <h3><PixelIcon :rows="iconReuse" class="h-6 w-7" /> Reusable components</h3>
                         <p class="font-cube">
-                            <span class="text-[#E15F40]">Pix</span> is a collection of free
+                            <span class="text-[#E15F40]">Pix</span> is a collection of
                             <a href="https://tailwindcss.com" target="_blank" rel="noopener" class="underline">Tailwind CSS</a>
-                            components that can be use and reused throughout your project.
+                            components, free for non-commercial use, that can be used and reused throughout your project.
                         </p>
                     </article>
                     <article class="point corner-full corner-[#421220]">

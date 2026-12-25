@@ -40,6 +40,7 @@ const burger = ['##########', '..........', '..........', '##########', '.......
           <img src="/logo.svg" alt="" class="h-9 w-9" />
           <span class="text-[#fbe68f] ml-2 tracking-[.4rem]">PIX</span>
           <span class="text-[#E15F40] tracking-[.1rem]">CSS</span>
+          <span class="notif notif-[#fbe68f] font-cube text-xs ml-3" title="PIX CSS is in beta: names and looks can still change">Beta</span>
         </RouterLink>
 
         <nav class="hidden md:flex items-center gap-6 text-xl uppercase tracking-wider text-[#fbe68f]">
@@ -48,7 +49,7 @@ const burger = ['##########', '..........', '..........', '##########', '.......
           <RouterLink to="/docs/customization" class="hover:text-white">Customize</RouterLink>
           <a :href="repo" target="_blank" rel="noopener" class="hover:text-white">GitHub</a>
         </nav>
-        <span class="notif notif-[#E15F40] notif-shadow font-cube text-sm">Tailwind v4</span>
+        <span class="notif notif-[#E15F40] notif-shadow font-cube text-sm max-sm:hidden">Tailwind v4</span>
       </div>
     </header>
 

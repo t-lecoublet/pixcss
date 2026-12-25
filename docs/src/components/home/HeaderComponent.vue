@@ -49,6 +49,7 @@ async function copyInstall(e) {
                 <img src="/logo.svg" alt="" class="h-10 w-10 my-auto " />
                 <span class="text-[#fbe68f] ml-2 hidden sm:block" style="letter-spacing: .4rem;">PIX</span>
                 <span class="text-[#E15F40] hidden sm:block" style="letter-spacing: .1rem;">CSS</span>
+                <span class="notif notif-[#fbe68f] font-cube text-xs normal-case ml-3 [text-shadow:none]" title="PIX CSS is in beta: names and looks can still change">Beta</span>
             </li>
             <li class="tracking-wider"><RouterLink to="/docs/getting-started">Docs</RouterLink></li>
             <li class="tracking-wider"><RouterLink to="/docs/button">Components</RouterLink></li>
