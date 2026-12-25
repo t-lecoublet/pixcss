@@ -60,6 +60,12 @@ export default {
 <button class="btn btn-indigo-600 corner-full corner-reverse">pressed</button>
 <button class="btn btn-indigo-600 corner-round">raised</button>
 <button class="btn btn-indigo-600 corner-round corner-reverse">pressed</button>`),
+        p(`A round button can be rounder: add <code>corner-round-3</code>, <code>corner-round-4</code> or <code>corner-round-5</code> to <code>corner-round</code>. The button keeps its height. See <a href="/docs/corners#round">Corners</a>.`),
+        ex(`<button class="btn btn-[#3c8527] corner-round">corner-round</button>
+<button class="btn btn-[#3c8527] corner-round corner-round-3">corner-round-3</button>
+<button class="btn btn-[#3c8527] corner-round corner-round-4">corner-round-4</button>
+<button class="btn btn-[#3c8527] corner-round corner-round-5">corner-round-5</button>
+<button class="btn btn-lg btn-[#3c8527] corner-round corner-round-5">btn-lg</button>`),
         p(`Repaint the border, entirely or one side at a time.`),
         ex(`<button class="btn btn-amber-400 corner-full corner-black">corner-black</button>
 <button class="btn btn-amber-400 corner-void corner-[#421220]">void + color</button>
@@ -246,6 +252,7 @@ export default {
             ['btn-depth', 'stands on a base, pushed in by a press'],
             ['disabled / aria-disabled="true"', 'attributes, not classes: faded, no hover or press'],
             ['corner-full / corner-void / corner-round / corner-x / corner-y', 'border style'],
+            ['corner-round-3 / corner-round-4 / corner-round-5', 'with <code>corner-round</code>: a wider corner'],
             ['corner-reverse', 'inverted light, pressed look; <code>active:corner-reverse</code> for the time of a press'],
             ['corner-{color}', 'border color, also per side: <code>corner-top-{color}</code>...'],
           ],

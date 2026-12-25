@@ -94,7 +94,7 @@
     }
 
     &.corner-round:focus-visible {
-      outline-offset: calc(2px + 2 * var(--pix-border-size));
+      outline-offset: calc(2px + var(--pix-round) * var(--pix-border-size));
     }
 
     &:disabled {

@@ -43,7 +43,7 @@
     }
 
     &.corner-round {
-      height: calc(var(--pix-base-height) - 4 * var(--pix-border-size));
+      height: calc(var(--pix-base-height) - 2 * var(--pix-round) * var(--pix-border-size));
       padding-inline: calc(var(--pix-base-height) / 4 - var(--pix-border-size));
     }
   }

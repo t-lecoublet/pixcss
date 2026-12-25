@@ -39,6 +39,19 @@ npm run check
 It compiles the library the way a project using it would, and fails if a
 component no longer builds.
 
+## Rounded corners
+
+The pixels of `corner-round` and of its bigger sizes (`corner-round-3`...) are
+not written by hand. `library/tools/corner-round.mjs` computes them from a list
+of corner profiles and prints the CSS to paste in
+`library/src/components/corner.css`. It is a tool for whoever maintains the
+library: it is not in the package and nothing runs for its users.
+
+```bash
+cd library
+node tools/corner-round.mjs
+```
+
 ## What is planned
 
 See [TODO.md](TODO.md).

@@ -86,7 +86,18 @@ export default {
       id: 'round',
       title: 'Rounded corners',
       items: [
-        p(`<code>corner-round</code> draws its top and bottom lines outside the element, two pixels above and below. The fill of that extra area comes from <code>--pix-background-color</code>, not from a <code>bg-*</code> class.`),
+        p(`<code>corner-round</code> cuts a corner two pixels wide. Add <code>corner-round-3</code>, <code>corner-round-4</code> or <code>corner-round-5</code> for a wider one: the number is the width of the corner in pixels, and the steps follow a quarter circle.`),
+        ex(`<div class="corner-round corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round</div>
+<div class="corner-round corner-round-3 corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round-3</div>
+<div class="corner-round corner-round-4 corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round-4</div>
+<div class="corner-round corner-round-5 corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round-5</div>`, { stage: 'gap-8 py-10' }),
+        p(`The four sides keep their own colors, <code>corner-reverse</code> still flips the light, and the size takes variants: <code>md:corner-round-4</code>. With a bigger pixel the same corners read as real pixel art.`),
+        ex(`<div class="corner-round corner-round-5 corner-top-sky-400 corner-right-lime-500 corner-bottom-rose-500 corner-left-amber-400 [--pix-background-color:white] [--pix-border-size:6px] px-8 py-1">four colors</div>
+<div class="corner-round corner-round-4 corner-[#421220] [--pix-background-color:#fde68a] [--pix-border-size:6px] px-8 py-1">6px pixels</div>
+<button class="btn btn-[#E15F40] corner-round corner-round-4">button</button>
+<button class="btn btn-[#E15F40] corner-round corner-round-4 corner-reverse">reversed</button>
+<button class="btn btn-[#3c8527] corner-round corner-round-5 btn-depth">on a base</button>`, { stage: 'gap-8 py-14' }),
+        p(`<code>corner-round</code> draws its top and bottom lines outside the element, as many pixels above and below as the corner is wide (two by default). The fill of that extra area comes from <code>--pix-background-color</code>, not from a <code>bg-*</code> class.`),
         ex(`<div class="corner-round corner-[#421220] [--pix-background-color:#fde68a] px-6 py-2">--pix-background-color</div>
 <div class="corner-round corner-[#421220] bg-amber-200 px-6 py-2">bg-amber-200 only</div>`),
         note(`Components set <code>--pix-background-color</code> for you: on a <code>btn</code>, <code>corner-round</code> just works. On a plain element, set the variable as in the first box.`),
@@ -117,7 +128,7 @@ export default {
             ['corner-full', 'inset shadows', 'none added: the lines cover the edge of the padding'],
             ['corner-void', 'outer shadows', 'a margin of one border on each side'],
             ['corner-x / corner-y', 'inset shadows', 'none added'],
-            ['corner-round', 'side borders and a pseudo-element', 'side borders, plus a vertical margin of two borders'],
+            ['corner-round', 'side borders and a pseudo-element', 'side borders, plus a vertical margin as tall as the corner (two borders by default)'],
           ],
         ),
         note(`Because <code>corner-full</code> is an inset shadow, a child with a background that touches the edge covers it. Add padding of at least one border, or use <code>corner-void</code>.`),
@@ -131,6 +142,7 @@ export default {
           ['Class', 'Role'],
           [
             ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style'],
+            ['corner-round-3 / corner-round-4 / corner-round-5', 'with <code>corner-round</code>: a corner 3, 4 or 5 pixels wide; <code>corner-round-2</code> is the default; take variants'],
             ['corner-reverse', 'swap top with bottom and left with right; takes variants'],
             ['corner-{color}', 'color of the four lines'],
             ['corner-top-{color} / -right- / -bottom- / -left-', 'color of one line'],

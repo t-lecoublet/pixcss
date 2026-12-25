@@ -130,11 +130,14 @@
       }
     }
 
+    /* the corner sticks out above and below: the box gives that height back */
     &.corner-round {
-      height: calc(var(--pix-base-height) - 4 * var(--pix-border-size));
+      height: calc(var(--pix-base-height) - 2 * var(--pix-round) * var(--pix-border-size));
+      /* with a big corner the box is shorter than a line of text: keep it centered */
+      align-content: center;
 
       &:focus-visible {
-        outline-offset: calc(2px + 2 * var(--pix-border-size));
+        outline-offset: calc(2px + var(--pix-round) * var(--pix-border-size));
       }
 
       &::after {
@@ -194,15 +197,11 @@
           var(--pix-border-size) var(--pix-btn-base) var(--pix-btn-depth-color);
       }
 
-      /* three steps, one per row of the rounded corner; they are painted under the ::after */
+      /* corner-round draws the base itself, following its corner */
       &.corner-round {
-        margin-bottom: calc(2 * var(--pix-border-size) + var(--pix-btn-depth));
-        box-shadow:
-          0 var(--pix-btn-base) var(--pix-btn-depth-color),
-          0 calc(2 * var(--pix-border-size) + var(--pix-btn-base)) 0 calc(var(--pix-border-size) * -1)
-            var(--pix-btn-depth-color),
-          0 calc(4 * var(--pix-border-size) + var(--pix-btn-base)) 0 calc(var(--pix-border-size) * -2)
-            var(--pix-btn-depth-color);
+        --pix-round-base: var(--pix-btn-base);
+        --pix-round-base-color: var(--pix-btn-depth-color);
+        margin-bottom: calc(var(--pix-round) * var(--pix-border-size) + var(--pix-btn-depth));
       }
     }
 
