@@ -4,52 +4,54 @@
  *   Content
  * </details>
  * The class is needed: a <details> without it keeps the browser's look.
+ *
+ * A Tailwind utility: nothing is written to the CSS until the class is used.
+ * The <summary> is reached through :where(), so that a Tailwind class put on
+ * it (normal-case, mb-0, after:bg-red-500) still wins.
  */
-@layer components {
-  .details {
+@utility details {
+  position: relative;
+  width: 100%;
+  padding-inline: 0.5rem;
+
+  > :where(summary) {
     position: relative;
-    width: 100%;
-    padding-inline: 0.5rem;
+    list-style: none;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    text-transform: uppercase;
+    font-weight: 700;
 
-    > summary {
-      position: relative;
-      list-style: none;
-      margin-bottom: 0.75rem;
-      cursor: pointer;
-      -webkit-user-select: none;
-      user-select: none;
-      text-transform: uppercase;
-      font-weight: 700;
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      &::marker {
-        content: "";
-      }
-
-      /* pixel chevron, in the text color */
-      &::after {
-        content: "";
-        clip-path: polygon(0% 0%, 0% 25%, 14.286% 25%, 14.286% 50%, 28.572% 50%, 28.572% 75%, 42.858% 75%, 42.858% 100%, 57.142% 100%, 57.142% 75%, 71.428% 75%, 71.428% 50%, 85.714% 50%, 85.714% 25%, 100% 25%, 100% 0%, 85.714% 0%, 85.714% 25%, 71.428% 25%, 71.428% 50%, 57.142% 50%, 57.142% 75%, 42.858% 75%, 42.858% 50%, 28.572% 50%, 28.572% 25%, 14.286% 25%, 14.286% 0%);
-        display: block;
-        position: absolute;
-        right: 0;
-        top: calc(50% - 0.25rem);
-        height: 0.5rem;
-        aspect-ratio: 14 / 8;
-        background-color: currentColor;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--pix-focus-color, currentColor);
-        outline-offset: 2px;
-      }
+    &::-webkit-details-marker {
+      display: none;
     }
 
-    &[open] > summary::after {
-      rotate: 180deg;
+    &::marker {
+      content: "";
     }
+
+    /* pixel chevron, in the text color */
+    &::after {
+      content: "";
+      clip-path: polygon(0% 0%, 0% 25%, 14.286% 25%, 14.286% 50%, 28.572% 50%, 28.572% 75%, 42.858% 75%, 42.858% 100%, 57.142% 100%, 57.142% 75%, 71.428% 75%, 71.428% 50%, 85.714% 50%, 85.714% 25%, 100% 25%, 100% 0%, 85.714% 0%, 85.714% 25%, 71.428% 25%, 71.428% 50%, 57.142% 50%, 57.142% 75%, 42.858% 75%, 42.858% 50%, 28.572% 50%, 28.572% 25%, 14.286% 25%, 14.286% 0%);
+      display: block;
+      position: absolute;
+      right: 0;
+      top: calc(50% - 0.25rem);
+      height: 0.5rem;
+      aspect-ratio: 14 / 8;
+      background-color: currentColor;
+    }
+  }
+
+  > :where(summary:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, currentColor);
+    outline-offset: 2px;
+  }
+
+  &:where([open]) > :where(summary)::after {
+    rotate: 180deg;
   }
 }

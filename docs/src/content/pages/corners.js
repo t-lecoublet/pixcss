@@ -141,7 +141,7 @@ export default {
         table(
           ['Class', 'Role'],
           [
-            ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style'],
+            ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style; take variants on a plain element (<code>md:corner-full</code>), one style without variant on a component'],
             ['corner-round-3 / corner-round-4 / corner-round-5', 'with <code>corner-round</code>: a corner 3, 4 or 5 pixels wide; <code>corner-round-2</code> is the default; take variants'],
             ['corner-reverse', 'swap top with bottom and left with right; takes variants'],
             ['corner-{color}', 'color of the four lines'],

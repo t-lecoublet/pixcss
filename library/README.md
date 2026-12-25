@@ -41,19 +41,26 @@ frames.
 - Buttons, fields and toggles have their disabled, invalid and keyboard-focus
   styles built in.
 
-## Importing less
+## Only what you use
 
-The image frames and the font classes cost nothing until you use them. The
-other components are always in your CSS (about 40 KB before compression). To
-take only some of them, import their files after the two that every component
-relies on:
+Every class of the library is a Tailwind utility: it is written to your CSS
+only when Tailwind finds it in your files, it takes variants (`md:btn`,
+`hover:alert-fill`) and it can go in `@apply`. With no class of the library in
+use, the import adds about 100 bytes; a button with one corner style adds about
+7 KB before compression (1.2 KB gzipped).
 
-```css
-@import "tailwindcss";
-@import "pixcss/components/theme";
-@import "pixcss/components/corner";
-@import "pixcss/components/button";
-```
+Tailwind looks for class names as plain words, so `input`, `code`, `details`,
+`card`, `alert`, `progress` and `sidebar` are usually found in a project even
+when the component is not used. Their rules cost 1 to 3 KB each and do nothing
+as long as no element carries the class.
+
+Tailwind classes next to a component still win (`btn h-20`, `input w-64`). Your
+own rules that change a component must be outside any layer or be utilities
+themselves: the library is in the `utilities` layer, above `components`.
+
+With a prefix (`@import "tailwindcss" prefix(tw)`) the classes take it like
+Tailwind's own: `tw:btn tw:btn-red-500 tw:corner-full`. The names a component
+only reads keep their spelling: `btn-outline`, `card-content`, `tooltip-open`...
 
 ## Fonts
 

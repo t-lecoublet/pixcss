@@ -6,10 +6,16 @@
  *
  * One color does everything: the border, a light tint of it as background and
  * a dark shade of it as text. alert-fill uses the plain color as background
- * instead. A .notif directly inside takes the color of the alert.
+ * instead. A .notif inside takes the color of the alert, through
+ * --pix-notif-default.
+ *
+ * alert and alert-fill are Tailwind utilities: nothing is written to the CSS
+ * until they are used, and they take variants (md:alert, hover:alert-fill).
  */
-@layer components {
-  .alert {
+@utility alert {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when alert itself comes with a variant (md:alert) */
+  :where(&) {
     --pix-alert-value: --theme(--color-gray-600);
     --pix-alert-content: white;
     --pix-alert-fg: color-mix(in oklch, var(--pix-alert-value), black 60%);
@@ -18,32 +24,10 @@
     --pix-color-right: var(--pix-alert-value);
     --pix-color-bottom: var(--pix-alert-value);
     --pix-color-left: var(--pix-alert-value);
+    --pix-notif-default: var(--pix-alert-value);
 
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    color: var(--pix-alert-fg);
-    background-color: var(--pix-background-color);
-
-    > .notif {
-      --pix-notif-value: var(--pix-alert-value);
-      flex: none;
-    }
-
-    &.alert-fill {
-      --pix-background-color: var(--pix-alert-value);
-      --pix-alert-fg: var(--pix-alert-content);
-
-      > .notif {
-        --pix-notif-value: var(--pix-alert-content);
-      }
-    }
-  }
-
-  /* automatic text color of alert-fill, white or black: same rule as .btn */
-  @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
-    .alert {
+    /* automatic text color of alert-fill, white or black: same rule as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
       --pix-alert-content: oklch(
         from var(--pix-alert-value)
         clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
@@ -52,6 +36,24 @@
       );
     }
   }
+
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: var(--pix-alert-fg);
+  background-color: var(--pix-background-color);
+
+  > :where(.notif, [class*=":notif"]) {
+    flex: none;
+  }
+}
+
+/* only variables: printed after .alert whatever the order of the classes */
+@utility alert-fill {
+  --pix-background-color: var(--pix-alert-value);
+  --pix-alert-fg: var(--pix-alert-content);
+  --pix-notif-default: var(--pix-alert-content);
 }
 
 @utility alert-* {

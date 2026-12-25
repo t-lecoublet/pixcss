@@ -4,9 +4,16 @@
  * (--pix-code-header), the pale background and the dots (--pix-code-accent)
  * and the dark frame (--pix-color-*). Each can also be set on its own.
  * A <header> before the <pre> replaces the default bar and its dots.
+ *
+ * code is a Tailwind utility: nothing is written to the CSS until it is used,
+ * and it takes variants (md:code). The <pre> and the <header> are reached
+ * through :where(), so that every rule weighs one class and a Tailwind class
+ * put on them (h-12 on the header, px-8 on the pre) still wins.
  */
-@layer components {
-  .code {
+@utility code {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when code itself comes with a variant (md:code) */
+  :where(&) {
     --pix-code-value: --theme(--color-gray-600);
     --pix-code-header: var(--pix-code-value);
     --pix-code-accent: color-mix(in oklch, var(--pix-code-value), white 88%);
@@ -15,90 +22,90 @@
     --pix-color-bottom: var(--pix-code-frame);
     --pix-color-left: var(--pix-code-frame);
     --pix-color-right: var(--pix-code-frame);
+  }
 
-    background-color: var(--pix-code-accent);
+  background-color: var(--pix-code-accent);
+  position: relative;
+  min-height: 100px;
+  padding: var(--pix-border-size);
+
+  :where(pre)::before,
+  :where(header) {
+    color: var(--pix-code-accent);
+    content: "";
+    width: 100%;
+    height: 35px;
+    border-bottom: var(--pix-border-size) solid var(--pix-color-bottom);
+    background-color: var(--pix-code-header);
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+  }
+
+  /* the three dots of the default header: pixel dots (a 15px square with its
+     four corner pixels cut), each drawn as two crossed bars */
+  :where(pre)::after {
+    --pix-code-dot: linear-gradient(var(--pix-code-accent), var(--pix-code-accent));
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    height: 15px;
+    width: 65px;
+    background-image:
+      var(--pix-code-dot), var(--pix-code-dot),
+      var(--pix-code-dot), var(--pix-code-dot),
+      var(--pix-code-dot), var(--pix-code-dot);
+    background-repeat: no-repeat;
+    background-size:
+      15px 9px, 9px 15px,
+      15px 9px, 9px 15px,
+      15px 9px, 9px 15px;
+    background-position:
+      0 3px, 3px 0,
+      25px 3px, 28px 0,
+      50px 3px, 53px 0;
+  }
+
+  :where(pre)::before {
+    position: absolute;
+    top: var(--pix-border-size);
+    left: var(--pix-border-size);
+    width: calc(100% - 2 * var(--pix-border-size));
+  }
+
+  :where(header) {
     position: relative;
-    min-height: 100px;
-    padding: var(--pix-border-size);
+    gap: 10px;
+    padding-right: 10px;
+  }
 
-    pre::before,
-    header {
-      color: var(--pix-code-accent);
-      content: "";
+  /* a custom <header> replaces the default one */
+  > :where(pre:not(:first-child))::after,
+  > :where(pre:not(:first-child))::before {
+    display: none;
+  }
+
+  > :where(pre) {
+    padding: 0 10px;
+  }
+
+  > :where(pre:first-child) {
+    padding-top: 50px;
+  }
+
+  > :where(pre:last-child) {
+    padding-bottom: 15px;
+  }
+
+  &:where(:is(.corner-void, [class*=":corner-void"])) {
+    padding: 0;
+
+    :where(pre)::before {
       width: 100%;
-      height: 35px;
-      border-bottom: var(--pix-border-size) solid var(--pix-color-bottom);
-      background-color: var(--pix-code-header);
-      margin-bottom: 15px;
-      display: flex;
-      justify-content: end;
-      align-items: center;
-    }
-
-    /* the three dots of the default header: pixel dots (a 15px square with its
-       four corner pixels cut), each drawn as two crossed bars */
-    pre::after {
-      --pix-code-dot: linear-gradient(var(--pix-code-accent), var(--pix-code-accent));
-      content: "";
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      height: 15px;
-      width: 65px;
-      background-image:
-        var(--pix-code-dot), var(--pix-code-dot),
-        var(--pix-code-dot), var(--pix-code-dot),
-        var(--pix-code-dot), var(--pix-code-dot);
-      background-repeat: no-repeat;
-      background-size:
-        15px 9px, 9px 15px,
-        15px 9px, 9px 15px,
-        15px 9px, 9px 15px;
-      background-position:
-        0 3px, 3px 0,
-        25px 3px, 28px 0,
-        50px 3px, 53px 0;
-    }
-
-    pre::before {
-      position: absolute;
-      top: var(--pix-border-size);
-      left: var(--pix-border-size);
-      width: calc(100% - 2 * var(--pix-border-size));
-    }
-
-    header {
-      position: relative;
-      gap: 10px;
-      padding-right: 10px;
-    }
-
-    /* a custom <header> replaces the default one */
-    > pre:not(:first-child)::after,
-    > pre:not(:first-child)::before {
-      display: none;
-    }
-
-    > pre {
-      padding: 0 10px;
-    }
-
-    > pre:first-child {
-      padding-top: 50px;
-    }
-
-    > pre:last-child {
-      padding-bottom: 15px;
-    }
-
-    &.corner-void {
-      padding: 0;
-
-      pre::before {
-        width: 100%;
-        left: 0;
-        top: 0;
-      }
+      left: 0;
+      top: 0;
     }
   }
 }

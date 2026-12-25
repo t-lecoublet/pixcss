@@ -93,6 +93,7 @@ export default {
           ['Variable', 'Default', 'Role'],
           [
             ['--pix-notif-value', '#d6d6d6', 'background color'],
+            ['--pix-notif-default', 'none', 'color of the notifs inside an element when they have no color class; an alert sets it'],
             ['--pix-notif-fg', 'automatic', 'text color'],
             ['--pix-shadow', '40% darker', 'shadow color'],
           ],

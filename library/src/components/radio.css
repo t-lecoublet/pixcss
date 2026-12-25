@@ -14,9 +14,15 @@
  *
  * radio-sm is too small for two steps per corner: it cuts one cell only, like
  * corner-round.
+ *
+ * radio is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants (md:radio). The states are written with
+ * :where(), so every rule weighs one class and a Tailwind class still wins.
  */
-@layer components {
-  .radio {
+@utility radio {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when radio itself comes with a variant */
+  :where(&) {
     --pix-radio-value: --theme(--color-gray-600);
     --pix-radio-pixel: 2px;
     --pix-background-color: #ffffff;
@@ -30,71 +36,71 @@
     --pix-radio-mark: transparent;
     --pix-radio-cut: calc(2 * var(--pix-border-size));
     --pix-radio-joint: var(--pix-border-size);
+  }
 
-    appearance: none;
-    display: inline-block;
-    flex: none;
-    vertical-align: middle;
-    cursor: pointer;
-    width: calc(9 * var(--pix-radio-pixel) + 2 * var(--pix-border-size));
-    height: calc(9 * var(--pix-radio-pixel) + 2 * var(--pix-border-size));
-    background-color: transparent;
-    background-repeat: no-repeat;
-    /* from front to back: the dot (2), the border lines (4), the corner
-       pixels (4), the fill (2) */
-    background-image:
-      linear-gradient(var(--pix-radio-mark), var(--pix-radio-mark)),
-      linear-gradient(var(--pix-radio-mark), var(--pix-radio-mark)),
-      linear-gradient(var(--pix-color-top), var(--pix-color-top)),
-      linear-gradient(var(--pix-color-bottom), var(--pix-color-bottom)),
-      linear-gradient(var(--pix-color-left), var(--pix-color-left)),
-      linear-gradient(var(--pix-color-right), var(--pix-color-right)),
-      linear-gradient(var(--pix-color-left), var(--pix-color-left)),
-      linear-gradient(var(--pix-color-left), var(--pix-color-left)),
-      linear-gradient(var(--pix-color-right), var(--pix-color-right)),
-      linear-gradient(var(--pix-color-right), var(--pix-color-right)),
-      linear-gradient(var(--pix-background-color), var(--pix-background-color)),
-      linear-gradient(var(--pix-background-color), var(--pix-background-color));
-    background-size:
-      calc(3 * var(--pix-radio-pixel)) calc(5 * var(--pix-radio-pixel)),
-      calc(5 * var(--pix-radio-pixel)) calc(3 * var(--pix-radio-pixel)),
-      calc(100% - 2 * var(--pix-radio-cut)) var(--pix-border-size),
-      calc(100% - 2 * var(--pix-radio-cut)) var(--pix-border-size),
-      var(--pix-border-size) calc(100% - 2 * var(--pix-radio-cut)),
-      var(--pix-border-size) calc(100% - 2 * var(--pix-radio-cut)),
-      var(--pix-radio-joint) var(--pix-radio-joint),
-      var(--pix-radio-joint) var(--pix-radio-joint),
-      var(--pix-radio-joint) var(--pix-radio-joint),
-      var(--pix-radio-joint) var(--pix-radio-joint),
-      calc(100% - 2 * var(--pix-border-size)) calc(100% - 2 * var(--pix-radio-cut)),
-      calc(100% - 2 * var(--pix-radio-cut)) calc(100% - 2 * var(--pix-border-size));
-    background-position:
-      center,
-      center,
-      center top,
-      center bottom,
-      left center,
-      right center,
-      var(--pix-border-size) var(--pix-border-size),
-      var(--pix-border-size) calc(100% - var(--pix-border-size)),
-      calc(100% - var(--pix-border-size)) var(--pix-border-size),
-      calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)),
-      center,
-      center;
+  appearance: none;
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  cursor: pointer;
+  width: calc(9 * var(--pix-radio-pixel) + 2 * var(--pix-border-size));
+  height: calc(9 * var(--pix-radio-pixel) + 2 * var(--pix-border-size));
+  background-color: transparent;
+  background-repeat: no-repeat;
+  /* from front to back: the dot (2), the border lines (4), the corner
+     pixels (4), the fill (2) */
+  background-image:
+    linear-gradient(var(--pix-radio-mark), var(--pix-radio-mark)),
+    linear-gradient(var(--pix-radio-mark), var(--pix-radio-mark)),
+    linear-gradient(var(--pix-color-top), var(--pix-color-top)),
+    linear-gradient(var(--pix-color-bottom), var(--pix-color-bottom)),
+    linear-gradient(var(--pix-color-left), var(--pix-color-left)),
+    linear-gradient(var(--pix-color-right), var(--pix-color-right)),
+    linear-gradient(var(--pix-color-left), var(--pix-color-left)),
+    linear-gradient(var(--pix-color-left), var(--pix-color-left)),
+    linear-gradient(var(--pix-color-right), var(--pix-color-right)),
+    linear-gradient(var(--pix-color-right), var(--pix-color-right)),
+    linear-gradient(var(--pix-background-color), var(--pix-background-color)),
+    linear-gradient(var(--pix-background-color), var(--pix-background-color));
+  background-size:
+    calc(3 * var(--pix-radio-pixel)) calc(5 * var(--pix-radio-pixel)),
+    calc(5 * var(--pix-radio-pixel)) calc(3 * var(--pix-radio-pixel)),
+    calc(100% - 2 * var(--pix-radio-cut)) var(--pix-border-size),
+    calc(100% - 2 * var(--pix-radio-cut)) var(--pix-border-size),
+    var(--pix-border-size) calc(100% - 2 * var(--pix-radio-cut)),
+    var(--pix-border-size) calc(100% - 2 * var(--pix-radio-cut)),
+    var(--pix-radio-joint) var(--pix-radio-joint),
+    var(--pix-radio-joint) var(--pix-radio-joint),
+    var(--pix-radio-joint) var(--pix-radio-joint),
+    var(--pix-radio-joint) var(--pix-radio-joint),
+    calc(100% - 2 * var(--pix-border-size)) calc(100% - 2 * var(--pix-radio-cut)),
+    calc(100% - 2 * var(--pix-radio-cut)) calc(100% - 2 * var(--pix-border-size));
+  background-position:
+    center,
+    center,
+    center top,
+    center bottom,
+    left center,
+    right center,
+    var(--pix-border-size) var(--pix-border-size),
+    var(--pix-border-size) calc(100% - var(--pix-border-size)),
+    calc(100% - var(--pix-border-size)) var(--pix-border-size),
+    calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)),
+    center,
+    center;
 
-    &:checked {
-      --pix-radio-mark: var(--pix-radio-value);
-    }
+  &:where(:checked) {
+    --pix-radio-mark: var(--pix-radio-value);
+  }
 
-    &:focus-visible {
-      outline: 2px solid var(--pix-focus-color, var(--pix-radio-value));
-      outline-offset: 2px;
-    }
+  &:where(:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-radio-value));
+    outline-offset: 2px;
+  }
 
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-    }
+  &:where(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 }
 

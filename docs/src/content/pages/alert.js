@@ -22,7 +22,7 @@ export default {
       id: 'colors',
       title: 'Colors',
       items: [
-        p(`<code>alert-{color}</code> is the border. The background is a light tint of it and the text a dark shade, so one class is enough. A <code>notif</code> placed directly inside takes the same color and makes a good icon.`),
+        p(`<code>alert-{color}</code> is the border. The background is a light tint of it and the text a dark shade, so one class is enough. A <code>notif</code> inside takes the same color and makes a good icon.`),
         ex(
           `<div class="alert alert-sky-600 corner-full w-full max-w-lg" role="status">
   <span class="notif notif-shadow font-cube">i</span>

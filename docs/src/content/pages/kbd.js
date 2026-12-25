@@ -90,6 +90,7 @@ export default {
   <dd>Pause</dd>
 </dl>`,
         ),
+        note(`Like every component, <code>kbd</code> is a Tailwind utility: it takes variants (<code>md:kbd</code>), it can go in <code>@apply</code>, and it is only in your CSS if you use it. Any Tailwind class next to it still wins: <code>kbd h-12 px-6</code>.`),
         note(`A <code>kbd</code> only shows a key. For something to click, use a <a href="/docs/button">button</a>: it has the same relief.`),
       ],
     },

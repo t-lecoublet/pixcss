@@ -16,4 +16,35 @@
 @source inline("font-cube font-cube-bold md:font-cube-mono cube-font cube-font-bold cube-font-mono");
 @source inline("corner-transparent corner-top-transparent hover:corner-left-transparent corner-current corner-bottom-current md:corner-right-current");
 @source inline("checkbox checkbox-sm md:checkbox-lg checkbox-red-500 checkbox-[#E15F40] radio radio-lg radio-blue-500 hover:radio-[#E15F40]");
-@source inline("progress progress-flat progress-lime-400 alert alert-fill alert-sky-600 kbd kbd-xs sm:kbd-lg kbd-amber-300");
+@source inline("progress progress-flat md:progress-flat progress-lime-400 alert alert-fill hover:alert-fill alert-sky-600 kbd md:kbd kbd-xs sm:kbd-lg kbd-amber-300");
+@source inline("hover:corner-round md:corner-void md:corner-full corner-x corner-y");
+@source inline("md:notif md:alert md:progress md:card md:code md:details md:input md:checkbox md:radio md:btn md:toggle-switch md:toggle-classic md:tooltip md:sidebar");
+
+/* a structure class that is a utility can be applied */
+.check-apply-kbd {
+  @apply kbd kbd-sm;
+}
+
+.check-apply-batch {
+  @apply notif notif-red-500 alert alert-fill progress progress-flat card code details;
+}
+
+.check-apply-forms {
+  @apply input input-sm checkbox checkbox-lg radio radio-red-500;
+}
+
+.check-apply-controls {
+  @apply btn btn-sm btn-red-500 tooltip tooltip-red-500 sidebar;
+}
+
+.check-apply-toggle {
+  @apply toggle-switch toggle-blue-500;
+}
+
+.check-apply-corner {
+  @apply corner-full corner-red-500;
+}
+
+.check-apply-round {
+  @apply corner-round corner-round-3;
+}

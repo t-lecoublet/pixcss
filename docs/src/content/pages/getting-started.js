@@ -54,16 +54,21 @@ export default {
     },
     {
       id: 'partial',
-      title: 'Importing less, or with a prefix',
+      title: 'Only what you use, and prefixes',
       items: [
-        p(`The image frames and the font classes cost nothing until you use them. The other components are always in your CSS, about 40 KB before compression. To take only some of them, import their files one by one, after the two that every component relies on:`),
+        p(`Every class of the library is a Tailwind utility, like <code>flex</code> or <code>px-4</code>: Tailwind writes it to your CSS only when it finds it in your files. A project that uses the button and one corner style gets the button and that corner style, nothing else. With no class of the library in use, the import adds about 100 bytes.`),
+        note(`Tailwind looks for class names as plain words. <code>input</code>, <code>code</code>, <code>details</code>, <code>card</code>, <code>alert</code>, <code>progress</code> or <code>sidebar</code> are words a project often contains (an <code>&lt;input&gt;</code> tag, the word "code" in a text), so their rules are usually written even when you do not use the component: 1 to 3 KB each before compression, and no effect on the page as long as no element carries the class.`),
+        p(`The components can also be imported one by one, after the two files every component relies on. It no longer saves weight; it only limits which class names exist.`),
         code(`@import "tailwindcss";
 @import "pixcss/components/theme";
 @import "pixcss/components/corner";
 @import "pixcss/components/button";
 @import "pixcss/components/input";`),
         p(`The file names are those of the components: <code>button</code>, <code>input</code>, <code>checkbox</code>, <code>radio</code>, <code>toggle</code>, <code>card</code>, <code>notif</code>, <code>alert</code>, <code>progress</code>, <code>kbd</code>, <code>tooltip</code>, <code>code</code>, <code>details</code>, <code>sidebar</code>, <code>frame</code> and <code>fonts</code>.`),
-        note(`With a Tailwind prefix (<code>@import "tailwindcss" prefix(tw)</code>), the base classes keep their name and the utilities take the prefix like Tailwind's own: <code>class="btn tw:btn-red-500 corner-full"</code>.`),
+        p(`With a Tailwind prefix (<code>@import "tailwindcss" prefix(tw)</code>), the classes of the library take the prefix like Tailwind's own, variants after it:`),
+        code(`<button class="tw:btn tw:btn-red-500 tw:md:btn-lg tw:corner-full">Save</button>
+<button class="tw:btn tw:btn-red-500 btn-outline">Cancel</button>`, 'xml'),
+        note(`The names a component only reads keep their spelling under a prefix: <code>btn-outline</code>, <code>btn-square</code>, <code>btn-depth</code>, <code>notif-shadow</code>, <code>toggle-horizontal</code>, <code>tooltip-open</code>, <code>card-content</code>, <code>sidebar-side</code>... They are the "read by a component" row of the table on the Variants page.`),
       ],
     },
     {

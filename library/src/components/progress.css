@@ -7,9 +7,14 @@
  * gets a lighter top and a darker bottom (progress-flat removes them). The
  * track is the background of the element, so bg-white changes it. Height and
  * width are plain Tailwind: h-3, w-64.
+ *
+ * progress and progress-flat are Tailwind utilities: nothing is written to
+ * the CSS until they are used, and they take variants (md:progress-flat).
  */
-@layer components {
-  .progress {
+@utility progress {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when progress itself comes with a variant (md:progress) */
+  :where(&) {
     --pix-progress-value: --theme(--color-gray-600);
     --pix-progress-light: color-mix(in oklch, var(--pix-progress-value), white 45%);
     --pix-progress-dark: color-mix(in oklch, var(--pix-progress-value), black 35%);
@@ -18,72 +23,67 @@
     --pix-color-right: var(--pix-background-color);
     --pix-color-bottom: var(--pix-background-color);
     --pix-color-left: var(--pix-background-color);
+  }
 
-    appearance: none;
-    display: block;
-    width: 100%;
-    height: 1.25rem;
-    border: none;
-    overflow: hidden;
-    background-color: var(--pix-background-color);
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1.25rem;
+  border: none;
+  overflow: hidden;
+  background-color: var(--pix-background-color);
 
-    /* Chromium and Safari */
-    &::-webkit-progress-bar {
-      background-color: transparent;
-    }
+  /* Chromium and Safari */
+  &::-webkit-progress-bar {
+    background-color: transparent;
+  }
+
+  &::-webkit-progress-value {
+    background-color: var(--pix-progress-value);
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-progress-light),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-progress-dark);
+  }
+
+  /* Firefox */
+  &::-moz-progress-bar {
+    background-color: var(--pix-progress-value);
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-progress-light),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-progress-dark);
+  }
+
+  /* the inset border is drawn over the content: keep the bar inside it */
+  &:where(:is(.corner-full, [class*=":corner-full"])) {
+    padding: var(--pix-border-size);
+  }
+
+  /* the void border is outside the box: stay inside the parent */
+  &:where(:is(.corner-void, [class*=":corner-void"])) {
+    width: calc(100% - 2 * var(--pix-border-size));
+  }
+
+  /* no value attribute: a block walks along the track */
+  &:where(:indeterminate) {
+    background-image: linear-gradient(var(--pix-progress-value), var(--pix-progress-value));
+    background-size: 25% 100%;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    animation: pix-progress 1.2s steps(4, jump-none) infinite;
 
     &::-webkit-progress-value {
-      background-color: var(--pix-progress-value);
-      box-shadow:
-        inset 0 var(--pix-border-size) var(--pix-progress-light),
-        inset 0 calc(var(--pix-border-size) * -1) var(--pix-progress-dark);
+      background-color: transparent;
+      box-shadow: none;
     }
 
-    /* Firefox */
     &::-moz-progress-bar {
-      background-color: var(--pix-progress-value);
-      box-shadow:
-        inset 0 var(--pix-border-size) var(--pix-progress-light),
-        inset 0 calc(var(--pix-border-size) * -1) var(--pix-progress-dark);
-    }
-
-    &.progress-flat {
-      --pix-progress-light: var(--pix-progress-value);
-      --pix-progress-dark: var(--pix-progress-value);
-    }
-
-    /* the inset border is drawn over the content: keep the bar inside it */
-    &.corner-full {
-      padding: var(--pix-border-size);
-    }
-
-    /* the void border is outside the box: stay inside the parent */
-    &.corner-void {
-      width: calc(100% - 2 * var(--pix-border-size));
-    }
-
-    /* no value attribute: a block walks along the track */
-    &:indeterminate {
-      background-image: linear-gradient(var(--pix-progress-value), var(--pix-progress-value));
-      background-size: 25% 100%;
-      background-repeat: no-repeat;
-      background-origin: content-box;
-      animation: pix-progress 1.2s steps(4, jump-none) infinite;
-
-      &::-webkit-progress-value {
-        background-color: transparent;
-        box-shadow: none;
-      }
-
-      &::-moz-progress-bar {
-        background-color: transparent;
-        box-shadow: none;
-      }
+      background-color: transparent;
+      box-shadow: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .progress:indeterminate {
+    &:where(:indeterminate) {
       animation: none;
       background-image: linear-gradient(
         90deg,
@@ -96,6 +96,14 @@
   }
 }
 
+/* only variables: printed after .progress whatever the order of the classes */
+@utility progress-flat {
+  --pix-progress-light: var(--pix-progress-value);
+  --pix-progress-dark: var(--pix-progress-value);
+}
+
+/* the only part still written when the bar is not used: keyframes cannot sit
+   inside a utility */
 @keyframes pix-progress {
   to {
     background-position: 100% 0;

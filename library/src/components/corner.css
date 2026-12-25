@@ -1,30 +1,45 @@
-@layer components {
-  /*
-   * A border is four lines. Each corner style draws its lines with the four
-   * --pix-edge-* colors, which are the four --pix-color-* by default.
-   * corner-reverse (a utility, at the end of this file) swaps them: that is
-   * why it takes variants, active:corner-reverse for instance.
-   */
-  .corner-full,
-  .corner-void,
-  .corner-x,
-  .corner-y,
-  .corner-round {
+/*
+ * A border is four lines. Each corner style draws its lines with the four
+ * --pix-edge-* colors, which are the four --pix-color-* by default.
+ * corner-reverse (further down) swaps them: active:corner-reverse for
+ * instance.
+ *
+ * The five styles are Tailwind utilities: a style that is not used is not
+ * written to the CSS, and with a prefix they are tw:corner-full and so on.
+ * Everything they declare is at zero specificity (:where(&)), so the component
+ * on the same element and any Tailwind class win over them, as they did when
+ * the styles were in the components layer: m-4 over the margin of corner-void,
+ * shadow-none over the lines.
+ *
+ * A component that changes with the corner style finds it by its class, in
+ * both spellings, plain and with a prefix:
+ *   &:where(:is(.corner-void, [class*=":corner-void"]))
+ * The second form also matches a class with a variant (md:corner-void)
+ * whether the variant applies or not: use one corner style per element, without
+ * a variant, on the components that adapt to it (buttons, fields, toggles...).
+ */
+@utility corner-full {
+  :where(&) {
     --pix-edge-top: var(--pix-color-top);
     --pix-edge-right: var(--pix-color-right);
     --pix-edge-bottom: var(--pix-color-bottom);
     --pix-edge-left: var(--pix-color-left);
-  }
 
-  .corner-full {
     box-shadow:
       inset 0 var(--pix-border-size) var(--pix-edge-top),
       inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
       inset var(--pix-border-size) 0 var(--pix-edge-left),
       inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
   }
+}
 
-  .corner-void {
+@utility corner-void {
+  :where(&) {
+    --pix-edge-top: var(--pix-color-top);
+    --pix-edge-right: var(--pix-color-right);
+    --pix-edge-bottom: var(--pix-color-bottom);
+    --pix-edge-left: var(--pix-color-left);
+
     margin: var(--pix-border-size);
     box-shadow:
       0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
@@ -32,37 +47,58 @@
       calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
       var(--pix-border-size) 0 var(--pix-edge-right);
   }
+}
 
-  .corner-x {
+@utility corner-x {
+  :where(&) {
+    --pix-edge-top: var(--pix-color-top);
+    --pix-edge-right: var(--pix-color-right);
+    --pix-edge-bottom: var(--pix-color-bottom);
+    --pix-edge-left: var(--pix-color-left);
+
     box-shadow:
       inset 0 var(--pix-border-size) var(--pix-edge-top),
       inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom);
   }
+}
 
-  .corner-y {
+@utility corner-y {
+  :where(&) {
+    --pix-edge-top: var(--pix-color-top);
+    --pix-edge-right: var(--pix-color-right);
+    --pix-edge-bottom: var(--pix-color-bottom);
+    --pix-edge-left: var(--pix-color-left);
+
     box-shadow:
       inset var(--pix-border-size) 0 var(--pix-edge-left),
       inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
   }
+}
 
-  /*
-   * corner-round: pixel-rounded corners.
-   * The element keeps its left and right borders. Its ::after sits behind the
-   * content (isolation + z-index: -1), sticks out above and below by the
-   * height of the corner (--pix-round pixels) and draws the rest: the top and
-   * bottom lines and the pixels of the four corners are background layers, and
-   * a clip-path cuts the shape. The fill is a real background-color, so it
-   * follows --pix-background-color and can be transitioned (hover).
-   *
-   * The size of the corner is three variables: its height in pixels, its
-   * outline and its border pixels. corner-round sets them for the smallest
-   * corner; corner-round-3, corner-round-4... (utilities, at the end of this
-   * file) set them for bigger ones. They come from tools/corner-round.mjs.
-   *
-   * --pix-round-base is for an element standing on a base (btn-depth): the
-   * same shape, drawn that much lower in --pix-round-base-color.
-   */
-  .corner-round {
+/*
+ * corner-round: pixel-rounded corners.
+ * The element keeps its left and right borders. Its ::after sits behind the
+ * content (isolation + z-index: -1), sticks out above and below by the
+ * height of the corner (--pix-round pixels) and draws the rest: the top and
+ * bottom lines and the pixels of the four corners are background layers, and
+ * a clip-path cuts the shape. The fill is a real background-color, so it
+ * follows --pix-background-color and can be transitioned (hover).
+ *
+ * The size of the corner is three variables: its height in pixels, its
+ * outline and its border pixels. corner-round sets them for the smallest
+ * corner; corner-round-3, corner-round-4... (at the end of this file) set
+ * them for bigger ones. They come from tools/corner-round.mjs.
+ *
+ * --pix-round-base is for an element standing on a base (btn-depth): the
+ * same shape, drawn that much lower in --pix-round-base-color.
+ */
+@utility corner-round {
+  :where(&) {
+    --pix-edge-top: var(--pix-color-top);
+    --pix-edge-right: var(--pix-color-right);
+    --pix-edge-bottom: var(--pix-color-bottom);
+    --pix-edge-left: var(--pix-color-left);
+
     /* corner-round: profile 2 1 0 (generated by tools/corner-round.mjs) */
     --pix-round: 2;
     --pix-round-clip: polygon(calc(100% - var(--pix-border-size)) 0px, calc(100% - var(--pix-border-size)) var(--pix-border-size), 100% var(--pix-border-size), 100% calc(100% - var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - var(--pix-border-size)) 100%, var(--pix-border-size) 100%, var(--pix-border-size) calc(100% - var(--pix-border-size)), 0px calc(100% - var(--pix-border-size)), 0px var(--pix-border-size), var(--pix-border-size) var(--pix-border-size), var(--pix-border-size) 0px);
@@ -86,25 +122,19 @@
     border-right: var(--pix-border-size) solid var(--pix-edge-right);
     /* the part of the base that is under the two side borders */
     box-shadow: 0 var(--pix-round-base) var(--pix-round-base-color);
-
-    &::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset-inline: 0;
-      top: calc(var(--pix-round) * var(--pix-border-size) * -1);
-      bottom: calc(var(--pix-round) * var(--pix-border-size) * -1 - var(--pix-round-base));
-      background: var(--pix-round-layers);
-      /* its own declaration: it is kept even if a border color is missing */
-      background-color: var(--pix-background-color);
-      clip-path: var(--pix-round-clip);
-    }
   }
 
-  .toggle-switch.corner-round,
-  .toggle-switch.corner-round::after {
-    box-shadow: none !important;
-    border: none;
+  :where(&)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    top: calc(var(--pix-round) * var(--pix-border-size) * -1);
+    bottom: calc(var(--pix-round) * var(--pix-border-size) * -1 - var(--pix-round-base));
+    background: var(--pix-round-layers);
+    /* its own declaration: it is kept even if a border color is missing */
+    background-color: var(--pix-background-color);
+    clip-path: var(--pix-round-clip);
   }
 }
 

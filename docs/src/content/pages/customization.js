@@ -269,6 +269,7 @@ export default {
             ['--pix-alert-value', 'gray-600', 'alert color, set by <code>alert-{color}</code>'],
             ['--pix-kbd-value', 'gray-200', 'key color, set by <code>kbd-{color}</code>'],
             ['--pix-notif-value', '#d6d6d6', 'notif color, set by <code>notif-{color}</code>'],
+            ['--pix-notif-default', 'none', 'color of the notifs inside an element when they have no color class; an alert sets it'],
             ['--pix-notif-fg', 'automatic', 'notif text color'],
             ['--pix-shadow', '40% darker', 'shadow color of <code>notif-shadow</code>'],
             ['--pix-tlp-value', 'gray-600', 'tooltip color, set by <code>tooltip-{color}</code>'],

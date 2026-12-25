@@ -178,7 +178,7 @@ export default {
   <button class="btn btn-sm btn-primary night:btn-accent forest:font-cube corner-full">night: accent</button>
 </div>`,
         ),
-        note(`The three buttons carry the same classes. Theme variants apply to colors, sizes and fonts; structure classes such as <code>corner-round</code> take no variant. See <a href="/docs/variants#tailwind-variants">Tailwind variants</a>.`),
+        note(`The three buttons carry the same classes. Theme variants apply to colors, sizes, fonts and the components themselves; keep the corner style of a component (<code>corner-full</code>, <code>corner-round</code>...) without a variant. See <a href="/docs/variants#tailwind-variants">Tailwind variants</a>.`),
       ],
     },
     {

@@ -143,12 +143,19 @@ export default {
       id: 'tailwind-variants',
       title: 'Tailwind variants',
       items: [
-        p(`Colors, corner colors, <code>corner-reverse</code>, sizes and fonts are Tailwind utilities. Every Tailwind variant applies to them: <code>hover:</code>, <code>focus:</code>, <code>md:</code>, <code>dark:</code>, <code>group-hover:</code>...`),
+        p(`The components, their colors and sizes, the corner styles, <code>corner-reverse</code> and the fonts are Tailwind utilities. Every Tailwind variant applies to them: <code>hover:</code>, <code>focus:</code>, <code>md:</code>, <code>dark:</code>, <code>group-hover:</code>...`),
         ex(`<button class="btn btn-slate-600 hover:btn-red-500 corner-full">hover: color</button>
 <button class="btn btn-slate-600 corner-full hover:corner-yellow-300">hover: border</button>
 <button class="btn btn-slate-600 corner-full btn-sm md:btn-lg">sm, then lg from md</button>
 <button class="btn btn-slate-600 corner-full hover:font-cube">hover: font</button>`),
-        p(`Classes that change the structure of a component are written as they are, without a variant:`),
+        p(`A component itself takes variants too, and keeps the colors and sizes written next to it:`),
+        ex(`<span class="md:notif notif-emerald-600">a notif from md up</span>
+<div class="alert alert-sky-600 corner-full hover:alert-fill">
+  <span class="notif font-cube">i</span>
+  <p>hover:alert-fill</p>
+</div>
+<progress class="progress progress-flat md:progress-emerald-500 corner-void w-64" value="60" max="100"></progress>`, { stage: 'flex-col' }),
+        p(`The names a component only reads are written as they are, without a variant:`),
         table(
           ['Kind', 'Classes', 'Variants'],
           [
@@ -156,32 +163,48 @@ export default {
             ['size', '<code>btn-xs</code> ... <code>btn-lg</code>, <code>input-xs</code> ... <code>input-lg</code>, <code>kbd-xs</code> ... <code>kbd-lg</code>, <code>checkbox-sm</code> ... <code>checkbox-lg</code>, <code>radio-sm</code> ... <code>radio-lg</code>', 'yes'],
             ['font', '<code>font-cube</code> <code>font-cube-bold</code> <code>font-cube-mono</code>', 'yes'],
             ['light', '<code>corner-reverse</code>', 'yes'],
+            ['component', '<code>btn</code> <code>input</code> <code>checkbox</code> <code>radio</code> <code>toggle-switch</code> <code>toggle-classic</code> <code>tooltip</code> <code>notif</code> <code>alert</code> <code>progress</code> <code>kbd</code> <code>card</code> <code>code</code> <code>details</code> <code>sidebar</code>', 'yes'],
+            ['state of a component', '<code>alert-fill</code> <code>progress-flat</code>', 'yes'],
             ['corner size', '<code>corner-round-3</code> <code>corner-round-4</code> <code>corner-round-5</code>', 'yes'],
-            ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>btn-outline</code> <code>btn-square</code> <code>btn-depth</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>alert-fill</code> <code>progress-flat</code> <code>tooltip-top</code> ...', 'no'],
+            ['corner style', '<code>corner-full</code> <code>corner-void</code> <code>corner-x</code> <code>corner-y</code> <code>corner-round</code>', 'on a plain element'],
+            ['read by a component', '<code>btn-outline</code> <code>btn-square</code> <code>btn-depth</code> <code>notif-shadow</code> <code>notif-widest</code> <code>toggle-horizontal</code> <code>toggle-sm</code> <code>card-image</code> <code>card-expo</code> <code>tooltip-top</code> <code>tooltip-open</code> <code>sidebar-open</code> ..., and the children: <code>card-content</code> <code>sidebar-side</code> ...', 'no'],
           ],
           { plain: true },
         ),
+        note(`A corner style takes variants on a plain element (<code>md:corner-full</code> on a <code>div</code>). On a component that changes size with its corner (buttons, fields, key caps, toggles, checkboxes, the progress bar, the code window), write the style without a variant: the component reads the class, not whether the variant applies.`),
       ],
     },
     {
       id: 'overrides',
       title: 'Plain Tailwind still wins',
       items: [
-        p(`Components live in Tailwind's <code>components</code> layer, below utilities. Any utility you add overrides the component, with no <code>!</code> needed: padding, width, letter case, font weight, text color.`),
+        p(`A component is a utility like Tailwind's own, written so that the Tailwind classes next to it still win, with no <code>!</code> needed: padding, width, letter case, font weight, text color.`),
         ex(`<button class="btn btn-indigo-600 corner-full">default</button>
 <button class="btn btn-indigo-600 corner-full normal-case tracking-normal">normal-case</button>
 <button class="btn btn-indigo-600 corner-full px-12">px-12</button>
 <button class="btn btn-indigo-600 corner-full text-yellow-300 font-black">text-yellow-300</button>`),
         code(
           `/* what the library ships, simplified */
-@layer components {
-  .btn { height: var(--pix-base-height); color: var(--pix-btn-fg); }
+@utility btn {
+  /* defaults at zero specificity: btn-sm and btn-red-500 always win over them */
+  :where(&) { --pix-base-height: 3rem; --pix-btn-value: gray; }
+
+  /* one class: h-20, printed after btn by Tailwind, wins */
+  height: var(--pix-base-height);
+
+  /* states and modifiers count one class too */
+  &:where(:hover) { --pix-background-color: ...; }
+  &:where(.btn-outline) { background-color: transparent; }
 }
 
-/* utilities come later in the cascade: they set variables or override properties */
 @utility btn-sm { --pix-base-height: 2.5rem; }
 @utility btn-*  { --pix-btn-value: --value(--color, [color]); }`,
         ),
+        list([
+          `<strong>One exception.</strong> <code>sr-only</code> sets several properties and Tailwind prints it before most components, so it loses its size to them. Hide a component with <code>hidden</code> or <code>invisible</code>, or put <code>sr-only</code> on a wrapper.`,
+          `<strong>Two components on one element</strong> (<code>card-tag notif</code>, <code>btn tooltip</code>) both apply, and the one Tailwind prints last wins where they disagree. When the result is not the one you want, nest two elements.`,
+          `<strong>Your own CSS.</strong> The library is in the <code>utilities</code> layer. A rule of yours that changes a component must be outside any layer, or a utility itself (<code>@utility</code>): in <code>@layer components</code> or <code>@layer base</code> it would lose.`,
+        ]),
       ],
     },
   ],

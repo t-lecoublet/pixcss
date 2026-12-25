@@ -1,5 +1,17 @@
-@layer components {
-  .btn {
+/*
+ * <button class="btn btn-red-500 corner-full">Save</button>
+ *
+ * btn is a Tailwind utility: nothing is written to the CSS until it is used,
+ * and it takes variants (md:btn) and @apply. btn-outline, btn-square and
+ * btn-depth are names read by .btn. Every rule weighs one class (the states,
+ * the modifiers and the corner styles are written with :where()), so a
+ * Tailwind class on the button still wins; with equal weights the order of
+ * the rules below decides.
+ */
+@utility btn {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when btn itself comes with a variant (md:btn) */
+  :where(&) {
     --pix-btn-value: --theme(--color-gray-600);
     --pix-btn-fg: white;
     /*
@@ -17,237 +29,15 @@
     --pix-btn-font-size: --theme(--text-base);
     --pix-btn-transition-duration: 0.2s;
 
-    color: var(--pix-btn-fg);
-    fill: currentColor;
-
-    position: relative;
-    display: inline-flex;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-    justify-content: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    -webkit-user-select: none;
-    user-select: none;
-    text-align: center;
-    text-transform: uppercase;
-    font-style: normal;
-    font-weight: 500;
-    font-size: var(--pix-btn-font-size);
-    line-height: 1.5;
-    letter-spacing: 0.05em;
-
-    padding: 0 calc(var(--pix-base-height) / 2);
-    height: var(--pix-base-height);
-    background-color: var(--pix-background-color);
-    align-items: center;
-
-    transition: background-color var(--pix-btn-transition-duration);
-
-    /* hover changes the variable, so corner-round's ::after follows */
-    &:hover {
-      --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
-    }
-
     /*
-     * Pressed: the button sinks. It moves down in one step (no scaling and no
-     * animation, the pixels stay sharp) and its fill gets a little darker.
-     * --pix-btn-press is how far it goes: one border size by default, 0px to
-     * stay in place. The border keeps its shades; active:corner-reverse or
-     * active:[--pix-border-contrast:0] change that from the markup.
-     * transform and not translate, so it adds up with Tailwind's translate-*.
+     * Automatic text color: white on the button color, black once it is light.
+     * The switch happens at --pix-contrast-threshold, an oklch lightness:
+     * 0.72 by default (white text on red-500, blue-500...), 0.5 for a plain
+     * "darker half white, lighter half black" rule. A theme color with a
+     * matching --color-*-content (btn-primary) overrides it through the
+     * utility below.
      */
-    &:active {
-      --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 16%);
-      --pix-btn-sink: var(--pix-btn-press, var(--pix-border-size));
-      transform: translateY(var(--pix-btn-sink));
-    }
-
-    /*
-     * The button has moved away from under a pointer that was on its top
-     * edge: this strip stays there, or the click would be lost.
-     */
-    &:active:not(.tooltip)::before {
-      content: "";
-      position: absolute;
-      inset-inline: 0;
-      bottom: 100%;
-      height: var(--pix-btn-sink);
-    }
-
-    /* keyboard focus: a ring outside the border, --pix-focus-color to change it */
-    &:focus-visible {
-      outline: 2px solid var(--pix-focus-color, var(--pix-btn-value));
-      outline-offset: 2px;
-    }
-
-    /*
-     * The frame is four background lines and not an outline, which stays free
-     * for the focus ring.
-     */
-    &.btn-outline {
-      background-color: transparent;
-      background-image:
-        linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
-        linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
-        linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
-        linear-gradient(var(--pix-btn-value), var(--pix-btn-value));
-      background-repeat: no-repeat;
-      background-size:
-        100% var(--pix-border-size),
-        100% var(--pix-border-size),
-        var(--pix-border-size) 100%,
-        var(--pix-border-size) 100%;
-      background-position:
-        0 0,
-        0 100%,
-        0 0,
-        100% 0;
-      fill: currentColor;
-
-      /* hover fills the button itself: what is inside keeps its own background */
-      &:hover {
-        background-color: var(--pix-btn-value);
-      }
-
-      &:not(:hover) {
-        color: var(--pix-btn-value);
-      }
-
-      /* icons follow the text color, at rest and on hover */
-      path {
-        fill: currentColor;
-        stroke-width: 2;
-      }
-    }
-
-    &.corner-void {
-      height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-
-      /* the void border is outside the box, the ring goes around it */
-      &:focus-visible {
-        outline-offset: calc(2px + var(--pix-border-size));
-      }
-    }
-
-    /* the corner sticks out above and below: the box gives that height back */
-    &.corner-round {
-      height: calc(var(--pix-base-height) - 2 * var(--pix-round) * var(--pix-border-size));
-      /* with a big corner the box is shorter than a line of text: keep it centered */
-      align-content: center;
-
-      &:focus-visible {
-        outline-offset: calc(2px + var(--pix-round) * var(--pix-border-size));
-      }
-
-      &::after {
-        transition: background-color var(--pix-btn-transition-duration);
-      }
-    }
-
-    /*
-     * btn-depth: the button stands on a base, a dark band under it, and a
-     * press pushes it into the base. The band is one more line in the box
-     * shadow of each corner style (a filter would also shadow the focus
-     * ring), and the margin keeps its room in the layout. Not for
-     * btn-outline, which has nothing to stand on.
-     */
-    &.btn-depth:not(.btn-outline) {
-      --pix-btn-depth: calc(2 * var(--pix-border-size));
-      --pix-btn-depth-color: color-mix(in oklch, var(--pix-btn-value), black 65%);
-      /* what is left of the base once the button has sunk */
-      --pix-btn-base: max(0px, var(--pix-btn-depth) - var(--pix-btn-sink, 0px));
-
-      margin-bottom: var(--pix-btn-depth);
-      box-shadow: 0 var(--pix-btn-base) var(--pix-btn-depth-color);
-
-      &.corner-full {
-        box-shadow:
-          inset 0 var(--pix-border-size) var(--pix-edge-top),
-          inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
-          inset var(--pix-border-size) 0 var(--pix-edge-left),
-          inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
-          0 var(--pix-btn-base) var(--pix-btn-depth-color);
-      }
-
-      &.corner-x {
-        box-shadow:
-          inset 0 var(--pix-border-size) var(--pix-edge-top),
-          inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
-          0 var(--pix-btn-base) var(--pix-btn-depth-color);
-      }
-
-      &.corner-y {
-        box-shadow:
-          inset var(--pix-border-size) 0 var(--pix-edge-left),
-          inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
-          0 var(--pix-btn-base) var(--pix-btn-depth-color);
-      }
-
-      /* the border is outside the box: the base goes under its three lower lines */
-      &.corner-void {
-        margin-bottom: calc(var(--pix-border-size) + var(--pix-btn-depth));
-        box-shadow:
-          0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
-          0 var(--pix-border-size) var(--pix-edge-bottom),
-          calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
-          var(--pix-border-size) 0 var(--pix-edge-right),
-          0 calc(var(--pix-border-size) + var(--pix-btn-base)) var(--pix-btn-depth-color),
-          calc(var(--pix-border-size) * -1) var(--pix-btn-base) var(--pix-btn-depth-color),
-          var(--pix-border-size) var(--pix-btn-base) var(--pix-btn-depth-color);
-      }
-
-      /* corner-round draws the base itself, following its corner */
-      &.corner-round {
-        --pix-round-base: var(--pix-btn-base);
-        --pix-round-base-color: var(--pix-btn-depth-color);
-        margin-bottom: calc(var(--pix-round) * var(--pix-border-size) + var(--pix-btn-depth));
-      }
-    }
-
-    &.btn-square {
-      padding: 0;
-      display: grid;
-      place-items: center;
-      width: var(--pix-base-height);
-      aspect-ratio: 1 / 1;
-
-      /* the void border is outside the box: shrink the width like the height */
-      &.corner-void {
-        width: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-      }
-    }
-
-    /*
-     * Disabled: <button disabled>, or aria-disabled="true" on a link (which
-     * cannot be disabled). Faded, and no hover or pressed feedback: the rules
-     * above are written again here with their resting values.
-     */
-    &:disabled,
-    &[aria-disabled="true"] {
-      --pix-background-color: var(--pix-btn-value);
-      --pix-btn-sink: 0px;
-      transform: none;
-      cursor: not-allowed;
-      opacity: 0.5;
-
-      &.btn-outline {
-        color: var(--pix-btn-value);
-        background-color: transparent;
-      }
-    }
-  }
-
-  /*
-   * Automatic text color: white on the button color, black once it is light.
-   * The switch happens at --pix-contrast-threshold, an oklch lightness:
-   * 0.72 by default (white text on red-500, blue-500...), 0.5 for a plain
-   * "darker half white, lighter half black" rule. A theme color with a
-   * matching --color-*-content (btn-primary) overrides it through the
-   * utility below.
-   */
-  @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
-    .btn {
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
       --pix-btn-fg: oklch(
         from var(--pix-btn-value)
         clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
@@ -255,6 +45,227 @@
         h
       );
     }
+  }
+
+  color: var(--pix-btn-fg);
+  fill: currentColor;
+
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  text-align: center;
+  text-transform: uppercase;
+  font-style: normal;
+  font-weight: 500;
+  font-size: var(--pix-btn-font-size);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+
+  padding: 0 calc(var(--pix-base-height) / 2);
+  height: var(--pix-base-height);
+  background-color: var(--pix-background-color);
+  align-items: center;
+
+  transition: background-color var(--pix-btn-transition-duration);
+
+  /* hover changes the variable, so corner-round's ::after follows */
+  &:where(:hover) {
+    --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
+  }
+
+  /*
+   * Pressed: the button sinks. It moves down in one step (no scaling and no
+   * animation, the pixels stay sharp) and its fill gets a little darker.
+   * --pix-btn-press is how far it goes: one border size by default, 0px to
+   * stay in place. The border keeps its shades; active:corner-reverse or
+   * active:[--pix-border-contrast:0] change that from the markup.
+   * transform and not translate, so it adds up with Tailwind's translate-*.
+   */
+  &:where(:active) {
+    --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 16%);
+    --pix-btn-sink: var(--pix-btn-press, var(--pix-border-size));
+    transform: translateY(var(--pix-btn-sink));
+  }
+
+  /*
+   * The button has moved away from under a pointer that was on its top
+   * edge: this strip stays there, or the click would be lost.
+   */
+  &:where(:active:not(.tooltip, [class*=":tooltip"]))::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--pix-btn-sink);
+  }
+
+  /* keyboard focus: a ring outside the border, --pix-focus-color to change it */
+  &:where(:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-btn-value));
+    outline-offset: 2px;
+  }
+
+  /*
+   * The frame is four background lines and not an outline, which stays free
+   * for the focus ring.
+   */
+  &:where(.btn-outline) {
+    background-color: transparent;
+    background-image:
+      linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
+      linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
+      linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
+      linear-gradient(var(--pix-btn-value), var(--pix-btn-value));
+    background-repeat: no-repeat;
+    background-size:
+      100% var(--pix-border-size),
+      100% var(--pix-border-size),
+      var(--pix-border-size) 100%,
+      var(--pix-border-size) 100%;
+    background-position:
+      0 0,
+      0 100%,
+      0 0,
+      100% 0;
+    fill: currentColor;
+  }
+
+  /* hover fills the button itself: what is inside keeps its own background */
+  &:where(.btn-outline:hover) {
+    background-color: var(--pix-btn-value);
+  }
+
+  &:where(.btn-outline:not(:hover)) {
+    color: var(--pix-btn-value);
+  }
+
+  /* icons follow the text color, at rest and on hover */
+  &:where(.btn-outline) :where(path) {
+    fill: currentColor;
+    stroke-width: 2;
+  }
+
+  &:where(:is(.corner-void, [class*=":corner-void"])) {
+    height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
+  }
+
+  /* the void border is outside the box, the ring goes around it */
+  &:where(:is(.corner-void, [class*=":corner-void"]):focus-visible) {
+    outline-offset: calc(2px + var(--pix-border-size));
+  }
+
+  /* the corner sticks out above and below: the box gives that height back */
+  &:where(:is(.corner-round, [class*=":corner-round"])) {
+    height: calc(var(--pix-base-height) - 2 * var(--pix-round) * var(--pix-border-size));
+    /* with a big corner the box is shorter than a line of text: keep it centered */
+    align-content: center;
+  }
+
+  &:where(:is(.corner-round, [class*=":corner-round"]):focus-visible) {
+    outline-offset: calc(2px + var(--pix-round) * var(--pix-border-size));
+  }
+
+  &:where(:is(.corner-round, [class*=":corner-round"]))::after {
+    transition: background-color var(--pix-btn-transition-duration);
+  }
+
+  /*
+   * btn-depth: the button stands on a base, a dark band under it, and a
+   * press pushes it into the base. The band is one more line in the box
+   * shadow of each corner style (a filter would also shadow the focus
+   * ring), and the margin keeps its room in the layout. Not for
+   * btn-outline, which has nothing to stand on.
+   */
+  &:where(.btn-depth:not(.btn-outline)) {
+    --pix-btn-depth: calc(2 * var(--pix-border-size));
+    --pix-btn-depth-color: color-mix(in oklch, var(--pix-btn-value), black 65%);
+    /* what is left of the base once the button has sunk */
+    --pix-btn-base: max(0px, var(--pix-btn-depth) - var(--pix-btn-sink, 0px));
+
+    margin-bottom: var(--pix-btn-depth);
+    box-shadow: 0 var(--pix-btn-base) var(--pix-btn-depth-color);
+  }
+
+  &:where(.btn-depth:not(.btn-outline):is(.corner-full, [class*=":corner-full"])) {
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-edge-top),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
+      inset var(--pix-border-size) 0 var(--pix-edge-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
+      0 var(--pix-btn-base) var(--pix-btn-depth-color);
+  }
+
+  /* corner-x and corner-y are matched as whole words: with a prefix,
+     tw:corner-yellow-300 also starts with tw:corner-y */
+  &:where(.btn-depth:not(.btn-outline):is(.corner-x, [class$=":corner-x"], [class*=":corner-x "])) {
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-edge-top),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
+      0 var(--pix-btn-base) var(--pix-btn-depth-color);
+  }
+
+  &:where(.btn-depth:not(.btn-outline):is(.corner-y, [class$=":corner-y"], [class*=":corner-y "])) {
+    box-shadow:
+      inset var(--pix-border-size) 0 var(--pix-edge-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
+      0 var(--pix-btn-base) var(--pix-btn-depth-color);
+  }
+
+  /* the border is outside the box: the base goes under its three lower lines */
+  &:where(.btn-depth:not(.btn-outline):is(.corner-void, [class*=":corner-void"])) {
+    margin-bottom: calc(var(--pix-border-size) + var(--pix-btn-depth));
+    box-shadow:
+      0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
+      0 var(--pix-border-size) var(--pix-edge-bottom),
+      calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
+      var(--pix-border-size) 0 var(--pix-edge-right),
+      0 calc(var(--pix-border-size) + var(--pix-btn-base)) var(--pix-btn-depth-color),
+      calc(var(--pix-border-size) * -1) var(--pix-btn-base) var(--pix-btn-depth-color),
+      var(--pix-border-size) var(--pix-btn-base) var(--pix-btn-depth-color);
+  }
+
+  /* corner-round draws the base itself, following its corner */
+  &:where(.btn-depth:not(.btn-outline):is(.corner-round, [class*=":corner-round"])) {
+    --pix-round-base: var(--pix-btn-base);
+    --pix-round-base-color: var(--pix-btn-depth-color);
+    margin-bottom: calc(var(--pix-round) * var(--pix-border-size) + var(--pix-btn-depth));
+  }
+
+  &:where(.btn-square) {
+    padding: 0;
+    display: grid;
+    place-items: center;
+    width: var(--pix-base-height);
+    aspect-ratio: 1 / 1;
+  }
+
+  /* the void border is outside the box: shrink the width like the height */
+  &:where(.btn-square:is(.corner-void, [class*=":corner-void"])) {
+    width: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
+  }
+
+  /*
+   * Disabled: <button disabled>, or aria-disabled="true" on a link (which
+   * cannot be disabled). Faded, and no hover or pressed feedback: the rules
+   * above are written again here with their resting values.
+   */
+  &:where(:disabled, [aria-disabled="true"]) {
+    --pix-background-color: var(--pix-btn-value);
+    --pix-btn-sink: 0px;
+    transform: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:where(.btn-outline:disabled, .btn-outline[aria-disabled="true"]) {
+    color: var(--pix-btn-value);
+    background-color: transparent;
   }
 }
 

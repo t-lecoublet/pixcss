@@ -1,34 +1,24 @@
-@layer components {
-  .notif {
-    --pix-notif-value: #d6d6d6;
+/*
+ * <span class="notif notif-red-500 notif-shadow">3</span>
+ *
+ * A Tailwind utility: nothing is written to the CSS until the class is used,
+ * it takes variants (md:notif) and @apply. Single-property Tailwind classes
+ * win over it (px-3, text-xs, normal-case); see kbd.css for the two rules that
+ * make it so.
+ *
+ * Without a color class the color is --pix-notif-default, which is inherited:
+ * an .alert sets it, so the notifs inside take the color of the alert.
+ */
+@utility notif {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when notif itself comes with a variant (md:notif) */
+  :where(&) {
+    --pix-notif-value: var(--pix-notif-default, #d6d6d6);
     --pix-notif-fg: white;
     --pix-shadow: color-mix(in srgb, var(--pix-notif-value), black 40%);
 
-    width: fit-content;
-    height: max-content;
-    padding-inline: 0.5rem;
-    text-align: center;
-    text-transform: uppercase;
-    text-decoration-line: none;
-    font-style: normal;
-    font-size: 1rem;
-    line-height: 1.5;
-    letter-spacing: 0;
-    color: var(--pix-notif-fg);
-    background-color: var(--pix-notif-value);
-
-    &.notif-shadow {
-      box-shadow: 2px 2px var(--pix-shadow);
-    }
-
-    &.notif-widest {
-      padding: 0.25rem;
-      letter-spacing: 0.1em;
-    }
-  }
-
-  @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
-    .notif {
+    /* automatic text color, white or black: same rule as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
       --pix-notif-fg: oklch(
         from var(--pix-notif-value)
         clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
@@ -36,6 +26,28 @@
         h
       );
     }
+  }
+
+  width: fit-content;
+  height: max-content;
+  padding-inline: 0.5rem;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration-line: none;
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--pix-notif-fg);
+  background-color: var(--pix-notif-value);
+
+  &:where(.notif-shadow) {
+    box-shadow: 2px 2px var(--pix-shadow);
+  }
+
+  &:where(.notif-widest) {
+    padding: 0.25rem;
+    letter-spacing: 0.1em;
   }
 }
 
