@@ -146,9 +146,10 @@ const codeWithout = `<section class="bg-[white] border-[solid] border-[gray] asp
                         </p>
                     </article>
                     <article class="point corner-full corner-[#421220]">
-                        <h3><PixelIcon :rows="iconOpen" class="h-6 w-6" /> Free and open</h3>
+                        <h3><PixelIcon :rows="iconOpen" class="h-6 w-6" /> Free for non-commercial use</h3>
                         <p class="font-cube">
-                            According to the license, <span class="text-[#E15F40]">Pix</span> is not intended to be used to make money. Feel free to contribute.
+                            <span class="text-[#E15F40]">Pix</span> is free for personal, educational and non-profit projects. Using it to make money needs a
+                            <RouterLink to="/docs/getting-started#licence" class="underline">commercial licence</RouterLink>. Feel free to contribute.
                         </p>
                     </article>
                 </div>

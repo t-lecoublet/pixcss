@@ -14,7 +14,8 @@
     "src"
   ],
   "scripts": {
-    "check": "tailwindcss -i ./check.css -o ./dist/check.css"
+    "check": "tailwindcss -i ./check.css -o ./dist/check.css",
+    "prepack": "node -e \"require('fs').copyFileSync('../LICENCE.md','LICENCE.md')\""
   },
   "keywords": [
     "tailwindcss",
@@ -27,7 +28,7 @@
     "pixcss"
   ],
   "author": "t-lecoublet",
-  "license": "CC BY-NC-SA",
+  "license": "SEE LICENSE IN LICENCE.md",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/t-lecoublet/PIXCSS.git"

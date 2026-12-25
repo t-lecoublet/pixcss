@@ -79,7 +79,7 @@ const burger = ['##########', '..........', '..........', '##########', '.......
     <footer class="bg-[#34101F] text-[#fbeace]/70 text-sm">
       <div class="max-w-[1500px] mx-auto px-4 lg:px-8 py-6 flex flex-wrap justify-between gap-2">
         <span class="font-cube">PIX CSS - pixel-art components for Tailwind CSS</span>
-        <span class="font-cube">CC BY-NC-SA</span>
+        <RouterLink to="/docs/getting-started#licence" class="font-cube underline hover:text-white">Free for non-commercial use only</RouterLink>
       </div>
     </footer>
   </div>

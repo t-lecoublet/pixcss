@@ -56,7 +56,7 @@ export default {
       id: 'partial',
       title: 'Only what you use, and prefixes',
       items: [
-        p(`Every class of the library is a Tailwind utility, like <code>flex</code> or <code>px-4</code>: Tailwind writes it to your CSS only when it finds it in your files. A project that uses the button and one corner style gets the button and that corner style, nothing else. With no class of the library in use, the import adds about 100 bytes.`),
+        p(`Every class of the library is a Tailwind utility, like <code>flex</code> or <code>px-4</code>: Tailwind writes it to your CSS only when it finds it in your files. A project that uses the button and one corner style gets the button and that corner style, nothing else. With no class of the library in use, the import adds about 240 bytes.`),
         note(`Tailwind looks for class names as plain words. <code>input</code>, <code>code</code>, <code>details</code>, <code>card</code>, <code>alert</code>, <code>progress</code> or <code>sidebar</code> are words a project often contains (an <code>&lt;input&gt;</code> tag, the word "code" in a text), so their rules are usually written even when you do not use the component: 1 to 3 KB each before compression, and no effect on the page as long as no element carries the class.`),
         p(`To leave them out, name the components you do not use. Tailwind (4.1 or later) then never writes these classes:`),
         code(`@import "tailwindcss";
@@ -102,6 +102,22 @@ export default {
           `A code window is gray by default: <code>code-[#e15f40]</code> gives the former orange one.`,
           `Buttons, fields and toggles now have their own disabled and keyboard-focus styles.`,
         ]),
+      ],
+    },
+    {
+      id: 'licence',
+      title: 'Licence',
+      items: [
+        p(`PIX CSS is free for any non-commercial use: personal projects, learning, teaching, the non-economic activities of non-profit organisations. It is not open source.`),
+        p(`As soon as the library is used, directly or indirectly, to obtain money, goods, services or any other economic advantage, a paid commercial licence is needed <strong>before</strong> the use starts. That covers, among others:`),
+        list([
+          `a site or an app that sells or rents something, even if only some of its pages use the library;`,
+          `a site with ads, affiliation, sponsorship, subscriptions or paid content;`,
+          `a paid product: software, SaaS, game, theme, template, UI kit;`,
+          `any use by or for a company or a freelancer, showcase sites and internal tools included;`,
+          `paid work for a client.`,
+        ]),
+        note(`This is a summary. The only binding text is the <a href="https://github.com/t-lecoublet/PIXCSS/blob/main/LICENCE.md" target="_blank" rel="noopener">LICENCE.md</a> file of the repository, also shipped in the package. It lists the entities exempted from the fee. The prices of the commercial licence, and how to ask for one, are in <a href="https://github.com/t-lecoublet/PIXCSS/blob/main/TARIFS.md" target="_blank" rel="noopener">TARIFS.md</a>.`),
       ],
     },
   ],

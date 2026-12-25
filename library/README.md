@@ -46,7 +46,7 @@ frames.
 Every class of the library is a Tailwind utility: it is written to your CSS
 only when Tailwind finds it in your files, it takes variants (`md:btn`,
 `hover:alert-fill`, `md:corner-void`) and it can go in `@apply`. With no class of the library in
-use, the import adds about 100 bytes; a button with one corner style adds about
+use, the import adds about 240 bytes; a button with one corner style adds about
 6 KB before compression (1.2 KB gzipped).
 
 Tailwind looks for class names as plain words, so `input`, `code`, `details`,
@@ -80,6 +80,18 @@ of the repository, declare them with `@font-face` and name them in
 Every component, with live examples, is documented in the `docs` app of the
 [repository](https://github.com/t-lecoublet/PIXCSS).
 
-## License
+## Licence
 
-CC BY-NC-SA.
+PIXCSS is free for non-commercial use only. It is not open source.
+
+Any use that brings, directly or indirectly, money, goods, services or any
+other economic advantage (an online shop, a site with ads, a paid product, a
+company site or internal tool, paid work for a client...) needs a paid
+commercial licence first, except for the entities named in Annex A of the
+licence.
+
+The binding text is [LICENCE.md](LICENCE.md) (French, with an English
+translation). The prices of the commercial licence are in
+[TARIFS.md](https://github.com/t-lecoublet/PIXCSS/blob/main/TARIFS.md).
+Versions before 1.0.0 are not covered by this licence and are no longer
+offered.

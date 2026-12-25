@@ -7,6 +7,12 @@
 @layer theme {
   :where(:root, :host) {
     --pix-border-size: 3px;
+    /*
+     * Identifies the library and its licence in every stylesheet built from
+     * it (comments do not survive minification, a custom property does).
+     * The licence forbids removing it: see LICENCE.md, article 7.2.
+     */
+    --pix-license: "PIXCSS (c) t-lecoublet. Free for non-commercial use only, commercial use needs a paid licence: github.com/t-lecoublet/PIXCSS";
   }
 }
 

@@ -56,7 +56,23 @@ node tools/corner-round.mjs
 
 See [TODO.md](TODO.md).
 
-## License
+## Licence
 
-CC BY-NC-SA for the library. The fonts in `fonts/` are the work of Idrees
+PIXCSS is free for non-commercial use only. It is not open source.
+
+Any use that brings, directly or indirectly, money, goods, services or any
+other economic advantage (an online shop, a site with ads, a paid product, a
+company site or internal tool, paid work for a client...) needs a paid
+commercial licence first, except for the entities named in Annex A of the
+licence.
+
+The binding text is [LICENCE.md](LICENCE.md) (French, with an English
+translation). The prices of the commercial licence are in
+[TARIFS.md](TARIFS.md). Versions before 1.0.0 are not covered by this licence
+and are no longer offered.
+
+`library/LICENCE.md` is a copy of the licence for the npm package: `npm pack`
+and `npm publish` refresh it.
+
+The fonts in `fonts/` are not part of the library: they are the work of Idrees
 Hassan, under the SIL Open Font License 1.1.
