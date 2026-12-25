@@ -85,7 +85,7 @@ export default {
       id: 'states',
       title: 'States',
       items: [
-        p(`The checked state is the native one: set the <code>checked</code> attribute, or read <code>:checked</code> in CSS. A disabled checkbox is dimmed by the library. With the keyboard, the focused checkbox gets an outline of its color.`),
+        p(`The checked state is the native one: set the <code>checked</code> attribute, or read <code>:checked</code> in CSS. A disabled checkbox is dimmed by the library. With the keyboard, the focused checkbox gets an outline of its color, or of <code>--pix-focus-color</code> if you set it.`),
         ex(`<input type="checkbox" disabled class="checkbox checkbox-[#E15F40] corner-full" aria-label="Disabled" />
 <input type="checkbox" checked disabled class="checkbox checkbox-[#E15F40] corner-full" aria-label="Disabled, checked" />
 <label class="flex items-center gap-3 opacity-50">
@@ -174,6 +174,7 @@ refresh();`,
           [
             ['--pix-checkbox-value', 'gray-600', 'color of the checked box, set by <code>checkbox-{color}</code>'],
             ['--pix-checkbox-fg', 'black or white', 'color of the tick'],
+            ['--pix-focus-color', 'the checkbox color', 'color of the keyboard focus ring'],
             ['--pix-checkbox-pixel', '2px', 'size of one pixel of the tick, set by the size classes'],
             ['--pix-background-color', '#ffffff', 'color of the empty box'],
           ],

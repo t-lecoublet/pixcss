@@ -1,59 +1,48 @@
 @layer components {
+  /*
+   * A border is four lines. Each corner style draws its lines with the four
+   * --pix-edge-* colors, which are the four --pix-color-* by default.
+   * corner-reverse (a utility, at the end of this file) swaps them: that is
+   * why it takes variants, active:corner-reverse for instance.
+   */
+  .corner-full,
+  .corner-void,
+  .corner-x,
+  .corner-y,
+  .corner-round {
+    --pix-edge-top: var(--pix-color-top);
+    --pix-edge-right: var(--pix-color-right);
+    --pix-edge-bottom: var(--pix-color-bottom);
+    --pix-edge-left: var(--pix-color-left);
+  }
+
   .corner-full {
     box-shadow:
-      inset 0 var(--pix-border-size) var(--pix-color-top),
-      inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom),
-      inset var(--pix-border-size) 0 var(--pix-color-left),
-      inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right);
-
-    &.corner-reverse {
-      box-shadow:
-        inset 0 var(--pix-border-size) var(--pix-color-bottom),
-        inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-top),
-        inset var(--pix-border-size) 0 var(--pix-color-right),
-        inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-left);
-    }
+      inset 0 var(--pix-border-size) var(--pix-edge-top),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
+      inset var(--pix-border-size) 0 var(--pix-edge-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
   }
 
   .corner-void {
     margin: var(--pix-border-size);
     box-shadow:
-      0 calc(var(--pix-border-size) * -1) var(--pix-color-top),
-      0 var(--pix-border-size) var(--pix-color-bottom),
-      calc(var(--pix-border-size) * -1) 0 var(--pix-color-left),
-      var(--pix-border-size) 0 var(--pix-color-right);
-
-    &.corner-reverse {
-      box-shadow:
-        0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom),
-        0 var(--pix-border-size) var(--pix-color-top),
-        calc(var(--pix-border-size) * -1) 0 var(--pix-color-right),
-        var(--pix-border-size) 0 var(--pix-color-left);
-    }
+      0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
+      0 var(--pix-border-size) var(--pix-edge-bottom),
+      calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
+      var(--pix-border-size) 0 var(--pix-edge-right);
   }
 
   .corner-x {
     box-shadow:
-      inset 0 var(--pix-border-size) var(--pix-color-top),
-      inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-bottom);
-
-    &.corner-reverse {
-      box-shadow:
-        inset 0 var(--pix-border-size) var(--pix-color-bottom),
-        inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-top);
-    }
+      inset 0 var(--pix-border-size) var(--pix-edge-top),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom);
   }
 
   .corner-y {
     box-shadow:
-      inset var(--pix-border-size) 0 var(--pix-color-left),
-      inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right);
-
-    &.corner-reverse {
-      box-shadow:
-        inset var(--pix-border-size) 0 var(--pix-color-right),
-        inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-left);
-    }
+      inset var(--pix-border-size) 0 var(--pix-edge-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
   }
 
   /*
@@ -65,23 +54,11 @@
    * --pix-background-color and can be transitioned (hover).
    */
   .corner-round {
-    --pix-round-top: var(--pix-color-top);
-    --pix-round-right: var(--pix-color-right);
-    --pix-round-bottom: var(--pix-color-bottom);
-    --pix-round-left: var(--pix-color-left);
-
     position: relative;
     isolation: isolate;
     margin-block: calc(2 * var(--pix-border-size));
-    border-left: var(--pix-border-size) solid var(--pix-round-left);
-    border-right: var(--pix-border-size) solid var(--pix-round-right);
-
-    &.corner-reverse {
-      --pix-round-top: var(--pix-color-bottom);
-      --pix-round-right: var(--pix-color-left);
-      --pix-round-bottom: var(--pix-color-top);
-      --pix-round-left: var(--pix-color-right);
-    }
+    border-left: var(--pix-border-size) solid var(--pix-edge-left);
+    border-right: var(--pix-border-size) solid var(--pix-edge-right);
 
     &::after {
       content: "";
@@ -92,12 +69,12 @@
       background-color: var(--pix-background-color);
       background-repeat: no-repeat;
       background-image:
-        linear-gradient(var(--pix-round-top), var(--pix-round-top)),
-        linear-gradient(var(--pix-round-bottom), var(--pix-round-bottom)),
-        linear-gradient(var(--pix-round-left), var(--pix-round-left)),
-        linear-gradient(var(--pix-round-left), var(--pix-round-left)),
-        linear-gradient(var(--pix-round-right), var(--pix-round-right)),
-        linear-gradient(var(--pix-round-right), var(--pix-round-right));
+        linear-gradient(var(--pix-edge-top), var(--pix-edge-top)),
+        linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)),
+        linear-gradient(var(--pix-edge-left), var(--pix-edge-left)),
+        linear-gradient(var(--pix-edge-left), var(--pix-edge-left)),
+        linear-gradient(var(--pix-edge-right), var(--pix-edge-right)),
+        linear-gradient(var(--pix-edge-right), var(--pix-edge-right));
       background-size:
         calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size),
         calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size),
@@ -210,4 +187,16 @@
 
 @utility corner-left-current {
   --pix-color-left: currentColor;
+}
+
+/*
+ * corner-reverse: top swaps with bottom and left with right, so the light
+ * comes from the other side. A utility, so it takes variants:
+ * active:corner-reverse, hover:corner-reverse, md:corner-reverse...
+ */
+@utility corner-reverse {
+  --pix-edge-top: var(--pix-color-bottom);
+  --pix-edge-right: var(--pix-color-left);
+  --pix-edge-bottom: var(--pix-color-top);
+  --pix-edge-left: var(--pix-color-right);
 }

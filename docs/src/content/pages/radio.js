@@ -86,7 +86,7 @@ export default {
       id: 'states',
       title: 'States',
       items: [
-        p(`A disabled radio is dimmed by the library. With the keyboard, the focused radio gets an outline of its color.`),
+        p(`A disabled radio is dimmed by the library. With the keyboard, the focused radio gets an outline of its color, or of <code>--pix-focus-color</code> if you set it.`),
         ex(`<input type="radio" name="disabled" disabled class="radio radio-[#E15F40]" aria-label="Disabled" />
 <input type="radio" name="disabled" checked disabled class="radio radio-[#E15F40]" aria-label="Disabled, checked" />`),
         p(`A radio can show or hide its neighbours with <code>peer-checked:</code>, or style its parent with <code>has-checked:</code>. Here the whole line reacts.`),
@@ -129,6 +129,7 @@ export default {
           ['Variable', 'Default', 'Role'],
           [
             ['--pix-radio-value', 'gray-600', 'color of the dot, set by <code>radio-{color}</code>'],
+            ['--pix-focus-color', 'the radio color', 'color of the keyboard focus ring'],
             ['--pix-radio-pixel', '2px', 'size of one pixel of the dot, set by the size classes'],
             ['--pix-background-color', '#ffffff', 'color of the inside'],
           ],

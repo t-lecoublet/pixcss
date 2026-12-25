@@ -108,6 +108,12 @@
 }
 
 /* the code window in the colors of this site (the library's default is gray) */
+/* the example class of the button page, "Changing the press" */
+@utility btn-flip {
+  --pix-btn-press: 0px;
+  @apply active:corner-reverse;
+}
+
 @utility code-brand {
   --pix-code-header: #e15f40;
   --pix-code-accent: #f8ebd6;

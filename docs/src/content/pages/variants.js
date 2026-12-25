@@ -74,11 +74,19 @@ export default {
 <button class="btn btn-blue-600 corner-full corner-black">one color</button>
 <button class="btn btn-blue-600 corner-full corner-black corner-bottom-yellow-400">one side</button>
 <button class="btn btn-blue-600 corner-full corner-top-white corner-bottom-blue-950">two sides</button>`),
+        p(`To keep the derived shades but bring them closer to the color, or push them further, set <code>--pix-border-contrast</code>: it multiplies the four percentages above (see <a href="/docs/customization#border-contrast">Border relief</a>).`),
+        ex(`<button class="btn btn-blue-600 corner-full [--pix-border-contrast:0]">0</button>
+<button class="btn btn-blue-600 corner-full [--pix-border-contrast:0.5]">0.5</button>
+<button class="btn btn-blue-600 corner-full">1</button>
+<button class="btn btn-blue-600 corner-full [--pix-border-contrast:1.25]">1.25</button>`),
         p(`<code>corner-reverse</code> swaps top with bottom and left with right. The light now comes from below, and the block looks pressed in.`),
         ex(`<button class="btn btn-[#3c8527] corner-full">raised</button>
 <button class="btn btn-[#3c8527] corner-full corner-reverse">pressed</button>
 <button class="btn btn-[#3c8527] corner-round">raised</button>
 <button class="btn btn-[#3c8527] corner-round corner-reverse">pressed</button>`),
+        p(`It takes variants: <code>active:corner-reverse</code> flips the light only while a button is held.`),
+        ex(`<button class="btn btn-[#3c8527] corner-full active:corner-reverse [--pix-btn-press:0px]">hold me</button>
+<button class="btn btn-[#3c8527] corner-round active:corner-reverse [--pix-btn-press:0px]">hold me</button>`),
       ],
     },
     {
@@ -135,7 +143,7 @@ export default {
       id: 'tailwind-variants',
       title: 'Tailwind variants',
       items: [
-        p(`Colors, corner colors, sizes and fonts are Tailwind utilities. Every Tailwind variant applies to them: <code>hover:</code>, <code>focus:</code>, <code>md:</code>, <code>dark:</code>, <code>group-hover:</code>...`),
+        p(`Colors, corner colors, <code>corner-reverse</code>, sizes and fonts are Tailwind utilities. Every Tailwind variant applies to them: <code>hover:</code>, <code>focus:</code>, <code>md:</code>, <code>dark:</code>, <code>group-hover:</code>...`),
         ex(`<button class="btn btn-slate-600 hover:btn-red-500 corner-full">hover: color</button>
 <button class="btn btn-slate-600 corner-full hover:corner-yellow-300">hover: border</button>
 <button class="btn btn-slate-600 corner-full btn-sm md:btn-lg">sm, then lg from md</button>
@@ -147,7 +155,8 @@ export default {
             ['color', '<code>btn-{color}</code> <code>notif-{color}</code> <code>toggle-{color}</code> <code>tooltip-{color}</code> <code>checkbox-{color}</code> <code>radio-{color}</code> <code>progress-{color}</code> <code>alert-{color}</code> <code>kbd-{color}</code> <code>card-{color}</code> <code>code-{color}</code> <code>corner-{color}</code>', 'yes'],
             ['size', '<code>btn-xs</code> ... <code>btn-lg</code>, <code>input-xs</code> ... <code>input-lg</code>, <code>kbd-xs</code> ... <code>kbd-lg</code>, <code>checkbox-sm</code> ... <code>checkbox-lg</code>, <code>radio-sm</code> ... <code>radio-lg</code>', 'yes'],
             ['font', '<code>font-cube</code> <code>font-cube-bold</code> <code>font-cube-mono</code>', 'yes'],
-            ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>corner-reverse</code> <code>btn-outline</code> <code>btn-square</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>alert-fill</code> <code>progress-flat</code> <code>tooltip-top</code> ...', 'no'],
+            ['light', '<code>corner-reverse</code>', 'yes'],
+            ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>btn-outline</code> <code>btn-square</code> <code>btn-depth</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>alert-fill</code> <code>progress-flat</code> <code>tooltip-top</code> ...', 'no'],
           ],
           { plain: true },
         ),

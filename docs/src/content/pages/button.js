@@ -1,4 +1,4 @@
-import { p, ex, note, table } from '../helpers';
+import { p, ex, code, note, table } from '../helpers';
 
 const heart = `<svg class="w-5 h-5" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z"/></svg>`;
 const arrow = `<svg class="w-4 h-4" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M3 0h1v1H3zM4 1h1v1H4zM5 2h1v1H5zM0 3h7v1H0zM5 4h1v1H5zM4 5h1v1H4zM3 6h1v1H3z"/></svg>`;
@@ -117,7 +117,7 @@ export default {
       id: 'states',
       title: 'States',
       items: [
-        p(`Hover darkens the fill. A press sinks the button: it moves down by one border size, in one step, and its fill gets a little darker. The border keeps its shades and nothing is scaled, so the pixels stay sharp.`),
+        p(`Hover darkens the fill. A press sinks the button: it moves down by one border size, in one step, and its fill gets a little darker. The border keeps its shades and nothing is scaled, so the pixels stay sharp. <a href="#press">Changing the press</a> shows other ways to react.`),
         ex(`<button class="btn btn-emerald-600 corner-full">Hover and press me</button>
 <button class="btn btn-emerald-600 corner-round">Hover and press me</button>`),
         p(`The color classes accept variants, so the hover, focus or active color is yours to choose.`),
@@ -136,6 +136,56 @@ export default {
 <a class="btn btn-emerald-600 corner-full" aria-disabled="true">Link</a>`),
         p(`The built-in look is a starting point: Tailwind's <code>disabled:</code> variant adds to it.`),
         ex(`<button class="btn btn-emerald-600 corner-full disabled:grayscale" disabled>Gray when disabled</button>`),
+      ],
+    },
+    {
+      id: 'press',
+      title: 'Changing the press',
+      items: [
+        p(`By default a pressed button sinks by one border size and its fill gets darker. You can change how far it goes with <code>--pix-btn-press</code>, and what its border does with the <code>active:</code> variant.`),
+        ex(`<button class="btn btn-emerald-600 corner-full">default</button>
+<button class="btn btn-emerald-600 corner-full [--pix-btn-press:0px]">stays in place</button>
+<button class="btn btn-emerald-600 corner-full [--pix-btn-press:6px]">goes deeper</button>`),
+        p(`<code>active:corner-reverse</code> flips the light for as long as the button is held, the way <code>corner-reverse</code> does for good. With <code>[--pix-btn-press:0px]</code> the button stays in place and only its relief changes; without it, the two effects add up.`),
+        ex(`<button class="btn btn-[#E15F40] corner-full active:corner-reverse [--pix-btn-press:0px]">light flips</button>
+<button class="btn btn-[#E15F40] corner-round active:corner-reverse [--pix-btn-press:0px]">light flips</button>
+<button class="btn btn-[#E15F40] corner-full active:corner-reverse">flips and sinks</button>`),
+        p(`<a href="/docs/customization#border-contrast"><code>--pix-border-contrast</code></a> can change on press too. At <code>0</code> the relief disappears and the button goes flat.`),
+        ex(`<button class="btn btn-sky-600 corner-full active:[--pix-border-contrast:0]">flat when pressed</button>
+<button class="btn btn-sky-600 corner-void active:[--pix-border-contrast:0] [--pix-btn-press:0px]">flat, in place</button>
+<button class="btn btn-sky-600 corner-full active:[--pix-border-contrast:1.25]">stronger relief</button>`),
+        p(`To make one of these the rule for a whole project, set the variable once, or give the combination a class name of your own.`),
+        code(`/* every button stays in place */
+@theme {
+  --pix-btn-press: 0px;
+}
+
+/* your own press style: <button class="btn btn-flip corner-full"> */
+@utility btn-flip {
+  --pix-btn-press: 0px;
+  @apply active:corner-reverse;
+}`, 'css'),
+        ex(`<button class="btn btn-flip btn-[#E15F40] corner-full">btn-flip</button>
+<button class="btn btn-flip btn-[#421220] corner-round">btn-flip</button>`),
+      ],
+    },
+    {
+      id: 'depth',
+      title: 'On a base',
+      items: [
+        p(`<code>btn-depth</code> stands the button on a base: a dark band under it, two border sizes tall. A press pushes the button into the base, which gets shorter.`),
+        ex(`<button class="btn btn-red-500 corner-full btn-depth">full</button>
+<button class="btn btn-emerald-600 corner-void btn-depth">void</button>
+<button class="btn btn-blue-600 corner-round btn-depth">round</button>
+<button class="btn btn-yellow-300 corner-full btn-depth btn-square">${plus}</button>
+<button class="btn btn-red-500 corner-full btn-depth" disabled>disabled</button>`),
+        p(`<code>--pix-btn-depth</code> is the height of the base and <code>--pix-btn-depth-color</code> its color, a dark shade of the button by default. Give <code>--pix-btn-press</code> the same value as the depth and the button goes all the way down.`),
+        ex(`<button class="btn btn-[#3c8527] corner-full btn-depth [--pix-btn-depth:3px]">3px</button>
+<button class="btn btn-[#3c8527] corner-full btn-depth">default</button>
+<button class="btn btn-[#3c8527] corner-full btn-depth [--pix-btn-depth:12px]">12px</button>
+<button class="btn btn-[#3c8527] corner-full btn-depth [--pix-btn-depth:12px] [--pix-btn-press:12px]">all the way down</button>
+<button class="btn btn-[#3c8527] corner-full btn-depth [--pix-btn-depth-color:#421220]">own color</button>`),
+        note(`The base takes room under the button, as a bottom margin of its height: in a centered row, a button with a base sits a little higher than one without. <code>btn-outline</code> has no base.`),
       ],
     },
     {
@@ -193,9 +243,10 @@ export default {
             ['btn-xs / btn-sm / btn-md / btn-lg', 'height and font size'],
             ['btn-outline', 'frame only, filled on hover'],
             ['btn-square', 'width equal to the height'],
+            ['btn-depth', 'stands on a base, pushed in by a press'],
             ['disabled / aria-disabled="true"', 'attributes, not classes: faded, no hover or press'],
             ['corner-full / corner-void / corner-round / corner-x / corner-y', 'border style'],
-            ['corner-reverse', 'inverted light, pressed look'],
+            ['corner-reverse', 'inverted light, pressed look; <code>active:corner-reverse</code> for the time of a press'],
             ['corner-{color}', 'border color, also per side: <code>corner-top-{color}</code>...'],
           ],
         ),
@@ -208,6 +259,9 @@ export default {
             ['--pix-base-height', '3rem', 'height'],
             ['--pix-btn-font-size', '1rem', 'font size'],
             ['--pix-btn-transition-duration', '0.2s', 'hover transition'],
+            ['--pix-btn-press', 'one border size', 'how far a pressed button moves down, <code>0px</code> to stay in place'],
+            ['--pix-btn-depth', 'two border sizes', 'height of the base of <code>btn-depth</code>'],
+            ['--pix-btn-depth-color', '65% darker', 'color of the base of <code>btn-depth</code>'],
             ['--pix-focus-color', 'the button color', 'color of the keyboard focus ring'],
           ],
         ),

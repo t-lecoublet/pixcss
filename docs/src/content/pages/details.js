@@ -64,7 +64,7 @@ export default {
   </details>
 </div>`,
         ),
-        note(`The class is needed: a <code>details</code> element without it keeps the look of the browser. The summary can be reached with the Tab key and opened with Enter or Space, as the browser provides.`),
+        note(`The class is needed: a <code>details</code> element without it keeps the look of the browser. The summary can be reached with the Tab key and opened with Enter or Space, as the browser provides. It then gets a focus ring in the text color, or in <code>--pix-focus-color</code> if you set it.`),
       ],
     },
     {
@@ -78,6 +78,10 @@ export default {
             ['summary', 'element: uppercase bold title, chevron on the right'],
             ['open', 'attribute: the chevron is flipped'],
           ],
+        ),
+        table(
+          ['Variable', 'Default', 'Role'],
+          [['--pix-focus-color', 'the text color', 'color of the keyboard focus ring of the summary']],
         ),
       ],
     },

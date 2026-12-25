@@ -50,14 +50,17 @@
     }
 
     /*
-     * Pressed: the button sinks. It moves down by one border size, in one
-     * step (no scaling and no animation, the pixels stay sharp), and its fill
-     * gets a little darker. The border keeps its shades.
+     * Pressed: the button sinks. It moves down in one step (no scaling and no
+     * animation, the pixels stay sharp) and its fill gets a little darker.
+     * --pix-btn-press is how far it goes: one border size by default, 0px to
+     * stay in place. The border keeps its shades; active:corner-reverse or
+     * active:[--pix-border-contrast:0] change that from the markup.
      * transform and not translate, so it adds up with Tailwind's translate-*.
      */
     &:active {
       --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 16%);
-      transform: translateY(var(--pix-border-size));
+      --pix-btn-sink: var(--pix-btn-press, var(--pix-border-size));
+      transform: translateY(var(--pix-btn-sink));
     }
 
     /*
@@ -69,7 +72,7 @@
       position: absolute;
       inset-inline: 0;
       bottom: 100%;
-      height: var(--pix-border-size);
+      height: var(--pix-btn-sink);
     }
 
     /* keyboard focus: a ring outside the border, --pix-focus-color to change it */
@@ -139,6 +142,70 @@
       }
     }
 
+    /*
+     * btn-depth: the button stands on a base, a dark band under it, and a
+     * press pushes it into the base. The band is one more line in the box
+     * shadow of each corner style (a filter would also shadow the focus
+     * ring), and the margin keeps its room in the layout. Not for
+     * btn-outline, which has nothing to stand on.
+     */
+    &.btn-depth:not(.btn-outline) {
+      --pix-btn-depth: calc(2 * var(--pix-border-size));
+      --pix-btn-depth-color: color-mix(in oklch, var(--pix-btn-value), black 65%);
+      /* what is left of the base once the button has sunk */
+      --pix-btn-base: max(0px, var(--pix-btn-depth) - var(--pix-btn-sink, 0px));
+
+      margin-bottom: var(--pix-btn-depth);
+      box-shadow: 0 var(--pix-btn-base) var(--pix-btn-depth-color);
+
+      &.corner-full {
+        box-shadow:
+          inset 0 var(--pix-border-size) var(--pix-edge-top),
+          inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
+          inset var(--pix-border-size) 0 var(--pix-edge-left),
+          inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
+          0 var(--pix-btn-base) var(--pix-btn-depth-color);
+      }
+
+      &.corner-x {
+        box-shadow:
+          inset 0 var(--pix-border-size) var(--pix-edge-top),
+          inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
+          0 var(--pix-btn-base) var(--pix-btn-depth-color);
+      }
+
+      &.corner-y {
+        box-shadow:
+          inset var(--pix-border-size) 0 var(--pix-edge-left),
+          inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
+          0 var(--pix-btn-base) var(--pix-btn-depth-color);
+      }
+
+      /* the border is outside the box: the base goes under its three lower lines */
+      &.corner-void {
+        margin-bottom: calc(var(--pix-border-size) + var(--pix-btn-depth));
+        box-shadow:
+          0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
+          0 var(--pix-border-size) var(--pix-edge-bottom),
+          calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
+          var(--pix-border-size) 0 var(--pix-edge-right),
+          0 calc(var(--pix-border-size) + var(--pix-btn-base)) var(--pix-btn-depth-color),
+          calc(var(--pix-border-size) * -1) var(--pix-btn-base) var(--pix-btn-depth-color),
+          var(--pix-border-size) var(--pix-btn-base) var(--pix-btn-depth-color);
+      }
+
+      /* three steps, one per row of the rounded corner; they are painted under the ::after */
+      &.corner-round {
+        margin-bottom: calc(2 * var(--pix-border-size) + var(--pix-btn-depth));
+        box-shadow:
+          0 var(--pix-btn-base) var(--pix-btn-depth-color),
+          0 calc(2 * var(--pix-border-size) + var(--pix-btn-base)) 0 calc(var(--pix-border-size) * -1)
+            var(--pix-btn-depth-color),
+          0 calc(4 * var(--pix-border-size) + var(--pix-btn-base)) 0 calc(var(--pix-border-size) * -2)
+            var(--pix-btn-depth-color);
+      }
+    }
+
     &.btn-square {
       padding: 0;
       display: grid;
@@ -160,6 +227,7 @@
     &:disabled,
     &[aria-disabled="true"] {
       --pix-background-color: var(--pix-btn-value);
+      --pix-btn-sink: 0px;
       transform: none;
       cursor: not-allowed;
       opacity: 0.5;

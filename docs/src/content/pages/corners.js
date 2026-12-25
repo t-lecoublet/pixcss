@@ -76,6 +76,10 @@ export default {
 <div class="corner-full corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">corner-reverse</div>
 <button class="btn btn-[#E15F40] corner-round">normal</button>
 <button class="btn btn-[#E15F40] corner-round corner-reverse">corner-reverse</button>`),
+        p(`It takes Tailwind variants, so the light can flip on hover, for the time of a press, or from a breakpoint.`),
+        ex(`<div class="corner-full hover:corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">hover:corner-reverse</div>
+<button class="btn btn-[#E15F40] corner-full active:corner-reverse [--pix-btn-press:0px]">active:corner-reverse</button>
+<div class="corner-void md:corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">md:corner-reverse</div>`),
       ],
     },
     {
@@ -127,7 +131,7 @@ export default {
           ['Class', 'Role'],
           [
             ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style'],
-            ['corner-reverse', 'swap top with bottom and left with right'],
+            ['corner-reverse', 'swap top with bottom and left with right; takes variants'],
             ['corner-{color}', 'color of the four lines'],
             ['corner-top-{color} / -right- / -bottom- / -left-', 'color of one line'],
             ['corner-transparent / corner-{side}-transparent', 'hide the four lines, or one'],
