@@ -1,0 +1,186 @@
+/*
+ * Either directly on the field:
+ *   <input class="input input-md corner-full" />
+ * or as a wrapper around a bare field plus buttons / icons:
+ *   <div class="input corner-full"><input /><button class="btn corner-full">OK</button></div>
+ *
+ * The wrapper keeps its content between its top and bottom borders. A .btn
+ * inside takes the wrapper's full height instead, so its own corner-full
+ * border lands on the wrapper's border and replaces it. Do not add h-full to
+ * that button: it would shrink it back inside, and the two borders would stack.
+ *
+ * input is a Tailwind utility: nothing is written to the CSS until it is used,
+ * and it takes variants (md:input). Every rule weighs one class (the states
+ * and the field inside are reached through :where()), so a Tailwind class on
+ * the field or on the wrapper still wins; with equal weights the order of the
+ * rules below decides, which is why the wrapper and its field come before the
+ * states. The corner style is read from the variables it sets
+ * (--pix-corner-void, see corner.css), not from its class.
+ */
+@utility input {
+  /* defaults, at zero specificity: a size or variable class always wins over
+     them, even when input itself comes with a variant (md:input) */
+  :where(&) {
+    --pix-background-color: #ffffff;
+    --pix-color-top: #e7e7e7;
+    --pix-color-right: #bcbcbc;
+    --pix-color-bottom: #535252;
+    --pix-color-left: #525252;
+    --pix-base-height: 3rem;
+    --pix-input-padding: 1rem;
+    --pix-input-font-size: 1rem;
+    --pix-input-leading: 2;
+    --pix-file-button: --theme(--color-gray-600);
+    --pix-file-button-fg: white;
+    --pix-input-invalid: --theme(--color-error, --theme(--color-red-600));
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+  }
+
+  flex-shrink: 1;
+  appearance: none;
+  /* the void border is outside the box: the box is shorter and its left
+     padding smaller by as much, so the field and its text stay in place */
+  height: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
+  padding: 0 var(--pix-input-padding);
+  padding-left: calc(var(--pix-input-padding) - var(--pix-border-size) * var(--pix-corner-void));
+  font-size: var(--pix-input-font-size);
+  line-height: var(--pix-input-leading);
+  width: auto;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  background-color: var(--pix-background-color);
+
+  /* Wrapper mode: the borders are on the wrapper, the field inside is bare.
+     A textarea or a select carrying .input is a field, not a wrapper. */
+  &:where(:not(input, textarea, select)) {
+    padding: var(--pix-border-size) 0;
+    padding-left: calc((var(--pix-input-padding) - var(--pix-border-size)) * var(--pix-corner-void));
+  }
+
+  :where(input) {
+    appearance: none;
+    outline: none;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 var(--pix-input-padding);
+    font-size: inherit;
+    line-height: inherit;
+    background-color: transparent;
+  }
+
+  :where(input:disabled) {
+    cursor: not-allowed;
+  }
+
+  /* the ring takes the dark border shade: the light one is lost on a pale page */
+  &:where(:focus, :focus-within) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
+    /* around the void border, which is outside the box */
+    outline-offset: calc(2px + var(--pix-border-size) * var(--pix-corner-void));
+  }
+
+  /*
+   * Invalid: aria-invalid="true" (on the field or on the field inside a
+   * wrapper), or a field the browser found invalid after the user touched it.
+   * The four border lines take one color: --pix-input-invalid, which is the
+   * theme's "error" color when there is one.
+   */
+  &:where([aria-invalid="true"], :user-invalid, :has(> input:is([aria-invalid="true"], :user-invalid))) {
+    --pix-color-top: var(--pix-input-invalid);
+    --pix-color-right: var(--pix-input-invalid);
+    --pix-color-bottom: var(--pix-input-invalid);
+    --pix-color-left: var(--pix-input-invalid);
+  }
+
+  /* Disabled: the field, or the wrapper of a disabled field */
+  &:where(:disabled, :has(> input:disabled)) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* a button in the wrapper is as tall as the wrapper, whatever its size */
+  > :where(.btn, [class*=":btn"]) {
+    --pix-base-height: inherit;
+  }
+
+  &:where([type="number"]),
+  :where(input[type="number"]) {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+
+  &:where([type="file"]),
+  :where(input[type="file"]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0;
+
+    &::file-selector-button {
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+
+      height: calc(100% - 2 * var(--pix-border-size));
+      margin: var(--pix-border-size);
+      padding: 0 calc(var(--pix-base-height) / 2);
+      border: none;
+      color: var(--pix-file-button-fg);
+      background-color: var(--pix-file-button);
+    }
+  }
+
+  /* wrapper mode: the field already sits between the top and bottom borders,
+     so its button takes the full height (no gap above and below) */
+  :where(input[type="file"])::file-selector-button {
+    height: 100%;
+    margin-block: 0;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: input-sm sm:input-md
+ */
+@utility input-xs {
+  --pix-base-height: 2rem;
+  --pix-input-padding: 0.5rem;
+  --pix-input-font-size: 0.75rem;
+  --pix-input-leading: 1.625;
+}
+
+@utility input-sm {
+  --pix-base-height: 2.5rem;
+  --pix-input-padding: 0.75rem;
+  --pix-input-font-size: 0.875rem;
+  --pix-input-leading: 1.75;
+}
+
+@utility input-md {
+  --pix-base-height: 3rem;
+  --pix-input-padding: 1rem;
+  --pix-input-font-size: 1rem;
+  --pix-input-leading: 2;
+}
+
+@utility input-lg {
+  --pix-base-height: 3.5rem;
+  --pix-input-padding: 1.25rem;
+  --pix-input-font-size: 1.25rem;
+  --pix-input-leading: 2.25;
+}

@@ -1,0 +1,37 @@
+/*
+ * The size of one "pixel": the thickness of every border, the step of the
+ * rounded corners, the arrow of the tooltips. A plain custom property, to set
+ * in @theme or :root for the whole site, or on any element for what is inside.
+ * (:where() keeps this default weaker than any of those.)
+ */
+@layer theme {
+  :where(:root, :host) {
+    --pix-border-size: 3px;
+    /*
+     * Identifies the library and its licence in every stylesheet built from
+     * it (comments do not survive minification, a custom property does).
+     * The licence forbids removing it: see LICENCE.md, article 7.2.
+     */
+    --pix-license: "PIXCSS (c) t-lecoublet. Free for non-commercial use only, commercial use needs a paid licence: github.com/t-lecoublet/PIXCSS";
+  }
+}
+
+@theme {
+  /*
+   * The pixel fonts are not part of the package. Download them (the Fonts page
+   * of the documentation has the links), declare them with @font-face and name
+   * them here, in your own stylesheet:
+   *
+   *   @theme {
+   *     --font-cube: "Minecraft", monospace;
+   *     --font-cube-bold: "Minecraft Bold", monospace;
+   *     --font-cube-mono: "Monocraft", monospace;
+   *   }
+   *
+   * Until then font-cube, font-cube-bold and font-cube-mono fall back to the
+   * monospace font of the system.
+   */
+  --font-cube: ui-monospace, monospace;
+  --font-cube-bold: ui-monospace, monospace;
+  --font-cube-mono: ui-monospace, monospace;
+}

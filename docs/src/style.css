@@ -1,0 +1,548 @@
+@import "tailwindcss";
+@import "../library/index.css";
+@import "./fonts.css";
+
+/*
+ * The pixel fonts. The library does not ship them: a site declares the files
+ * it wants and names them in --font-cube* (see /docs/fonts). The files are in
+ * the fonts/ folder of the repository, mounted next to this app like library/.
+ */
+@font-face {
+  font-family: "Minecraft";
+  src: url("../fonts/IdreesInc-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Minecraft Bold";
+  src: url("../fonts/IdreesInc-Bold.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/IdreesInc-Mono.otf") format("opentype");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Noto Sans", sans-serif;
+
+  --font-cube: "Minecraft", ui-monospace, monospace;
+  --font-cube-bold: "Minecraft Bold", ui-monospace, monospace;
+  --font-cube-mono: "Monocraft", ui-monospace, monospace;
+
+  /* default corner color for elements that do not set their own */
+  --pix-color-top: #421220;
+  --pix-color-right: #421220;
+  --pix-color-bottom: #421220;
+  --pix-color-left: #421220;
+
+  /* Theme colors of this site: btn-primary, notif-secondary, corner-accent...
+     A matching --color-*-content sets the text color; without it the text is
+     black or white automatically. Explained in /docs/theming. */
+  --color-primary: #e15f40;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffc565;
+  --color-secondary-content: #421220;
+  --color-accent: #3c8527;
+  --color-accent-content: #ffffff;
+  --color-neutral: #421220;
+  --color-neutral-content: #fbeace;
+  --color-surface: #fff8ea;
+  --color-surface-content: #421220;
+  --color-info: #3b82c4;
+  --color-success: #5aa02c;
+  --color-warning: #f2b632;
+  --color-error: #c92f53;
+}
+
+/* two more themes: the same names with other values (shown in /docs/theming) */
+[data-theme="forest"] {
+  --color-primary: #2f6b3a;
+  --color-primary-content: #f1f7e8;
+  --color-secondary: #d9b23c;
+  --color-secondary-content: #1d2a16;
+  --color-accent: #8b5a2b;
+  --color-accent-content: #fff4e0;
+  --color-neutral: #1d2a16;
+  --color-neutral-content: #e6efd8;
+  --color-surface: #eef4e2;
+  --color-surface-content: #1d2a16;
+  --pix-border-size: 4px;
+}
+
+[data-theme="night"] {
+  --color-primary: #8f7bff;
+  --color-primary-content: #120f24;
+  --color-secondary: #33d6c5;
+  --color-secondary-content: #0b2622;
+  --color-accent: #ff6fb1;
+  --color-accent-content: #2a0b1a;
+  --color-neutral: #c9c3f0;
+  --color-neutral-content: #16122b;
+  --color-surface: #16122b;
+  --color-surface-content: #e9e6ff;
+}
+
+/* a Tailwind variant per theme: forest:btn-accent, night:corner-secondary... */
+@custom-variant forest (&:where([data-theme="forest"], [data-theme="forest"] *));
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+/* home-made variants, shown in /docs/theming and /docs/customization */
+@utility btn-danger {
+  --pix-btn-value: var(--color-red-700);
+  --pix-btn-fg: var(--color-red-50);
+}
+
+@utility corner-ink {
+  --pix-color-top: var(--color-neutral);
+  --pix-color-right: var(--color-neutral);
+  --pix-color-bottom: var(--color-neutral);
+  --pix-color-left: var(--color-neutral);
+}
+
+/* recipe of the Form controls page, named so it can be written as one class */
+@utility segment {
+  @apply btn-sm btn-stone-400 has-checked:btn-[#E15F40];
+}
+
+/* the code window in the colors of this site (the library's default is gray) */
+/* the example class of the button page, "Changing the press" */
+@utility btn-flip {
+  --pix-btn-press: 0px;
+  @apply active:corner-reverse;
+}
+
+@utility code-brand {
+  --pix-code-header: #e15f40;
+  --pix-code-accent: #f8ebd6;
+  --pix-code-frame: #5d1604;
+}
+
+@utility btn-xl {
+  --pix-base-height: 4.5rem;
+  --pix-btn-font-size: var(--text-2xl);
+}
+
+/* /docs/theming builds these class names in a loop: name them for Tailwind */
+@source inline("{btn,notif,toggle,corner,checkbox,radio,progress,alert,kbd}-{primary,secondary,accent,neutral,info,success,warning,error}");
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* home page (ported from the v3 site) */
+.monomaniac-one-regular {
+  font-family: "Monomaniac One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.code-font {
+  font-family: monospace, "Monomaniac One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hljs {
+  background-color: transparent;
+  font-family: "Source Code Pro", monospace;
+  font-optical-sizing: auto;
+  font-weight: 500;
+}
+
+.hljs-tag {
+  color: #a93015 !important;
+  font-weight: 600;
+}
+
+.hljs-name,
+.hljs-attr {
+  color: #421220 !important;
+  font-weight: 500;
+}
+
+.hljs-string {
+  color: #db8a00 !important;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/* documentation                                                      */
+/* ------------------------------------------------------------------ */
+
+/* In the components layer, so the utility classes of an example (gap-10,
+   py-16, flex-col...) can override the preview area. */
+@layer components {
+  .doc-title {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(#e15f40, #e15f40) left bottom / 5rem 5px no-repeat;
+  }
+
+  .doc-section {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .doc-h2 {
+    position: relative;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .doc-anchor {
+    position: absolute;
+    right: 100%;
+    padding-right: 0.5rem;
+    color: #e15f40;
+    opacity: 0;
+  }
+
+  .doc-h2:hover .doc-anchor {
+    opacity: 1;
+  }
+
+  /* prose */
+  .doc-prose p {
+    margin: 0 0 1rem;
+    line-height: 1.7;
+    max-width: 46rem;
+  }
+
+  .doc-lead p,
+  .doc-lead {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    max-width: 46rem;
+  }
+
+  .doc-prose code,
+  .doc-table code {
+    font-family: "Source Code Pro", monospace;
+    font-size: 0.875em;
+    font-weight: 600;
+    padding: 0.1em 0.4em;
+    color: #a93015;
+    background-color: #4212200f;
+    white-space: nowrap;
+  }
+
+  /* on a phone a long chip may be wider than the page: let it break */
+  @media (width < 40rem) {
+    .doc-prose code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .doc-prose a,
+  .doc-table a {
+    color: #a93015;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .doc-prose ul {
+    list-style: square;
+    padding-left: 1.25rem;
+    margin: 0 0 1rem;
+    max-width: 46rem;
+  }
+
+  .doc-prose li {
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+  }
+
+  .doc-prose li::marker {
+    color: #e15f40;
+  }
+
+  /* example = preview + code */
+  .doc-example {
+    border: 3px solid #421220;
+    box-shadow: 6px 6px 0 #42122026;
+    margin: 0 6px 2rem 0;
+  }
+
+  .doc-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 8rem;
+    padding: 2rem;
+    overflow-x: auto;
+    color: #1f1f1f;
+    background-color: #fff8ea;
+    background-image:
+      linear-gradient(#4212200d 1px, transparent 1px),
+      linear-gradient(90deg, #4212200d 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+
+  .doc-code {
+    color: #fbeace;
+    background-color: #34101f;
+  }
+
+  .doc-stage + .doc-code,
+  .doc-code + .doc-code {
+    border-top: 3px solid #421220;
+  }
+
+  .doc-code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    color: #fbe68f;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background-color: #421220;
+  }
+
+  .doc-copy {
+    cursor: pointer;
+    padding: 0 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #34101f;
+    background-color: #fbe68f;
+    box-shadow: 2px 2px 0 #e15f40;
+  }
+
+  .doc-copy:hover {
+    background-color: #fff;
+  }
+
+  .doc-copy:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .doc-code pre {
+    margin: 0;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    tab-size: 2;
+  }
+
+  /* note */
+  .doc-note {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.85rem 1rem;
+    margin-bottom: 2rem;
+    max-width: 46rem;
+    background-color: #ffc56540;
+    box-shadow:
+      inset 3px 0 #e15f40,
+      inset -3px 0 #e15f40;
+  }
+
+  .doc-note p {
+    margin: 0;
+  }
+
+  .doc-note-mark {
+    flex: none;
+    width: 1.5rem;
+    line-height: 1.5rem;
+    text-align: center;
+    color: #fff;
+    background-color: #e15f40;
+  }
+
+  /* tables */
+  .doc-table-wrap {
+    overflow-x: auto;
+    margin: 0 6px 2rem 0;
+    border: 3px solid #421220;
+    box-shadow: 6px 6px 0 #42122026;
+    background-color: #fff8ea;
+  }
+
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .doc-table th {
+    padding: 0.5rem 1rem;
+    text-align: left;
+    font-family: "Monomaniac One", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fbe68f;
+    background-color: #421220;
+  }
+
+  .doc-table td {
+    padding: 0.55rem 1rem;
+    vertical-align: top;
+    line-height: 1.5;
+    border-top: 1px solid #42122026;
+  }
+
+  .doc-table td:first-child {
+    white-space: nowrap;
+  }
+
+  /* menus */
+  .doc-nav-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #a93015;
+  }
+
+  .doc-nav a {
+    display: block;
+    padding: 0.3rem 0.75rem;
+    font-weight: 500;
+  }
+
+  .doc-result-section {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+
+  /* first stop of the Tab key: jump over the header and the menu */
+  .doc-skip {
+    position: absolute;
+    left: 0.5rem;
+    top: -10rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    color: #421220;
+    background-color: #fbe68f;
+    box-shadow: 0 0 0 3px #421220;
+  }
+
+  .doc-skip:focus {
+    top: 0.5rem;
+  }
+
+  .doc-nav a:hover {
+    background-color: #4212201a;
+  }
+
+  .doc-nav a.router-link-active {
+    color: #fbeace;
+    background-color: #421220;
+    box-shadow: inset 4px 0 #e15f40;
+  }
+
+  .doc-toc a {
+    display: block;
+    padding: 0.2rem 0 0.2rem 0.75rem;
+    font-size: 0.9rem;
+    border-left: 3px solid #42122026;
+  }
+
+  .doc-toc a:hover {
+    border-left-color: #e15f40;
+  }
+
+  /* previous / next */
+  .doc-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 4rem 6px 0 0;
+  }
+
+  .doc-pager-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    border: 3px solid #421220;
+    background-color: #fff8ea;
+    box-shadow: 6px 6px 0 #42122026;
+  }
+
+  .doc-pager-link span {
+    color: #a93015;
+    text-transform: uppercase;
+  }
+
+  .doc-pager-link:hover {
+    background-color: #fff;
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 #42122026;
+  }
+
+  /* small helpers for the examples */
+  .doc-swatch {
+    display: grid;
+    place-items: center;
+    min-width: 6rem;
+    padding: 1rem;
+    background-color: #fff;
+    font-size: 0.875rem;
+  }
+}
+
+/* code colors of the documentation (dark panel) */
+.doc-code .hljs {
+  color: #fbeace;
+  font-weight: 400;
+}
+
+.doc-code .hljs-tag {
+  color: #c9a79a !important;
+  font-weight: 400;
+}
+
+.doc-code .hljs-name,
+.doc-code .hljs-selector-tag,
+.doc-code .hljs-keyword {
+  color: #ff8f70 !important;
+  font-weight: 500;
+}
+
+.doc-code .hljs-attr,
+.doc-code .hljs-attribute,
+.doc-code .hljs-selector-class,
+.doc-code .hljs-selector-pseudo {
+  color: #fbe68f !important;
+  font-weight: 400;
+}
+
+.doc-code .hljs-string,
+.doc-code .hljs-number,
+.doc-code .hljs-built_in {
+  color: #ffc565 !important;
+  font-weight: 400;
+}
+
+.doc-code .hljs-title,
+.doc-code .hljs-property,
+.doc-code .hljs-variable,
+.doc-code .hljs-literal {
+  color: #ffb199 !important;
+  font-weight: 400;
+}
+
+.doc-code .hljs-comment {
+  color: #b08a8f !important;
+  font-style: italic;
+}

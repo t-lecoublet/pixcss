@@ -1,0 +1,17 @@
+/*
+ * The font utilities are font-cube, font-cube-bold and font-cube-mono: Tailwind
+ * generates them from the --font-cube* theme variables (see theme.css).
+ * The three classes below are their former names, kept so older markup still
+ * works.
+ */
+@utility cube-font {
+  font-family: --theme(--font-cube);
+}
+
+@utility cube-font-bold {
+  font-family: --theme(--font-cube-bold);
+}
+
+@utility cube-font-mono {
+  font-family: --theme(--font-cube-mono);
+}

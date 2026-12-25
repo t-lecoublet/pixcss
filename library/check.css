@@ -1,0 +1,56 @@
+/*
+ * Smoke test, not shipped: `npm run check` compiles the library the way a
+ * consumer would and fails if any component file no longer builds.
+ * The library itself has no build step: index.css is what gets imported.
+ */
+@import "tailwindcss";
+@import "./index.css";
+
+@source inline("btn btn-red-500 btn-[#ff00ff] btn-outline btn-square corner-full corner-void corner-round corner-round-2 corner-round-3 corner-round-4 corner-round-5 md:corner-round-4 corner-reverse active:corner-reverse md:hover:corner-reverse corner-[#421220] corner-top-blue-500");
+@source inline("toggle-switch toggle-horizontal toggle-classic toggle-sm toggle-blue-500 notif notif-shadow notif-lime-500 input input-lg");
+@source inline("btn-xs btn-sm md:btn-md btn-lg input-xs input-sm sm:input-md");
+@source inline("tooltip tooltip-left tooltip-open tooltip-hide tooltip-bg-orange-500 tooltip-text-white tooltip-border-purple-600 tooltip-font-cube tooltip-cube-font");
+@source inline("card card-expo card-image card-content card-title card-tag card-red-500 hover:card-[#421220] code code-[#e15f40] md:code-sky-600");
+@source inline("sidebar sidebar-side sidebar-right sidebar-open sidebar-static details");
+@source inline("border-custom border-custom-golden border-custom-glass border-custom-wood border-custom-blue before:border-image-width-[30px]");
+@source inline("font-cube font-cube-bold md:font-cube-mono cube-font cube-font-bold cube-font-mono");
+@source inline("corner-transparent corner-top-transparent hover:corner-left-transparent corner-current corner-bottom-current md:corner-right-current");
+@source inline("checkbox checkbox-sm md:checkbox-lg checkbox-red-500 checkbox-[#E15F40] radio radio-lg radio-blue-500 hover:radio-[#E15F40]");
+@source inline("progress progress-flat md:progress-flat progress-lime-400 alert alert-fill hover:alert-fill alert-sky-600 kbd md:kbd kbd-xs sm:kbd-lg kbd-amber-300");
+@source inline("hover:corner-round md:corner-void md:corner-full corner-x corner-y");
+@source inline("md:notif md:alert md:progress md:card md:code md:details md:input md:checkbox md:radio md:btn md:toggle-switch md:toggle-classic md:tooltip md:sidebar");
+
+/* a structure class that is a utility can be applied */
+.check-apply-kbd {
+  @apply kbd kbd-sm;
+}
+
+.check-apply-batch {
+  @apply notif notif-red-500 alert alert-fill progress progress-flat card code details;
+}
+
+.check-apply-forms {
+  @apply input input-sm checkbox checkbox-lg radio radio-red-500;
+}
+
+.check-apply-controls {
+  @apply btn btn-sm btn-red-500 tooltip tooltip-red-500 sidebar;
+}
+
+.check-apply-toggle {
+  @apply toggle-switch toggle-blue-500;
+}
+
+.check-apply-corner {
+  @apply corner-full corner-red-500;
+}
+
+.check-apply-round {
+  @apply corner-round corner-round-3;
+}
+
+/* a component with its corner style: the component reads the variables the
+   corner style sets, so the class does not have to be in the markup */
+.check-apply-btn-corner {
+  @apply btn btn-sm corner-void md:corner-round;
+}

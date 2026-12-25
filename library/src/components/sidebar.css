@@ -1,0 +1,99 @@
+/*
+ * <div class="sidebar">
+ *   <input id="menu" type="checkbox" class="sidebar-toggle" />
+ *   <label for="menu" class="sidebar-overlay"></label>
+ *   <div class="sidebar-side">...</div>
+ * </div>
+ * Open it with the checkbox (a <label for="menu"> anywhere) or with the
+ * sidebar-open class. sidebar-right slides from the right, sidebar-static
+ * keeps the panel in the page.
+ *
+ * sidebar is a Tailwind utility: nothing is written to the CSS until it is
+ * used. sidebar-toggle, sidebar-overlay, sidebar-side, sidebar-right,
+ * sidebar-open and sidebar-static are names it reads, through :where(): every
+ * rule weighs one class, so a Tailwind class on the panel or on the overlay
+ * (w-96, bg-black/60) still wins.
+ */
+@utility sidebar {
+  /* defaults, at zero specificity: a variable class always wins over them */
+  :where(&) {
+    --pix-sidebar-width: 320px;
+    --pix-sidebar-z-index: 999;
+    --pix-sidebar-bg: #fff;
+  }
+
+  :where(.sidebar-toggle) {
+    display: none;
+  }
+
+  &:where(:not(.sidebar-static)) {
+    position: absolute;
+    width: 0;
+    height: 0;
+
+    /* closed, the panel is hidden for good: its links cannot be reached with
+       the keyboard. The delay lets the slide finish before it disappears. */
+    :where(.sidebar-side) {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--pix-sidebar-width);
+      max-width: 100%;
+      height: 100%;
+      background: var(--pix-sidebar-bg);
+      visibility: hidden;
+      transition:
+        transform 0.16s,
+        visibility 0s 0.16s;
+      transform: translateX(-100%);
+      z-index: var(--pix-sidebar-z-index);
+    }
+
+    :where(.sidebar-overlay) {
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #00000016;
+      z-index: calc(var(--pix-sidebar-z-index) - 1);
+      height: 100%;
+      height: 100dvh;
+      width: 100vw;
+      width: 100dvw;
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity ease-in-out 0.16s,
+        visibility ease-in-out 0.16s;
+    }
+
+    :where(.sidebar-toggle:checked ~ .sidebar-overlay) {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    :where(.sidebar-right) {
+      transform: translateX(100vw);
+    }
+
+    :where(.sidebar-toggle:checked ~ .sidebar-side),
+    &:where(.sidebar-open) :where(.sidebar-side) {
+      visibility: visible;
+      transition:
+        transform 0.16s,
+        visibility 0s;
+      transform: translateX(0);
+    }
+
+    :where(.sidebar-toggle:checked ~ .sidebar-side.sidebar-right),
+    &:where(.sidebar-open) :where(.sidebar-side.sidebar-right) {
+      transform: translateX(calc(100vw - 100%));
+    }
+  }
+
+  &:where(.sidebar-static) {
+    position: relative;
+    display: grid;
+    width: 100%;
+    grid-auto-columns: max-content auto;
+  }
+}

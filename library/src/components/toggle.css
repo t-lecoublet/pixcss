@@ -1,0 +1,264 @@
+/*
+ * <input type="checkbox" class="toggle-switch corner-full" />
+ * <input type="checkbox" class="toggle-switch toggle-horizontal corner-void" />
+ * <input type="checkbox" class="toggle-classic toggle-sm corner-full" />
+ * Color: toggle-blue-500, toggle-[#D95C40]
+ *
+ * toggle-switch and toggle-classic are Tailwind utilities: nothing is written
+ * to the CSS until they are used, and they take variants. toggle-horizontal
+ * and toggle-sm are names they read. Every rule weighs one class (the states
+ * and the modifiers are written with :where()), so a Tailwind class on the
+ * toggle still wins; with equal weights the order of the rules below decides.
+ * The corner style is not read from its class but from the variables it
+ * sets (--pix-corner-full..., see corner.css), so it can come with a variant,
+ * a prefix or an @apply.
+ */
+@utility toggle-switch {
+  /* defaults, at zero specificity: a color or variable class always wins over
+     them, even when toggle-switch itself comes with a variant */
+  :where(&) {
+    --pix-deg: 180deg;
+    --pix-background-color: #808080;
+    --pix-gradient-light: #c9c9c9;
+    --pix-gradient-dark: #535252;
+    --pix-color-top: #2e2e2e;
+    --pix-color-right: #2e2e2e;
+    --pix-color-bottom: #2e2e2e;
+    --pix-color-left: #2e2e2e;
+    --pix-switch-color: #fff;
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+    --pix-corner-reverse: 0;
+
+    /* internal: the border of corner-full, which is inside the box */
+    --pix-switch-inset: calc(var(--pix-border-size) * var(--pix-corner-full));
+  }
+
+  position: relative;
+  cursor: pointer;
+  appearance: none;
+  /* corner-full draws inside the box: the box grows by the border and takes
+     the place of the margin, so a switch is as big with any corner style */
+  width: calc(24px + 2 * var(--pix-switch-inset));
+  height: calc(48px + 2 * var(--pix-switch-inset));
+  margin: calc(var(--pix-border-size) - var(--pix-switch-inset));
+  /* corner-round on a switch: without its two side borders */
+  border: none;
+  /* corner-full with corner-reverse: a switch without its lines */
+  --pix-corner-line: calc(var(--pix-border-size) * (1 - var(--pix-corner-reverse)));
+  background: linear-gradient(
+    var(--pix-deg),
+    var(--pix-gradient-dark) 0%,
+    var(--pix-gradient-dark) 50%,
+    var(--pix-background-color) 50%,
+    var(--pix-background-color) 80%,
+    var(--pix-gradient-light) 80%,
+    var(--pix-gradient-light) 83%,
+    var(--pix-gradient-dark) 83%,
+    var(--pix-gradient-dark) 100%
+  );
+
+  &:where(:checked) {
+    --pix-deg: 0deg;
+    background: linear-gradient(
+      var(--pix-deg),
+      var(--pix-background-color) 0%,
+      var(--pix-background-color) 50%,
+      var(--pix-gradient-dark) 50%,
+      var(--pix-gradient-dark) 80%,
+      var(--pix-gradient-light) 80%,
+      var(--pix-gradient-light) 83%,
+      var(--pix-background-color) 83%,
+      var(--pix-background-color) 100%
+    );
+  }
+
+  /* the "O" (off) mark, which becomes the "I" (on) mark when checked */
+  &::before {
+    content: "";
+    position: absolute;
+    height: 16px;
+    aspect-ratio: 1;
+    bottom: calc(100% - 20px - var(--pix-switch-inset));
+    left: calc(100% - 20px - var(--pix-switch-inset));
+    width: auto;
+    opacity: 0.85;
+    /* a pixel ring, not a rounded border: four lines and four corner pixels
+       on a 2px grid */
+    --pix-switch-dot: linear-gradient(var(--pix-switch-color), var(--pix-switch-color));
+    background-color: transparent;
+    background-image:
+      var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot),
+      var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot);
+    background-repeat: no-repeat;
+    background-size:
+      8px 2px, 8px 2px, 2px 8px, 2px 8px,
+      2px 2px, 2px 2px, 2px 2px, 2px 2px;
+    background-position:
+      4px 0, 4px 14px, 0 4px, 14px 4px,
+      2px 2px, 12px 2px, 2px 12px, 12px 12px;
+  }
+
+  &:where(:checked)::before {
+    bottom: calc(4px + var(--pix-switch-inset));
+    width: 2px;
+    left: calc(50% - 1px);
+    background-image: none;
+    background-color: var(--pix-switch-color);
+  }
+
+  /* the ring goes around what sticks out of the box: the void border, or
+     the height of a round corner */
+  &:where(:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
+    outline-offset: calc(2px + var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
+  }
+
+  &:where(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:where(.toggle-horizontal) {
+    --pix-deg: 90deg;
+    width: calc(48px + 2 * var(--pix-switch-inset));
+    height: calc(24px + 2 * var(--pix-switch-inset));
+  }
+
+  &:where(.toggle-horizontal:checked) {
+    --pix-deg: -90deg;
+  }
+
+  &:where(.toggle-horizontal)::before {
+    left: calc(25% - 8px);
+  }
+
+  &:where(.toggle-horizontal:checked)::before {
+    bottom: calc(50% - 1px);
+    left: calc(75% - 8px);
+    width: 16px;
+    height: 2px;
+  }
+}
+
+@utility toggle-classic {
+  /* defaults, at zero specificity: a color or variable class always wins over
+     them, even when toggle-classic itself comes with a variant */
+  :where(&) {
+    --pix-background-color: #d1d1d1;
+    --pix-gradient-light: #e6e6e6;
+    --pix-gradient-dark: #2e2e2e;
+    --pix-inside-shadow-box: #fff;
+    --pix-color-top: #000;
+    --pix-color-right: #000;
+    --pix-color-bottom: #000;
+    --pix-color-left: #000;
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* internal: 3px with corner-full, 0px without. The border of
+       corner-full is inside the box: the track is that much bigger on each
+       side and the knob that much further in. */
+    --pix-toggle-inset: calc(3px * var(--pix-corner-full));
+  }
+
+  position: relative;
+  cursor: pointer;
+  appearance: none;
+  width: calc(48px + 2 * var(--pix-toggle-inset));
+  height: calc(18px + 2 * var(--pix-toggle-inset));
+  margin: calc(6px - var(--pix-toggle-inset)) calc(3px - var(--pix-toggle-inset));
+  background: var(--pix-gradient-dark);
+
+  /* the color only: "all" would also animate the focus ring */
+  transition: background-color 0.3s;
+
+  &:where(:checked) {
+    background: var(--pix-background-color);
+  }
+
+  /* knob outline */
+  &::before {
+    content: "";
+    position: absolute;
+    height: calc(100% + 6px - 2 * var(--pix-toggle-inset));
+    aspect-ratio: 1;
+    bottom: calc(var(--pix-toggle-inset) - 3px);
+    left: var(--pix-toggle-inset);
+    background: #000;
+    transition: left 0.15s;
+    box-shadow:
+      0 -3px #000,
+      0 3px #000,
+      -3px 0 #000,
+      3px 0 #000;
+  }
+
+  /* knob */
+  &::after {
+    content: "";
+    position: absolute;
+    height: calc(100% - 2 * var(--pix-toggle-inset));
+    aspect-ratio: 1;
+    bottom: var(--pix-toggle-inset);
+    left: calc(3px + var(--pix-toggle-inset));
+    background: #fff;
+    transition: left 0.15s;
+    box-shadow:
+      0 -3px var(--pix-inside-shadow-box),
+      0 3px var(--pix-inside-shadow-box),
+      -3px 0 var(--pix-inside-shadow-box),
+      3px 0 var(--pix-inside-shadow-box);
+  }
+
+  &:where(:checked)::before {
+    left: calc(100% - 23px - var(--pix-toggle-inset));
+  }
+
+  &:where(:checked)::after {
+    left: calc(100% - 20px - var(--pix-toggle-inset));
+  }
+
+  /* the knob sticks out of the track by 6px, the ring goes around it */
+  &:where(:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
+    outline-offset: calc(8px - var(--pix-toggle-inset));
+  }
+
+  &:where(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:where(.toggle-sm) {
+    height: calc(12px + 2 * var(--pix-toggle-inset));
+    margin: calc(9px - var(--pix-toggle-inset));
+    width: calc(36px + 2 * var(--pix-toggle-inset));
+  }
+
+  &:where(.toggle-sm:checked)::before {
+    left: calc(100% - 18px - var(--pix-toggle-inset));
+  }
+
+  &:where(.toggle-sm:checked)::after {
+    left: calc(100% - 15px - var(--pix-toggle-inset));
+  }
+}
+
+/*
+ * The utility sets the derived shades itself, so the defaults above stay the
+ * hand-picked greys and only a colored toggle is computed.
+ */
+@utility toggle-* {
+  --pix-background-color: --value(--color, [color]);
+  --pix-gradient-light: color-mix(in oklch, --value(--color, [color]), white 50%);
+  --pix-gradient-dark: color-mix(in srgb, --value(--color, [color]), black 40%);
+}

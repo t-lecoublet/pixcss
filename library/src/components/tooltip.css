@@ -1,0 +1,234 @@
+/*
+ * <div data-tip="Hello" class="tooltip tooltip-top">...</div>
+ * (the former tooltip-content="Hello" attribute is still read)
+ * Position: tooltip-top (default) | tooltip-right | tooltip-bottom | tooltip-left
+ * State:    hover or keyboard focus inside, or force with tooltip-open / tooltip-hide
+ * Font:     tooltip-font-cube | tooltip-font-cube-bold | tooltip-font-cube-mono
+ * Colors:   tooltip-{color} (= tooltip-bg-{color}), tooltip-text-{color}, tooltip-border-{color}
+ *
+ * The bubble and its arrow are drawn in CSS only (gradient layers + clip-path),
+ * so every color is a plain custom property.
+ *
+ * tooltip is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. The positions, states and fonts are names it
+ * reads. Every rule weighs one class and one pseudo-element (the names and the
+ * states are written with :where()); with equal weights the order of the rules
+ * below decides.
+ */
+@utility tooltip {
+  /* defaults, at zero specificity: a color or variable class always wins over
+     them, even when tooltip itself comes with a variant */
+  :where(&) {
+    --pix-tlp-value: --theme(--color-gray-600);
+    /* black or white, whichever reads on --pix-tlp-value (see @supports below) */
+    --pix-tlp-contrast: white;
+    --pix-tlp-fg: var(--pix-tlp-contrast);
+    /* black outline, turned white on a near-black bubble (see @supports below) */
+    --pix-tlp-border: black;
+    --pix-tlp-z-index: 9999;
+    --pix-tlp-max-width: 30rem;
+
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-tlp-contrast: oklch(
+        from var(--pix-tlp-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+      --pix-tlp-border: oklch(
+        from var(--pix-tlp-value)
+        clamp(0, (0.3 - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  position: relative;
+  display: inline-block;
+
+  &::before,
+  &::after {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+    pointer-events: none;
+    z-index: var(--pix-tlp-z-index);
+  }
+
+  /* bubble: 1px-wide pixel outline with one diagonal step in each corner */
+  &::before {
+    content: attr(tooltip-content);
+    box-sizing: border-box;
+    /* one line while it fits, then it wraps: nothing is cut */
+    width: max-content;
+    max-width: min(var(--pix-tlp-max-width), 90vw);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    padding: calc(0.25rem - var(--pix-border-size)) calc(0.5rem - var(--pix-border-size));
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--pix-tlp-fg);
+    border: var(--pix-border-size) solid transparent;
+    background:
+      linear-gradient(var(--pix-tlp-border), var(--pix-tlp-border)) top left / var(--pix-border-size) var(--pix-border-size) no-repeat padding-box,
+      linear-gradient(var(--pix-tlp-border), var(--pix-tlp-border)) top right / var(--pix-border-size) var(--pix-border-size) no-repeat padding-box,
+      linear-gradient(var(--pix-tlp-border), var(--pix-tlp-border)) bottom left / var(--pix-border-size) var(--pix-border-size) no-repeat padding-box,
+      linear-gradient(var(--pix-tlp-border), var(--pix-tlp-border)) bottom right / var(--pix-border-size) var(--pix-border-size) no-repeat padding-box,
+      linear-gradient(var(--pix-tlp-value), var(--pix-tlp-value)) padding-box,
+      linear-gradient(var(--pix-tlp-border), var(--pix-tlp-border)) border-box;
+    clip-path: polygon(
+      calc(2 * var(--pix-border-size)) 0,
+      calc(100% - 2 * var(--pix-border-size)) 0,
+      calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size),
+      calc(100% - var(--pix-border-size)) var(--pix-border-size),
+      calc(100% - var(--pix-border-size)) calc(2 * var(--pix-border-size)),
+      100% calc(2 * var(--pix-border-size)),
+      100% calc(100% - 2 * var(--pix-border-size)),
+      calc(100% - var(--pix-border-size)) calc(100% - 2 * var(--pix-border-size)),
+      calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)),
+      calc(100% - 2 * var(--pix-border-size)) calc(100% - var(--pix-border-size)),
+      calc(100% - 2 * var(--pix-border-size)) 100%,
+      calc(2 * var(--pix-border-size)) 100%,
+      calc(2 * var(--pix-border-size)) calc(100% - var(--pix-border-size)),
+      var(--pix-border-size) calc(100% - var(--pix-border-size)),
+      var(--pix-border-size) calc(100% - 2 * var(--pix-border-size)),
+      0 calc(100% - 2 * var(--pix-border-size)),
+      0 calc(2 * var(--pix-border-size)),
+      var(--pix-border-size) calc(2 * var(--pix-border-size)),
+      var(--pix-border-size) var(--pix-border-size),
+      calc(2 * var(--pix-border-size)) var(--pix-border-size)
+    );
+  }
+
+  /* arrow: 3x2 pixels, redrawn for each side (no rotation, stays crisp) */
+  &::after {
+    content: "";
+    background-color: var(--pix-tlp-border);
+  }
+
+  /* top (default) */
+  &::before {
+    top: auto;
+    bottom: calc(100% + 2 * var(--pix-border-size));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &::after {
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(3 * var(--pix-border-size));
+    height: calc(2 * var(--pix-border-size));
+    clip-path: polygon(0 0, 100% 0, 100% 50%, calc(200% / 3) 50%, calc(200% / 3) 100%, calc(100% / 3) 100%, calc(100% / 3) 50%, 0 50%);
+  }
+
+  &:where(.tooltip-bottom)::before {
+    top: calc(100% + 2 * var(--pix-border-size));
+    bottom: auto;
+  }
+
+  &:where(.tooltip-bottom)::after {
+    top: 100%;
+    bottom: auto;
+    clip-path: polygon(calc(100% / 3) 0, calc(200% / 3) 0, calc(200% / 3) 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, calc(100% / 3) 50%);
+  }
+
+  &:where(.tooltip-left)::before {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: calc(100% + 2 * var(--pix-border-size));
+    transform: translateY(-50%);
+  }
+
+  &:where(.tooltip-left)::after {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: 100%;
+    transform: translateY(-50%);
+    width: calc(2 * var(--pix-border-size));
+    height: calc(3 * var(--pix-border-size));
+    clip-path: polygon(0 0, 50% 0, 50% calc(100% / 3), 100% calc(100% / 3), 100% calc(200% / 3), 50% calc(200% / 3), 50% 100%, 0 100%);
+  }
+
+  &:where(.tooltip-right)::before {
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 2 * var(--pix-border-size));
+    right: auto;
+    transform: translateY(-50%);
+  }
+
+  &:where(.tooltip-right)::after {
+    top: 50%;
+    bottom: auto;
+    left: 100%;
+    right: auto;
+    transform: translateY(-50%);
+    width: calc(2 * var(--pix-border-size));
+    height: calc(3 * var(--pix-border-size));
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 50% calc(200% / 3), 0 calc(200% / 3), 0 calc(100% / 3), 50% calc(100% / 3));
+  }
+
+  /* data-tip is the valid attribute; it wins when both are there */
+  &:where([data-tip])::before {
+    content: attr(data-tip);
+  }
+
+  /* shown on hover, and when the keyboard focus is on it or inside it */
+  &:where(:hover, :focus-visible, :has(:focus-visible), .tooltip-open)::before,
+  &:where(:hover, :focus-visible, :has(:focus-visible), .tooltip-open)::after {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &:where(.tooltip-hide)::before,
+  &:where(.tooltip-hide)::after {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* without relative color support the outline stays black: fix the black
+     bubble (tooltip-black is a color class: with a prefix it is tw:tooltip-black) */
+  &:where(.tooltip-black, [class$=":tooltip-black"], [class*=":tooltip-black "]) {
+    --pix-tlp-border: white;
+  }
+
+  /* the bubble only (font-cube on the element would also change its content).
+     tooltip-cube-font* are the former names. */
+  &:where(.tooltip-font-cube, .tooltip-cube-font)::before {
+    font-family: --theme(--font-cube);
+  }
+
+  &:where(.tooltip-font-cube-bold, .tooltip-cube-font-bold)::before {
+    font-family: --theme(--font-cube-bold);
+  }
+
+  &:where(.tooltip-font-cube-mono, .tooltip-cube-font-mono)::before {
+    font-family: --theme(--font-cube-mono);
+  }
+}
+
+@utility tooltip-* {
+  --pix-tlp-value: --value(--color, [color]);
+  --pix-tlp-fg: --value(--color-*-content);
+}
+
+@utility tooltip-bg-* {
+  --pix-tlp-value: --value(--color, [color]);
+}
+
+@utility tooltip-text-* {
+  --pix-tlp-fg: --value(--color, [color]);
+}
+
+@utility tooltip-border-* {
+  --pix-tlp-border: --value(--color, [color]);
+}

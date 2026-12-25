@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXCSS Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="container-pix py-12">
+      <h1 class="text-4xl font-bold text-gray-900 mb-8">PIXCSS Playground</h1>
+
+      <!-- Buttons -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold mb-4">Buttons</h2>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn">Default</button>
+          <button class="btn btn-red-800">Red 500</button>
+          <button class="btn btn-[#ff00ff]">Custom Magenta</button>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-outline btn-blue-500">Outline Blue</button>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn btn-xs">XS</button>
+          <button class="btn btn-sm">SM</button>
+          <button class="btn btn-md">MD</button>
+          <button class="btn btn-lg">LG</button>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-4">
+          <button class="btn btn-square btn-red-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </button>
+          <button class="btn btn-square btn-blue-500">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <button class="btn btn-orange-800">basic</button>
+          <button class="btn corner-full btn-orange-800">full</button>
+          <button class="btn corner-void btn-orange-800">void</button>
+          <button class="btn corner-round btn-orange-800">round</button>
+          <button class="btn btn-outline btn-orange-800">void</button>
+        </div>
+      </section>
+
+    </div>
+
+
+    <div class="container-component corner-void">
+      <button class="btn btn-lg btn-primary corner-full">Large</button>
+      <button class="btn btn-md corner-full">Medium</button>
+      <button class="btn btn-sm corner-full">Small</button>
+      <button class="btn btn-xs corner-full">Tiny</button>
+    </div>
+
+    <div class="mycard">
+      <button class="btn btn-orange-800">basic</button>
+      <button class="btn corner-full btn-orange-800">full</button>
+      <button class="btn corner-void btn-orange-800">void</button>
+      <button class="btn corner-round btn-orange-800">round</button>
+      <button class="btn btn-outline btn-orange-800">void</button>
+    </div>
+
+    <div class="container-component corner-void flex-col py-12!">
+      <div data-tip="tooltip" class="tooltip tooltip-top tooltip-open">
+        <button class="btn btn-xs w-24 corner-full">top</button>
+      </div>
+      <div data-tip="tooltip" class="tooltip tooltip-right tooltip-open">
+        <button class="btn btn-xs w-24 corner-full">right</button>
+      </div>
+      <div data-tip="tooltip" class="tooltip tooltip-left tooltip-open">
+        <button class="btn btn-xs w-24 corner-full">left</button>
+      </div>
+      <div data-tip="tooltip" class="tooltip tooltip-bottom tooltip-open">
+        <button class="btn btn-xs w-24 corner-full">bottom</button>
+      </div>
+    </div>
+
+    <div class="container-component corner-void flex-col py-12!">
+      <div data-tip="tooltip" class="tooltip tooltip-right">
+        <button class="btn btn-xs w-24 corner-full">hover</button>
+      </div>
+      <div class="bg-gray-900 w-full h-max p-3 grid place-items-center">
+        <div data-tip="tooltip" class="tooltip tooltip-black tooltip-right tooltip-open">
+          <button class="btn btn-xs w-24 corner-full">black</button>
+        </div>
+      </div>
+      <div class="bg-gray-100 w-full h-max p-3 grid place-items-center">
+        <div data-tip="tooltip" class="tooltip tooltip-white tooltip-right tooltip-open">
+          <button class="btn btn-xs w-24 corner-full">white</button>
+        </div>
+      </div>
+      <div data-tip="tooltip" class="tooltip tooltip-text-yellow-500 tooltip-right tooltip-open">
+        <button class="btn btn-xs corner-full">text color</button>
+      </div>
+    </div>
+
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-switch corner-full" />
+      <input type="checkbox" class="toggle-switch corner-void" />
+
+      <input type="checkbox" class="toggle-switch toggle-horizontal corner-full" />
+      <input type="checkbox" class="toggle-switch toggle-horizontal corner-void" />
+    </div>
+
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-classic" />
+      <input type="checkbox" class="toggle-classic corner-void" />
+      <input type="checkbox" class="toggle-classic corner-full" />
+    </div>
+
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-classic toggle-sm" />
+      <input type="checkbox" class="toggle-classic toggle-sm corner-void" />
+      <input type="checkbox" class="toggle-classic toggle-sm corner-full" />
+    </div>
+
+
+    <!-- Corner colors: corner-{color}, corner-[#hex], corner-top|right|bottom|left-{color} -->
+    <div class="container-component corner-void">
+      <div class="corner-full corner-[#421220] bg-white p-4">corner-[#421220]</div>
+      <div class="corner-void corner-red-500 bg-white p-4">corner-red-500</div>
+      <div class="corner-full corner-[#aaa] corner-top-blue-500 corner-left-green-500 bg-white p-4">corner-top / left</div>
+      <div class="corner-x corner-[#421220] bg-white p-4">corner-x</div>
+      <div class="corner-y corner-[#421220] bg-white p-4">corner-y</div>
+    </div>
+
+    <div class="container-component corner-void">
+      <button class="btn btn-[#3c8527] corner-full">full</button>
+      <button class="btn btn-[#3c8527] corner-full corner-reverse">full reverse</button>
+      <button class="btn btn-[#3c8527] corner-void">void</button>
+      <button class="btn btn-[#3c8527] corner-void corner-reverse">void reverse</button>
+      <button class="btn btn-[#3c8527] corner-round">round</button>
+      <button class="btn btn-[#3c8527] corner-round corner-reverse">round reverse</button>
+    </div>
+
+    <div class="container-component corner-void">
+      <button class="btn btn-lg corner-round">Large</button>
+      <button class="btn btn-md corner-round">Medium</button>
+      <button class="btn btn-sm corner-round">Small</button>
+      <button class="btn btn-xs corner-round">Tiny</button>
+      <button class="btn btn-square corner-full">A</button>
+      <button class="btn btn-square corner-void">B</button>
+      <button class="btn btn-square corner-round">C</button>
+    </div>
+
+    <!-- Toggle colors: toggle-{color}, toggle-[#hex] -->
+    <div class="container-component corner-void">
+      <input type="checkbox" class="toggle-switch corner-full toggle-[#D95C40]" />
+      <input type="checkbox" checked class="toggle-switch corner-void toggle-[#D95C40]" />
+      <input type="checkbox" class="toggle-switch toggle-horizontal corner-full toggle-blue-500" />
+      <input type="checkbox" checked class="toggle-switch toggle-horizontal corner-void toggle-blue-500" />
+      <input type="checkbox" class="toggle-classic corner-full toggle-[#D95C40]" />
+      <input type="checkbox" checked class="toggle-classic corner-full toggle-[#D95C40]" />
+      <input type="checkbox" checked class="toggle-classic toggle-sm corner-void toggle-lime-500" />
+    </div>
+
+    <!-- Tooltip colors -->
+    <div class="container-component corner-void flex-col py-12!">
+      <div data-tip="tooltip"
+        class="tooltip tooltip-left tooltip-bg-orange-500 tooltip-border-purple-600 tooltip-text-white tooltip-open">
+        <button class="btn btn-xs w-24 corner-full">colors</button>
+      </div>
+      <div data-tip="cube font" class="tooltip tooltip-right tooltip-font-cube tooltip-open">
+        <button class="btn btn-xs w-24 corner-full">font</button>
+      </div>
+      <div data-tip="tooltip" class="tooltip tooltip-bottom tooltip-open">
+        <button class="btn btn-xs w-24 corner-round">round</button>
+      </div>
+    </div>
+
+    <!-- Notif -->
+    <div class="container-component corner-void">
+      <span class="notif">default</span>
+      <span class="notif notif-red-500 notif-shadow">red shadow</span>
+      <span class="notif notif-lime-500 notif-shadow notif-widest">lime widest</span>
+      <span class="notif notif-[#ede5e2] notif-shadow text-xs text-gray-800">custom</span>
+      <span class="notif notif-primary notif-shadow">primary</span>
+    </div>
+
+    <!-- Fonts -->
+    <div class="container-component corner-void">
+      <span class="font-cube text-2xl">font-cube</span>
+      <span class="font-cube-bold text-2xl">font-cube-bold</span>
+      <span class="font-cube-mono text-2xl">font-cube-mono</span>
+      <span class="notif notif-red-500 font-cube">Lorem</span>
+    </div>
+
+    <!-- Inputs: on the field itself -->
+    <div class="container-component corner-void flex-col">
+      <input type="text" value="Large" class="input input-lg corner-full corner-[#aaa] w-full max-w-xs" />
+      <input type="text" value="Medium" class="input input-md corner-full corner-[#aaa] w-full max-w-xs" />
+      <input type="text" value="Small" class="input input-sm corner-full corner-[#aaa] w-full max-w-xs" />
+      <input type="text" value="Tiny" class="input input-xs corner-full corner-[#aaa] w-full max-w-xs" />
+    </div>
+
+    <div class="container-component corner-void flex-col">
+      <input type="text" value="Large" class="input input-lg corner-void corner-[#aaa] w-full max-w-xs" />
+      <input type="text" value="Medium" class="input input-md corner-void corner-[#aaa] w-full max-w-xs" />
+      <input type="text" value="Small" class="input input-sm corner-void corner-[#aaa] w-full max-w-xs" />
+      <input type="text" value="Tiny" class="input input-xs corner-void corner-[#aaa] w-full max-w-xs" />
+    </div>
+
+    <div class="container-component corner-void flex-col">
+      <div class="flex flex-row justify-center">
+        <input type="text" value="Large" class="input input-lg corner-full corner-[#aaa] w-full max-w-xs" />
+        <button class="btn btn-lg corner-full">Submit</button>
+      </div>
+      <div class="flex flex-row justify-center">
+        <input type="text" value="Small" class="input input-sm corner-full corner-[#aaa] w-full max-w-xs" />
+        <button class="btn btn-sm corner-full">Submit</button>
+      </div>
+    </div>
+
+    <!-- Inputs: as a wrapper around a bare field -->
+    <div class="container-component corner-void flex-col">
+      <div class="input input-md corner-full corner-[#aaa] w-full max-w-xs">
+        <input type="number" value="0" />
+        <div class="grid grid-rows-2 h-full">
+          <button onclick="this.parentElement.parentElement.firstElementChild.stepUp()"
+            class="btn corner-full h-full p-0 w-6">
+            <svg class="p-1" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <path
+                d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
+            </svg>
+          </button>
+          <button onclick="this.parentElement.parentElement.firstElementChild.stepDown()"
+            class="btn corner-full h-full p-0 w-6">
+            <svg class="p-1 rotate-180" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <path
+                d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="input input-md corner-full corner-[#aaa] w-full max-w-xs">
+        <input type="text" value="With button" />
+        <button class="btn corner-full corner-[#aaa] px-3">Submit</button>
+      </div>
+      <div class="input input-md corner-y corner-[#aaa] w-full max-w-xs">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" class="ml-3 shrink-0" fill="none" viewBox="0 0 30 30">
+          <path fill="#707070"
+            d="M6 0h12v3H6V0ZM3 6V3h3v3H3Zm0 12H0V6h3v12Zm3 3H3v-3h3v3Zm12 0v3H6v-3h12Zm3-3h-3v3h3v3h3v3h3v3h3v-3h-3v-3h-3v-3h-3v-3Zm0-12h3v12h-3V6Zm0 0V3h-3v3h3Z" />
+        </svg>
+        <input type="text" placeholder="Search" />
+      </div>
+      <div class="input input-md corner-full corner-[#aaa] w-full max-w-xs">
+        <input type="date" />
+      </div>
+      <div class="input input-md corner-full corner-[#aaa] w-full max-w-xs">
+        <input type="file" />
+      </div>
+    </div>
+
+    <!-- Code window: gray by default, code-{color} for one color -->
+    <div class="container-component corner-void grid! grid-cols-2 px-3">
+      <article class="code corner-full">
+        <pre><code>Lorem ipsum dolor sit amet</code></pre>
+      </article>
+      <article class="code code-[#e15f40] corner-full">
+        <header>
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 7 7" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="m0 0v7h7v-7zm1 4h5v2h-5z" />
+          </svg>
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 7 7" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="m0 0v7h7v-7zm1 1h5v5h-5zm1 2v2h3v-2z" />
+          </svg>
+          <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 7 7" shape-rendering="crispEdges"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="m0 0v1 1 1 1 1 1 1h1 1 1 1 1 1 1v-1-1-1-1-1-1-1h-1-1-1-1-1-1-1zm1 1h1v1h1v1h1v-1h1v-1h1v1h-1v1h-1v1h1v1h1v1h-1v-1h-1v-1h-1v1h-1v1h-1v-1h1v-1h1v-1h-1v-1h-1v-1z" />
+          </svg>
+        </header>
+        <pre><code>Lorem ipsum dolor sit amet</code></pre>
+      </article>
+    </div>
+
+    <!-- Checkboxes -->
+    <div class="container-component corner-void">
+      <input type="checkbox" class="checkbox corner-full" />
+      <input type="checkbox" checked class="checkbox corner-full" />
+      <input type="checkbox" checked class="checkbox corner-void" />
+      <input type="checkbox" checked class="checkbox checkbox-sm corner-full" />
+      <input type="checkbox" checked class="checkbox checkbox-lg corner-full" />
+      <input type="checkbox" checked class="checkbox checkbox-red-500 corner-full" />
+      <input type="checkbox" checked class="checkbox checkbox-[#3c8527] corner-void" />
+      <input type="checkbox" checked class="checkbox checkbox-primary corner-full" />
+      <input type="checkbox" checked disabled class="checkbox corner-full" />
+    </div>
+
+    <!-- Radios -->
+    <div class="container-component corner-void">
+      <input type="radio" name="radio-a" class="radio" />
+      <input type="radio" name="radio-a" checked class="radio" />
+      <input type="radio" name="radio-b" checked class="radio radio-sm" />
+      <input type="radio" name="radio-c" checked class="radio radio-lg" />
+      <input type="radio" name="radio-d" checked class="radio radio-red-500" />
+      <input type="radio" name="radio-e" checked class="radio radio-[#3c8527] corner-black" />
+      <input type="radio" name="radio-f" checked class="radio radio-primary" />
+      <input type="radio" name="radio-g" checked disabled class="radio" />
+    </div>
+
+    <!-- Progress (the native element) -->
+    <div class="container-component corner-void flex-col px-8!">
+      <progress class="progress w-64" value="40" max="100"></progress>
+      <progress class="progress progress-red-500 corner-void w-64" value="70" max="100"></progress>
+      <progress class="progress progress-blue-500 corner-full w-64" value="45" max="100"></progress>
+      <progress class="progress progress-lime-400 progress-flat corner-void w-64 h-3" value="9" max="10"></progress>
+      <progress class="progress progress-primary corner-void w-64"></progress>
+    </div>
+
+    <!-- Alerts -->
+    <div class="container-component corner-void flex-col px-8!">
+      <div class="alert corner-full w-96"><span class="notif">i</span>Default alert</div>
+      <div class="alert alert-sky-600 corner-full w-96"><span class="notif notif-shadow">i</span>alert-sky-600</div>
+      <div class="alert alert-amber-500 corner-round w-96"><span class="notif">!</span>corner-round</div>
+      <div class="alert alert-fill alert-red-600 corner-void w-96">
+        <span class="notif">x</span>alert-fill
+        <button class="btn btn-xs btn-white corner-full ml-auto">Retry</button>
+      </div>
+    </div>
+
+    <!-- Key caps -->
+    <div class="container-component corner-void">
+      <kbd class="kbd corner-full">W</kbd>
+      <kbd class="kbd corner-void">A</kbd>
+      <kbd class="kbd corner-round">S</kbd>
+      <kbd class="kbd corner-full corner-reverse">D</kbd>
+      <kbd class="kbd kbd-xs corner-full">Esc</kbd>
+      <kbd class="kbd kbd-sm corner-full">Ctrl</kbd>
+      <kbd class="kbd kbd-lg corner-full font-cube">Space</kbd>
+      <kbd class="kbd kbd-amber-300 corner-full">Q</kbd>
+      <kbd class="kbd kbd-zinc-800 corner-full">E</kbd>
+    </div>
+
+    <!-- Press: the default (sinks), other reactions, and buttons on a base -->
+    <div class="container-component corner-void">
+      <button class="btn btn-red-500 corner-full">Press</button>
+      <button class="btn btn-red-500 corner-full [--pix-btn-press:0px]">In place</button>
+      <button class="btn btn-red-500 corner-full active:corner-reverse [--pix-btn-press:0px]">Flip</button>
+      <button class="btn btn-red-500 corner-full active:[--pix-border-contrast:0]">Flat</button>
+      <button class="btn btn-emerald-600 corner-full btn-depth">Base</button>
+      <button class="btn btn-emerald-600 corner-void btn-depth">Base</button>
+      <button class="btn btn-emerald-600 corner-round btn-depth">Base</button>
+      <button class="btn btn-emerald-600 corner-full btn-depth [--pix-btn-depth:12px] [--pix-btn-press:12px]">Deep</button>
+    </div>
+
+    <!-- Rounded corners: 2 pixels by default, then corner-round-3, -4, -5 -->
+    <div class="container-component corner-void">
+      <button class="btn btn-blue-600 corner-round">Round</button>
+      <button class="btn btn-blue-600 corner-round corner-round-3">Round 3</button>
+      <button class="btn btn-blue-600 corner-round corner-round-4">Round 4</button>
+      <button class="btn btn-blue-600 corner-round corner-round-5">Round 5</button>
+      <button class="btn btn-blue-600 corner-round corner-round-5 corner-reverse">Reverse</button>
+      <button class="btn btn-blue-600 corner-round corner-round-4 btn-depth">Base</button>
+      <div class="corner-round corner-round-5 corner-[#421220] [--pix-background-color:#fbeace] [--pix-border-size:6px] px-6 py-1">Panel</div>
+    </div>
+
+    <!-- States: disabled, invalid, keyboard focus (use the Tab key) -->
+    <div class="container-component corner-void">
+      <button class="btn btn-red-500 corner-full" disabled>Disabled</button>
+      <button class="btn btn-red-500 corner-round" disabled>Disabled</button>
+      <button class="btn btn-outline btn-red-500" disabled>Disabled</button>
+      <a class="btn btn-red-500 corner-void" aria-disabled="true">Link</a>
+      <input type="text" value="Disabled" disabled class="input input-sm corner-full w-32" />
+      <input type="text" value="Invalid" aria-invalid="true" class="input input-sm corner-full w-32" />
+      <input type="checkbox" class="toggle-switch corner-full" disabled />
+      <input type="checkbox" class="toggle-classic corner-full" checked disabled />
+      <input type="checkbox" class="checkbox corner-full" checked disabled />
+    </div>
+
+    <!-- Details (needs the details class) -->
+    <div class="container-component corner-void">
+      <details class="details max-w-xs bg-white py-2">
+        <summary>Details</summary>
+        Something small enough to escape casual notice.
+      </details>
+      <details open class="details max-w-xs bg-white py-2">
+        <summary>Open</summary>
+        Something small enough to escape casual notice.
+      </details>
+    </div>
+
+    <!-- Cards -->
+    <div class="container-component corner-void">
+      <section class="card card-expo w-72 aspect-square"
+        style="background-image: linear-gradient(160deg, #9fc5a8 0%, #4f7a5b 45%, #233d32 100%)">
+        <span class="notif notif-red-500 font-cube">Lorem</span>
+        <article class="card-content" tabindex="0">
+          <span class="card-tag">Ipsum</span>
+          <h3 class="card-title">Dolor sit amet consectetur</h3>
+          <p>
+            Adipisicing elit. Placeat, et? Odit, reiciendis, ab cum sapiente
+            accusamus tenetur libero quidem, voluptates quas quae.
+          </p>
+        </article>
+      </section>
+      <section class="card card-image card-[#421220] w-72">
+        <div class="h-36" style="background-image: linear-gradient(160deg, #f4c27a, #e15f40)"></div>
+        <article class="card-content">
+          <span class="card-tag">Tag</span>
+          <p>A card with an image area on top and its content below.</p>
+          <button class="btn btn-sm btn-[#E15F40] corner-full">Action</button>
+        </article>
+      </section>
+    </div>
+
+    <!-- Custom borders (border-image) -->
+    <div class="container-component corner-void gap-10! py-10!">
+      <div class="border-custom border-custom-golden h-24 w-24 before:border-image-width-[30px]">
+        <div class="w-full h-full bg-[#42122040]"></div>
+      </div>
+      <div class="border-custom border-custom-glass h-24 w-24">
+        <div class="w-full h-full bg-[#42122040]"></div>
+      </div>
+      <div class="border-custom border-custom-blue h-24 w-24">
+        <div class="w-full h-full bg-[#42122040]"></div>
+      </div>
+      <div class="border-custom border-custom-wood h-24 w-24 before:border-image-width-[45px]">
+        <div class="w-full h-full bg-[#42122040]"></div>
+      </div>
+    </div>
+
+    <!-- Sidebar: the panels are fixed, these labels open them -->
+    <div class="container-component corner-void flex-col">
+      <label for="sidebar-id-left" class="btn btn-sm corner-round w-48">Sidebar left</label>
+      <label for="sidebar-id-right" class="btn btn-sm corner-round w-48">Sidebar right</label>
+    </div>
+
+    <div class="sidebar">
+      <input id="sidebar-id-left" type="checkbox" class="sidebar-toggle" />
+      <label for="sidebar-id-left" class="sidebar-overlay"></label>
+      <div class="sidebar-side grid place-items-center">
+        <label for="sidebar-id-left" class="btn btn-sm corner-round w-48">Close</label>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <input id="sidebar-id-right" type="checkbox" class="sidebar-toggle" />
+      <label for="sidebar-id-right" class="sidebar-overlay"></label>
+      <div class="sidebar-side sidebar-right grid place-items-center">
+        <label for="sidebar-id-right" class="btn btn-sm corner-round w-48">Close</label>
+      </div>
+    </div>
+
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
