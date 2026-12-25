@@ -1,6 +1,16 @@
+/*
+ * PIXCSS: import it after Tailwind.
+ *
+ *   @import "tailwindcss";
+ *   @import "pixcss";
+ *
+ * One component can also be imported alone, "pixcss/components/button" for
+ * example, as long as the two files every component relies on come first:
+ * "pixcss/components/theme" and "pixcss/components/corner".
+ */
 @import "./src/components/theme.css";
 @import "./src/components/fonts.css";
-@import "./src/components/container.css";
+@import "./src/components/corner.css";
 @import "./src/components/button.css";
 @import "./src/components/input.css";
 @import "./src/components/card.css";
@@ -13,10 +23,6 @@
 @import "./src/components/progress.css";
 @import "./src/components/kbd.css";
 @import "./src/components/details.css";
-@import "./src/components/drawer.css";
-@import "./src/components/border.css";
+@import "./src/components/sidebar.css";
+@import "./src/components/frame.css";
 @import "./src/components/code.css";
-
-@theme {
-  --font-pix: "Noto Sans", sans-serif;
-}

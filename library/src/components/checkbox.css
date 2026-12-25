@@ -15,7 +15,7 @@
  */
 @layer components {
   .checkbox {
-    --pix-checkbox-value: var(--color-gray-600);
+    --pix-checkbox-value: --theme(--color-gray-600);
     --pix-checkbox-fg: white;
     --pix-checkbox-pixel: 2px;
     --pix-background-color: #ffffff;
@@ -85,7 +85,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--pix-checkbox-value);
+      outline: 2px solid var(--pix-focus-color, var(--pix-checkbox-value));
       outline-offset: 2px;
     }
 

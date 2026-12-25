@@ -1,7 +1,9 @@
 /*
- * <div tooltip-content="Hello" class="tooltip tooltip-top">...</div>
+ * <div data-tip="Hello" class="tooltip tooltip-top">...</div>
+ * (the former tooltip-content="Hello" attribute is still read)
  * Position: tooltip-top (default) | tooltip-right | tooltip-bottom | tooltip-left
- * State:    hover, or force with .open / .hide
+ * State:    hover or keyboard focus inside, or force with tooltip-open / tooltip-hide
+ * Font:     tooltip-font-cube | tooltip-font-cube-bold | tooltip-font-cube-mono
  * Colors:   tooltip-{color} (= tooltip-bg-{color}), tooltip-text-{color}, tooltip-border-{color}
  *
  * The bubble and its arrow are drawn in CSS only (gradient layers + clip-path),
@@ -9,13 +11,14 @@
  */
 @layer components {
   .tooltip {
-    --pix-tlp-value: var(--color-gray-600);
+    --pix-tlp-value: --theme(--color-gray-600);
     /* black or white, whichever reads on --pix-tlp-value (see @supports below) */
     --pix-tlp-contrast: white;
     --pix-tlp-fg: var(--pix-tlp-contrast);
     /* black outline, turned white on a near-black bubble (see @supports below) */
     --pix-tlp-border: black;
     --pix-tlp-z-index: 9999;
+    --pix-tlp-max-width: 30rem;
 
     position: relative;
     display: inline-block;
@@ -36,14 +39,11 @@
     &::before {
       content: attr(tooltip-content);
       box-sizing: border-box;
+      /* one line while it fits, then it wraps: nothing is cut */
       width: max-content;
-      max-width: 30rem;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 1;
-      line-clamp: 1;
+      max-width: min(var(--pix-tlp-max-width), 90vw);
       white-space: normal;
+      overflow-wrap: anywhere;
       text-align: center;
       padding: calc(0.25rem - var(--pix-border-size)) calc(0.5rem - var(--pix-border-size));
       font-size: 0.875rem;
@@ -160,16 +160,26 @@
       }
     }
 
+    /* data-tip is the valid attribute; it wins when both are there */
+    &[data-tip]::before {
+      content: attr(data-tip);
+    }
+
+    /* shown on hover, and when the keyboard focus is on it or inside it */
     &:hover::before,
     &:hover::after,
-    &.open::before,
-    &.open::after {
+    &:focus-visible::before,
+    &:focus-visible::after,
+    &:has(:focus-visible)::before,
+    &:has(:focus-visible)::after,
+    &.tooltip-open::before,
+    &.tooltip-open::after {
       visibility: visible;
       opacity: 1;
     }
 
-    &.hide::before,
-    &.hide::after {
+    &.tooltip-hide::before,
+    &.tooltip-hide::after {
       visibility: hidden;
       opacity: 0;
     }
@@ -179,16 +189,21 @@
       --pix-tlp-border: white;
     }
 
+    /* the bubble only (font-cube on the element would also change its content).
+       tooltip-cube-font* are the former names. */
+    &.tooltip-font-cube::before,
     &.tooltip-cube-font::before {
-      font-family: "IdreesInc-Regular";
+      font-family: --theme(--font-cube);
     }
 
+    &.tooltip-font-cube-bold::before,
     &.tooltip-cube-font-bold::before {
-      font-family: "IdreesInc-Bold";
+      font-family: --theme(--font-cube-bold);
     }
 
+    &.tooltip-font-cube-mono::before,
     &.tooltip-cube-font-mono::before {
-      font-family: "IdreesInc-Mono";
+      font-family: --theme(--font-cube-mono);
     }
   }
 

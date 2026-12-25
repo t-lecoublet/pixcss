@@ -12,15 +12,15 @@ const props = defineProps({
 <template>
     <div class="w-full max-w-full sm:max-w-[1400px] mx-auto flex flex-nowrap justify-between monomaniac-one-regular text-[#421220] text-2xl md:text-3xl lg:text-[2.15rem] tracking-[.2em]">
         <IconPixcss class="hidden md:block" />
-        <h1 class="underline underline-offset-[12px] decoration-[#E15F40] decoration-[5px] px-0 w-full text-wrap">
+        <h2 class="underline underline-offset-[12px] decoration-[#E15F40] decoration-[5px] px-0 w-full text-wrap">
             {{ props.title }}
-        </h1>
+        </h2>
         <IconPixcss  class="hidden md:block" />
     </div>
 </template>
 
 <style scoped>
-h1 {
+h2 {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -33,7 +33,7 @@ h1 {
 }
 
 @media (min-width: 768px) {
-    h1::before, h1::after {
+    h2::before, h2::after {
         height: .30rem;
         width: 100%;
         flex-grow: 1;
@@ -42,12 +42,12 @@ h1 {
     
     }
 
-    h1::before {
+    h2::before {
         margin-right: 3.5rem;
         margin-left: 1rem;
     }
 
-    h1::after {
+    h2::after {
         margin-left: 3.5rem;
         margin-right: 1rem;
     }

@@ -18,6 +18,7 @@ services:
     volumes:
       - ../bin:/app
       - ../library:/app/library
+      - ../fonts:/app/fonts
       - /app/node_modules
     working_dir: /app
     command: sh -c "npm install ./library && npm run dev"
@@ -31,6 +32,7 @@ services:
     volumes:
       - ../docs:/app
       - ../library:/app/library
+      - ../fonts:/app/fonts
       - /app/node_modules
     working_dir: /app
     command: npm run dev

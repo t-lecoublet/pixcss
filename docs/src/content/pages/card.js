@@ -10,14 +10,18 @@ export default {
       id: 'basic',
       title: 'Basic',
       items: [
-        p(`<code>card</code> is a white block with a gray pixel border. Lay out the inside as you like.`),
+        p(`<code>card</code> is a white block with a gray pixel border. Lay out the inside as you like. <code>card-{color}</code> colors the border; the background is any <code>bg-*</code> class.`),
         ex(`<article class="card w-72 p-4">
-  <h3 class="cube-font-bold text-xl mb-2">Iron pickaxe</h3>
+  <h3 class="font-cube-bold text-xl mb-2">Iron pickaxe</h3>
   <p>Mines stone and ores faster than a stone pickaxe.</p>
 </article>
-<article class="card w-72 p-4 border-[#421220] bg-[#fff8ea]">
-  <h3 class="cube-font-bold text-xl mb-2">Custom colors</h3>
-  <p>The border and background are ordinary utilities.</p>
+<article class="card card-[#421220] w-72 p-4 bg-[#fff8ea]">
+  <h3 class="font-cube-bold text-xl mb-2">Custom colors</h3>
+  <p>card-[#421220] for the border, bg-[#fff8ea] for the background.</p>
+</article>
+<article class="card card-primary hover:card-accent w-72 p-4">
+  <h3 class="font-cube-bold text-xl mb-2">Theme color</h3>
+  <p>card-primary, and hover:card-accent: the color class takes variants.</p>
 </article>`),
       ],
     },
@@ -25,18 +29,18 @@ export default {
       id: 'image',
       title: 'Image card',
       items: [
-        p(`<code>card-image</code> stacks a picture and a <code>content</code> block. A <code>tag</code> inside the content is centered and uppercase.`),
+        p(`<code>card-image</code> stacks a picture and a <code>card-content</code> block. A <code>card-tag</code> inside the content is centered and uppercase.`),
         ex(`<article class="card card-image w-64">
   <img src="/imagePlaceholder.svg" alt="" class="w-full h-36 object-cover" />
-  <div class="content">
-    <span class="tag">Biome</span>
+  <div class="card-content">
+    <span class="card-tag">Biome</span>
     <p>Image on top, content below.</p>
   </div>
 </article>
 <article class="card card-image w-64 border-[#421220]">
   <div class="h-36" style="background-image: linear-gradient(160deg, #f4c27a, #e15f40)"></div>
-  <div class="content">
-    <span class="tag cube-font">Desert</span>
+  <div class="card-content">
+    <span class="card-tag font-cube">Desert</span>
     <p>Any block can stand in for the image.</p>
     <button class="btn btn-sm btn-[#E15F40] corner-full">Explore</button>
   </div>
@@ -50,21 +54,21 @@ export default {
         p(`<code>card-expo</code> shows a background image with a dark band at the bottom. On hover or keyboard focus the band rises and reveals the paragraph. Give the card a size and a <code>background-image</code>.`),
         ex(`<section class="card card-expo w-72 h-72" style="background-image: linear-gradient(160deg, #9fc5a8 0%, #4f7a5b 45%, #233d32 100%)">
   <span></span>
-  <article class="content" tabindex="0">
-    <span class="tag">Forest</span>
-    <h3 class="title">Hover me</h3>
+  <article class="card-content" tabindex="0">
+    <span class="card-tag">Forest</span>
+    <h3 class="card-title">Hover me</h3>
     <p>This text is revealed on hover or keyboard focus.</p>
   </article>
 </section>
 <section class="card card-expo w-72 h-72" style="background-image: url('/imagePlaceholder.svg')">
-  <span class="notif notif-red-500 cube-font">New</span>
-  <article class="content" tabindex="0">
-    <span class="tag cube-font">Card tag</span>
-    <h3 class="title">Card title</h3>
+  <span class="notif notif-red-500 font-cube">New</span>
+  <article class="card-content" tabindex="0">
+    <span class="card-tag font-cube">Card tag</span>
+    <h3 class="card-title">Card title</h3>
     <p>The first child sits at the top: a notif, here.</p>
   </article>
 </section>`),
-        note(`The band is pushed to the bottom because the card spreads its children apart. With a single child, add an empty element before the <code>content</code>, as in the first card above. <code>tabindex="0"</code> on the content makes the reveal reachable from the keyboard.`),
+        note(`The band is pushed to the bottom because the card spreads its children apart. With a single child, add an empty element before the <code>card-content</code>, as in the first card above. <code>tabindex="0"</code> on the content makes the reveal reachable from the keyboard.`),
       ],
     },
     {
@@ -76,15 +80,15 @@ export default {
           `<div class="grid grid-cols-3 gap-4 w-full max-w-2xl">
   <section class="card card-expo aspect-square" style="background-image: linear-gradient(#7dd3fc, #0369a1)">
     <span></span>
-    <article class="content" tabindex="0"><span class="tag">Sky</span><h3 class="title">One</h3><p>First</p></article>
+    <article class="card-content" tabindex="0"><span class="card-tag">Sky</span><h3 class="card-title">One</h3><p>First</p></article>
   </section>
   <section class="card card-expo aspect-square" style="background-image: linear-gradient(#fcd34d, #b45309)">
     <span></span>
-    <article class="content" tabindex="0"><span class="tag">Sand</span><h3 class="title">Two</h3><p>Second</p></article>
+    <article class="card-content" tabindex="0"><span class="card-tag">Sand</span><h3 class="card-title">Two</h3><p>Second</p></article>
   </section>
   <section class="card card-expo aspect-square" style="background-image: linear-gradient(#f0abfc, #86198f)">
     <span></span>
-    <article class="content" tabindex="0"><span class="tag">End</span><h3 class="title">Three</h3><p>Third</p></article>
+    <article class="card-content" tabindex="0"><span class="card-tag">End</span><h3 class="card-title">Three</h3><p>Third</p></article>
   </section>
 </div>`,
         ),
@@ -98,18 +102,20 @@ export default {
           ['Class', 'Role'],
           [
             ['card', 'base class: white block, gray border'],
+            ['card-{color}', 'color of the border'],
             ['card-image', 'image on top, content below'],
             ['card-expo', 'background image, content revealed on hover or focus'],
-            ['content', 'child: the text block'],
-            ['title', 'child of <code>content</code> in an expo card: the heading'],
-            ['tag', 'child of <code>content</code>: a small uppercase label'],
+            ['card-content', 'child: the text block'],
+            ['card-title', 'child of <code>card-content</code> in an expo card: the heading'],
+            ['card-tag', 'child of <code>card-content</code>: a small uppercase label'],
           ],
         ),
         table(
           ['Variable', 'Default', 'Role'],
           [
             ['--pix-border-size', '3px', 'thickness of the border'],
-            ['--font-pix', '"Noto Sans"', 'font of the title of an expo card'],
+            ['--pix-card-value', 'gray', 'color of the border'],
+            ['--pix-background-color', 'white', 'background'],
           ],
         ),
       ],

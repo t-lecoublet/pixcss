@@ -12,9 +12,9 @@ export default {
       id: 'demo',
       title: 'Copy with a tooltip',
       items: [
-        p(`The tooltip is in the page from the start, held closed by the <code>hide</code> class. The script swaps it for <code>open</code>, then back.`),
+        p(`The tooltip is in the page from the start, held closed by the <code>tooltip-hide</code> class. The script swaps it for <code>tooltip-open</code>, then back.`),
         ex(
-          `<div id="copy" class="tooltip tooltip-white tooltip-cube-font hide" tooltip-content="Copied to clipboard !">
+          `<div id="copy" class="tooltip tooltip-white tooltip-font-cube tooltip-hide" data-tip="Copied to clipboard !">
   <div class="input input-sm corner-full corner-[#FBEACE] bg-[#421220] text-[#FBEACE] w-52">
     <input type="text" value="npm i pixcss" readonly class="font-mono" />
     <button class="pr-3 cursor-pointer" aria-label="Copy">${clipboard}</button>
@@ -29,8 +29,8 @@ copy.querySelector('button').addEventListener('click', async () => {
   await navigator.clipboard.writeText(copy.querySelector('input').value);
 
   // show the tooltip for one second
-  copy.classList.replace('hide', 'open');
-  setTimeout(() => copy.classList.replace('open', 'hide'), 1000);
+  copy.classList.replace('tooltip-hide', 'tooltip-open');
+  setTimeout(() => copy.classList.replace('tooltip-open', 'tooltip-hide'), 1000);
 });`,
           },
         ),

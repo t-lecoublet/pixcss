@@ -13,10 +13,10 @@ export default {
         p(`The full sentence is kept in a <code>data-text</code> attribute. A timer copies one more letter into the element at each tick.`),
         ex(
           `<div class="flex items-start gap-4 w-full max-w-xl bg-[#1d1b2e] text-white p-4 corner-void corner-white">
-  <div class="size-16 shrink-0 grid place-items-center bg-[#E15F40] corner-full corner-white cube-font-bold text-3xl">?</div>
+  <div class="size-16 shrink-0 grid place-items-center bg-[#E15F40] corner-full corner-white font-cube-bold text-3xl">?</div>
   <div class="flex-1">
-    <p class="cube-font-bold text-[#FFC565]">Ferryman</p>
-    <p id="line" class="cube-font text-lg min-h-14" data-text="The bridge is out. I can take you across, for a price."></p>
+    <p class="font-cube-bold text-[#FFC565]">Ferryman</p>
+    <p id="line" class="font-cube text-lg min-h-14" data-text="The bridge is out. I can take you across, for a price."></p>
     <div class="flex justify-end mt-2">
       <button id="replay" class="btn btn-xs btn-[#FFC565] corner-full corner-white">Replay</button>
     </div>
@@ -53,8 +53,8 @@ type();`,
         p(`Keep the lines in an array and move to the next one on a click. A click while a line is still printing finishes it first.`),
         ex(
           `<button id="talk" class="w-full max-w-xl text-left bg-white p-4 corner-void corner-[#421220] cursor-pointer">
-  <span id="speech" class="cube-font text-lg block min-h-14"></span>
-  <span class="cube-font text-[#E15F40] animate-pulse block text-right">click &gt;</span>
+  <span id="speech" class="font-cube text-lg block min-h-14"></span>
+  <span class="font-cube text-[#E15F40] animate-pulse block text-right">click &gt;</span>
 </button>`,
           {
             js: `

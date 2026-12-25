@@ -17,7 +17,7 @@
  */
 @layer components {
   .radio {
-    --pix-radio-value: var(--color-gray-600);
+    --pix-radio-value: --theme(--color-gray-600);
     --pix-radio-pixel: 2px;
     --pix-background-color: #ffffff;
     --pix-color-top: var(--pix-radio-value);
@@ -87,7 +87,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--pix-radio-value);
+      outline: 2px solid var(--pix-focus-color, var(--pix-radio-value));
       outline-offset: 2px;
     }
 

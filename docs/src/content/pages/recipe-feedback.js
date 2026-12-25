@@ -18,7 +18,7 @@ export default {
         p(`An alert that holds a progress bar: the two take the same color.`),
         ex(
           `<div class="alert alert-sky-600 corner-full items-start w-full max-w-lg" role="status">
-  <span class="notif notif-shadow cube-font">i</span>
+  <span class="notif notif-shadow font-cube">i</span>
   <div class="flex-1 flex flex-col gap-2">
     <p><strong>Downloading the update.</strong> 3 of 5 files.</p>
     <progress class="progress progress-sky-600 progress-flat corner-void h-3" value="3" max="5" aria-label="Download"></progress>
@@ -69,11 +69,11 @@ export default {
   <span class="size-3 bg-[#E15F40] animate-bounce [animation-delay:150ms]"></span>
   <span class="size-3 bg-[#E15F40] animate-bounce [animation-delay:300ms]"></span>
 </div>
-<span class="notif notif-[#421220] cube-font animate-pulse">Loading...</span>
+<span class="notif notif-[#421220] font-cube animate-pulse">Loading...</span>
 <button class="btn btn-[#3c8527] corner-full pointer-events-none" aria-busy="true">
   <span class="size-3 bg-current animate-spin"></span> Saving
 </button>
-<p class="cube-font text-xl">Press start<span class="animate-pulse">_</span></p>
+<p class="font-cube text-xl">Press start<span class="animate-pulse">_</span></p>
 <progress class="progress progress-[#E15F40] corner-void w-40" aria-label="Loading"></progress>`,
           { stage: 'gap-10' },
         ),
@@ -85,8 +85,8 @@ export default {
       items: [
         ex(
           `<div class="w-full max-w-sm bg-white corner-void corner-[#421220] p-8 text-center flex flex-col items-center gap-3">
-  <span class="notif notif-zinc-300 cube-font text-2xl px-3">?</span>
-  <h3 class="cube-font-bold text-xl">No save found</h3>
+  <span class="notif notif-zinc-300 font-cube text-2xl px-3">?</span>
+  <h3 class="font-cube-bold text-xl">No save found</h3>
   <p class="opacity-70">Start a new game to create your first world.</p>
   <button class="btn btn-sm btn-[#3c8527] corner-round">New game</button>
 </div>`,

@@ -16,7 +16,7 @@ export default {
           `<button id="open-quit" class="btn btn-[#E15F40] corner-full">Quit the game</button>
 
 <dialog id="quit" class="m-auto w-80 bg-[#fbeace] text-[#421220] p-6 corner-void corner-[#421220] backdrop:bg-[#34101f]/70">
-  <h3 class="cube-font-bold text-2xl mb-2">Quit ?</h3>
+  <h3 class="font-cube-bold text-2xl mb-2">Quit ?</h3>
   <p class="mb-6">Your progress since the last save will be lost.</p>
   <form method="dialog" class="flex justify-end gap-3">
     <button class="btn btn-sm btn-outline btn-[#421220]" value="cancel">Cancel</button>
@@ -45,9 +45,9 @@ quit.addEventListener('close', () => console.log('closed with:', quit.returnValu
 
 <dialog id="item" class="m-auto bg-transparent backdrop:bg-black/60">
   <div class="w-72 bg-white p-6 corner-void corner-[#3c8527] text-center">
-    <h3 class="cube-font-bold text-2xl">Iron sword</h3>
-    <p class="cube-font my-3">Attack +7</p>
-    <span class="notif notif-[#3c8527] notif-shadow cube-font">rare</span>
+    <h3 class="font-cube-bold text-2xl">Iron sword</h3>
+    <p class="font-cube my-3">Attack +7</p>
+    <span class="notif notif-[#3c8527] notif-shadow font-cube">rare</span>
   </div>
 </dialog>`,
           {

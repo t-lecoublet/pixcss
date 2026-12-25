@@ -139,14 +139,14 @@ export default {
         ex(`<button class="btn btn-slate-600 hover:btn-red-500 corner-full">hover: color</button>
 <button class="btn btn-slate-600 corner-full hover:corner-yellow-300">hover: border</button>
 <button class="btn btn-slate-600 corner-full btn-sm md:btn-lg">sm, then lg from md</button>
-<button class="btn btn-slate-600 corner-full hover:cube-font">hover: font</button>`),
+<button class="btn btn-slate-600 corner-full hover:font-cube">hover: font</button>`),
         p(`Classes that change the structure of a component are written as they are, without a variant:`),
         table(
           ['Kind', 'Classes', 'Variants'],
           [
-            ['color', '<code>btn-{color}</code> <code>notif-{color}</code> <code>toggle-{color}</code> <code>tooltip-{color}</code> <code>checkbox-{color}</code> <code>radio-{color}</code> <code>progress-{color}</code> <code>alert-{color}</code> <code>kbd-{color}</code> <code>corner-{color}</code>', 'yes'],
+            ['color', '<code>btn-{color}</code> <code>notif-{color}</code> <code>toggle-{color}</code> <code>tooltip-{color}</code> <code>checkbox-{color}</code> <code>radio-{color}</code> <code>progress-{color}</code> <code>alert-{color}</code> <code>kbd-{color}</code> <code>card-{color}</code> <code>code-{color}</code> <code>corner-{color}</code>', 'yes'],
             ['size', '<code>btn-xs</code> ... <code>btn-lg</code>, <code>input-xs</code> ... <code>input-lg</code>, <code>kbd-xs</code> ... <code>kbd-lg</code>, <code>checkbox-sm</code> ... <code>checkbox-lg</code>, <code>radio-sm</code> ... <code>radio-lg</code>', 'yes'],
-            ['font', '<code>cube-font</code> <code>cube-font-bold</code> <code>cube-font-mono</code>', 'yes'],
+            ['font', '<code>font-cube</code> <code>font-cube-bold</code> <code>font-cube-mono</code>', 'yes'],
             ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>corner-reverse</code> <code>btn-outline</code> <code>btn-square</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>alert-fill</code> <code>progress-flat</code> <code>tooltip-top</code> ...', 'no'],
           ],
           { plain: true },

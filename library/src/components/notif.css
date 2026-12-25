@@ -4,7 +4,16 @@
     --pix-notif-fg: white;
     --pix-shadow: color-mix(in srgb, var(--pix-notif-value), black 40%);
 
-    @apply tracking-normal uppercase no-underline px-2 text-center text-base not-italic w-fit h-max;
+    width: fit-content;
+    height: max-content;
+    padding-inline: 0.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration-line: none;
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: 0;
     color: var(--pix-notif-fg);
     background-color: var(--pix-notif-value);
 
@@ -13,7 +22,8 @@
     }
 
     &.notif-widest {
-      @apply tracking-widest p-1;
+      padding: 0.25rem;
+      letter-spacing: 0.1em;
     }
   }
 

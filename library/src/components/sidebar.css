@@ -1,25 +1,44 @@
+/*
+ * <div class="sidebar">
+ *   <input id="menu" type="checkbox" class="sidebar-toggle" />
+ *   <label for="menu" class="sidebar-overlay"></label>
+ *   <div class="sidebar-side">...</div>
+ * </div>
+ * Open it with the checkbox (a <label for="menu"> anywhere) or with the
+ * sidebar-open class. sidebar-right slides from the right, sidebar-static
+ * keeps the panel in the page.
+ */
 @layer components {
   .sidebar {
+    --pix-sidebar-width: 320px;
+    --pix-sidebar-z-index: 999;
+    --pix-sidebar-bg: #fff;
+
     .sidebar-toggle {
       display: none;
     }
 
-    &:not(.static) {
+    &:not(.sidebar-static) {
       position: absolute;
       width: 0;
       height: 0;
 
+      /* closed, the panel is hidden for good: its links cannot be reached with
+         the keyboard. The delay lets the slide finish before it disappears. */
       .sidebar-side {
         position: fixed;
         top: 0;
         left: 0;
-        width: 320px;
+        width: var(--pix-sidebar-width);
         max-width: 100%;
         height: 100%;
-        background: #fff;
-        transition: transform 0.16s;
+        background: var(--pix-sidebar-bg);
+        visibility: hidden;
+        transition:
+          transform 0.16s,
+          visibility 0s 0.16s;
         transform: translateX(-100%);
-        z-index: 999;
+        z-index: var(--pix-sidebar-z-index);
       }
 
       .sidebar-overlay {
@@ -27,7 +46,7 @@
         top: 0;
         left: 0;
         background-color: #00000016;
-        z-index: 998;
+        z-index: calc(var(--pix-sidebar-z-index) - 1);
         height: 100%;
         height: 100dvh;
         width: 100vw;
@@ -50,6 +69,10 @@
 
       .sidebar-toggle:checked ~ .sidebar-side,
       &.sidebar-open .sidebar-side {
+        visibility: visible;
+        transition:
+          transform 0.16s,
+          visibility 0s;
         transform: translateX(0);
       }
 
@@ -59,7 +82,7 @@
       }
     }
 
-    &.static {
+    &.sidebar-static {
       position: relative;
       display: grid;
       width: 100%;

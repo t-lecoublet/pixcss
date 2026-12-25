@@ -1,5 +1,6 @@
 <script setup>
 import { RouterLink } from 'vue-router';
+import { repo } from '@/content/links';
 </script>
 
 <template>
@@ -11,7 +12,7 @@ import { RouterLink } from 'vue-router';
                     <span class="text-[#fbe68f] ml-2 tracking-[.4rem]">PIX</span>
                     <span class="text-[#E15F40] tracking-[.1rem]">CSS</span>
                 </div>
-                <p class="cube-font text-[#fbeace]/80">Pixelart component library for Tailwind CSS.</p>
+                <p class="font-cube text-[#fbeace]/80">Pixelart component library for Tailwind CSS.</p>
             </div>
 
             <nav class="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-8">
@@ -33,13 +34,13 @@ import { RouterLink } from 'vue-router';
                 </div>
                 <div class="flex flex-col gap-2">
                     <h4 class="monomaniac-one-regular text-xl tracking-widest text-[#fbe68f] uppercase">Project</h4>
-                    <a href="https://github.com/t-lecoublet/PIXCSS" target="_blank" rel="noopener" class="hover:text-white hover:underline">GitHub</a>
-                    <a href="https://github.com/t-lecoublet/PIXCSS/issues" target="_blank" rel="noopener" class="hover:text-white hover:underline">Issues</a>
+                    <a :href="repo" target="_blank" rel="noopener" class="hover:text-white hover:underline">GitHub</a>
+                    <a :href="`${repo}/issues`" target="_blank" rel="noopener" class="hover:text-white hover:underline">Issues</a>
                 </div>
             </nav>
         </div>
         <div class="border-t-[3px] border-[#421220]">
-            <p class="max-w-[1700px] mx-auto px-6 lg:px-24 py-4 cube-font text-[#fbeace]/60">
+            <p class="max-w-[1700px] mx-auto px-6 lg:px-24 py-4 font-cube text-[#fbeace]/60">
                 Free for non-commercial use - CC BY-NC-SA
             </p>
         </div>

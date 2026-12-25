@@ -5,7 +5,7 @@ const right = `<svg class="w-5 h-5" viewBox="0 0 7 7" shape-rendering="crispEdge
 
 const slide = (n) => `      <figure class="relative shrink-0 w-56 cursor-pointer opacity-60 transition duration-500" data-slide>
         <img src="/imagePlaceholder.svg" alt="" class="w-full h-32 object-cover border-[3px] border-gray-500" />
-        <figcaption class="notif notif-white cube-font normal-case absolute -bottom-3 left-1/2 -translate-x-1/2">Slide ${n}</figcaption>
+        <figcaption class="notif notif-white font-cube normal-case absolute -bottom-3 left-1/2 -translate-x-1/2">Slide ${n}</figcaption>
       </figure>`;
 
 export default {
@@ -88,10 +88,10 @@ show(active);`,
           `<div id="auto" class="flex items-center gap-3 w-full max-w-xl">
   <div class="flex-1 overflow-hidden" data-viewport>
     <div class="relative flex gap-6 py-6 transition-transform duration-500" data-track>
-      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#E15F40] text-white cube-font-bold text-2xl corner-full corner-[#421220] transition duration-500" data-slide>1</div>
-      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#FFC565] cube-font-bold text-2xl corner-full corner-[#421220] transition duration-500" data-slide>2</div>
-      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#3c8527] text-white cube-font-bold text-2xl corner-full corner-[#421220] transition duration-500" data-slide>3</div>
-      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#421220] text-white cube-font-bold text-2xl corner-full corner-[#E15F40] transition duration-500" data-slide>4</div>
+      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#E15F40] text-white font-cube-bold text-2xl corner-full corner-[#421220] transition duration-500" data-slide>1</div>
+      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#FFC565] font-cube-bold text-2xl corner-full corner-[#421220] transition duration-500" data-slide>2</div>
+      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#3c8527] text-white font-cube-bold text-2xl corner-full corner-[#421220] transition duration-500" data-slide>3</div>
+      <div class="shrink-0 w-40 h-24 grid place-items-center bg-[#421220] text-white font-cube-bold text-2xl corner-full corner-[#E15F40] transition duration-500" data-slide>4</div>
     </div>
   </div>
 </div>`,

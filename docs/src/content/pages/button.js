@@ -117,16 +117,25 @@ export default {
       id: 'states',
       title: 'States',
       items: [
-        p(`Hover darkens the fill and a press shrinks the button slightly. Both are built in.`),
+        p(`Hover darkens the fill. A press sinks the button: it moves down by one border size, in one step, and its fill gets a little darker. The border keeps its shades and nothing is scaled, so the pixels stay sharp.`),
         ex(`<button class="btn btn-emerald-600 corner-full">Hover and press me</button>
 <button class="btn btn-emerald-600 corner-round">Hover and press me</button>`),
         p(`The color classes accept variants, so the hover, focus or active color is yours to choose.`),
         ex(`<button class="btn btn-slate-600 hover:btn-emerald-500 corner-full">hover:btn-emerald-500</button>
 <button class="btn btn-slate-600 focus:btn-fuchsia-600 corner-full">focus:btn-fuchsia-600</button>
 <button class="btn btn-slate-600 active:btn-red-600 corner-full">active:btn-red-600</button>`),
-        p(`There is no disabled style in the library: write it with Tailwind's <code>disabled:</code> variant.`),
-        ex(`<button class="btn btn-emerald-600 corner-full disabled:opacity-40 disabled:pointer-events-none" disabled>Disabled</button>
-<button class="btn btn-emerald-600 corner-round disabled:grayscale disabled:pointer-events-none" disabled>Disabled</button>`),
+        p(`Reach a button with the Tab key and it gets a ring in its own color, outside the border. <code>--pix-focus-color</code> changes the color of the ring, for one button or for the whole site.`),
+        ex(`<button class="btn btn-emerald-600 corner-full">Tab to me</button>
+<button class="btn btn-emerald-600 corner-round">Then to me</button>
+<button class="btn btn-outline btn-emerald-600">Outline too</button>
+<button class="btn btn-emerald-600 corner-full [--pix-focus-color:#421220]">Dark ring</button>`),
+        p(`A disabled button is faded, shows the "not allowed" cursor and no longer reacts to hover or press. A link cannot be disabled: give it <code>aria-disabled="true"</code> for the same look (and take its <code>href</code> away, the attribute alone does not stop the click).`),
+        ex(`<button class="btn btn-emerald-600 corner-full" disabled>Disabled</button>
+<button class="btn btn-emerald-600 corner-round" disabled>Disabled</button>
+<button class="btn btn-outline btn-emerald-600" disabled>Disabled</button>
+<a class="btn btn-emerald-600 corner-full" aria-disabled="true">Link</a>`),
+        p(`The built-in look is a starting point: Tailwind's <code>disabled:</code> variant adds to it.`),
+        ex(`<button class="btn btn-emerald-600 corner-full disabled:grayscale" disabled>Gray when disabled</button>`),
       ],
     },
     {
@@ -167,8 +176,8 @@ export default {
         p(`Labels are uppercase, medium weight, with wide letter spacing. Override any of it with utilities, or switch to a pixel font.`),
         ex(`<button class="btn btn-orange-600 corner-full">Default</button>
 <button class="btn btn-orange-600 corner-full normal-case tracking-normal">Normal case</button>
-<button class="btn btn-orange-600 corner-full cube-font text-xl">Cube font</button>
-<button class="btn btn-orange-600 corner-full cube-font-bold">Cube bold</button>`),
+<button class="btn btn-orange-600 corner-full font-cube text-xl">Cube font</button>
+<button class="btn btn-orange-600 corner-full font-cube-bold">Cube bold</button>`),
         note(`The text color is chosen automatically from the button color. See <a href="/docs/customization#contrast">Automatic text color</a> to tune or override it.`),
       ],
     },
@@ -184,6 +193,7 @@ export default {
             ['btn-xs / btn-sm / btn-md / btn-lg', 'height and font size'],
             ['btn-outline', 'frame only, filled on hover'],
             ['btn-square', 'width equal to the height'],
+            ['disabled / aria-disabled="true"', 'attributes, not classes: faded, no hover or press'],
             ['corner-full / corner-void / corner-round / corner-x / corner-y', 'border style'],
             ['corner-reverse', 'inverted light, pressed look'],
             ['corner-{color}', 'border color, also per side: <code>corner-top-{color}</code>...'],
@@ -194,9 +204,11 @@ export default {
           [
             ['--pix-btn-value', 'gray-600', 'button color'],
             ['--pix-btn-fg', 'automatic', 'text color'],
+            ['--pix-border-contrast', '1', 'strength of the border relief, see <a href="/docs/customization#border-contrast">Border relief</a>'],
             ['--pix-base-height', '3rem', 'height'],
             ['--pix-btn-font-size', '1rem', 'font size'],
-            ['--pix-btn-transition-duration', '0.2s', 'hover and press transition'],
+            ['--pix-btn-transition-duration', '0.2s', 'hover transition'],
+            ['--pix-focus-color', 'the button color', 'color of the keyboard focus ring'],
           ],
         ),
       ],

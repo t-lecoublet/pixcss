@@ -27,7 +27,7 @@ function onClick(event) {
   <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_13rem] gap-10">
     <article class="min-w-0" @click="onClick">
       <header class="mb-10">
-        <p class="cube-font text-[#a93015] uppercase tracking-widest mb-2">{{ page.group }}</p>
+        <p class="font-cube text-[#a93015] uppercase tracking-widest mb-2">{{ page.group }}</p>
         <h1 class="doc-title monomaniac-one-regular">{{ page.title }}</h1>
         <div class="doc-prose doc-lead" v-html="page.lead"></div>
       </header>
@@ -54,7 +54,7 @@ function onClick(event) {
           </div>
 
           <div v-else-if="item.type === 'note'" class="doc-note doc-prose">
-            <span class="cube-font-bold doc-note-mark">!</span>
+            <span class="font-cube-bold doc-note-mark">!</span>
             <p v-html="item.html"></p>
           </div>
 
@@ -86,12 +86,12 @@ function onClick(event) {
 
       <nav class="doc-pager">
         <RouterLink v-if="around.previous" :to="`/docs/${around.previous.slug}`" class="doc-pager-link">
-          <span class="cube-font">&lt; previous</span>
+          <span class="font-cube">&lt; previous</span>
           <strong>{{ around.previous.title }}</strong>
         </RouterLink>
         <span v-else></span>
         <RouterLink v-if="around.next" :to="`/docs/${around.next.slug}`" class="doc-pager-link text-right">
-          <span class="cube-font">next &gt;</span>
+          <span class="font-cube">next &gt;</span>
           <strong>{{ around.next.title }}</strong>
         </RouterLink>
       </nav>

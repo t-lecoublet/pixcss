@@ -8,15 +8,15 @@
  */
 @layer components {
   .kbd {
-    --pix-kbd-value: var(--color-gray-200);
+    --pix-kbd-value: --theme(--color-gray-200);
     --pix-kbd-fg: black;
-    --pix-color-top: color-mix(in oklch, var(--pix-kbd-value), white 80%);
-    --pix-color-right: color-mix(in oklch, var(--pix-kbd-value), white 50%);
-    --pix-color-bottom: color-mix(in oklch, var(--pix-kbd-value), black 45%);
-    --pix-color-left: color-mix(in oklch, var(--pix-kbd-value), black 25%);
+    --pix-color-top: color-mix(in oklch, var(--pix-kbd-value), white clamp(0%, 80% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-right: color-mix(in oklch, var(--pix-kbd-value), white clamp(0%, 50% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-bottom: color-mix(in oklch, var(--pix-kbd-value), black clamp(0%, 45% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-left: color-mix(in oklch, var(--pix-kbd-value), black clamp(0%, 25% * var(--pix-border-contrast, 1), 100%));
     --pix-background-color: var(--pix-kbd-value);
     --pix-base-height: 2.5rem;
-    --pix-kbd-font-size: var(--text-base);
+    --pix-kbd-font-size: --theme(--text-base);
 
     display: inline-flex;
     flex: none;
@@ -66,22 +66,22 @@
  */
 @utility kbd-xs {
   --pix-base-height: 1.5rem;
-  --pix-kbd-font-size: var(--text-xs);
+  --pix-kbd-font-size: --theme(--text-xs);
 }
 
 @utility kbd-sm {
   --pix-base-height: 2rem;
-  --pix-kbd-font-size: var(--text-sm);
+  --pix-kbd-font-size: --theme(--text-sm);
 }
 
 @utility kbd-md {
   --pix-base-height: 2.5rem;
-  --pix-kbd-font-size: var(--text-base);
+  --pix-kbd-font-size: --theme(--text-base);
 }
 
 @utility kbd-lg {
   --pix-base-height: 3rem;
-  --pix-kbd-font-size: var(--text-lg);
+  --pix-kbd-font-size: --theme(--text-lg);
 }
 
 @utility kbd-* {

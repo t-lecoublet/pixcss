@@ -65,7 +65,7 @@ export default {
         p(`Wrap each radio in a <code>label</code>, and the group in a <code>fieldset</code> with a <code>legend</code> that asks the question.`),
         ex(
           `<fieldset class="flex flex-col gap-3">
-  <legend class="cube-font uppercase mb-3">Difficulty</legend>
+  <legend class="font-cube uppercase mb-3">Difficulty</legend>
   <label class="flex items-center gap-3 cursor-pointer">
     <input type="radio" name="difficulty" class="radio radio-[#E15F40] corner-[#421220]" />
     Easy
@@ -95,17 +95,17 @@ export default {
   <label class="flex items-center gap-3 cursor-pointer bg-white p-3 corner-full corner-[#42122033] has-checked:corner-[#E15F40]">
     <input type="radio" name="class" checked class="radio radio-[#E15F40]" />
     <span class="mr-auto">Knight</span>
-    <span class="notif notif-[#E15F40] text-xs cube-font">+2 def</span>
+    <span class="notif notif-[#E15F40] text-xs font-cube">+2 def</span>
   </label>
   <label class="flex items-center gap-3 cursor-pointer bg-white p-3 corner-full corner-[#42122033] has-checked:corner-[#E15F40]">
     <input type="radio" name="class" class="radio radio-[#E15F40]" />
     <span class="mr-auto">Archer</span>
-    <span class="notif notif-[#E15F40] text-xs cube-font">+2 dex</span>
+    <span class="notif notif-[#E15F40] text-xs font-cube">+2 dex</span>
   </label>
   <label class="flex items-center gap-3 cursor-pointer bg-white p-3 corner-full corner-[#42122033] has-checked:corner-[#E15F40]">
     <input type="radio" name="class" class="radio radio-[#E15F40]" />
     <span class="mr-auto">Mage</span>
-    <span class="notif notif-[#E15F40] text-xs cube-font">+2 int</span>
+    <span class="notif notif-[#E15F40] text-xs font-cube">+2 int</span>
   </label>
 </div>`,
         ),

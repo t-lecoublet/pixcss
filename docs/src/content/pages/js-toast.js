@@ -23,7 +23,7 @@ const toasts = document.querySelector('#toasts');
 
 function toast(message, color) {
   const item = document.createElement('div');
-  item.className = 'notif notif-shadow cube-font normal-case text-lg px-4 py-1 transition-opacity duration-300 ' + color;
+  item.className = 'notif notif-shadow font-cube normal-case text-lg px-4 py-1 transition-opacity duration-300 ' + color;
   item.textContent = message;
   toasts.append(item);
 
@@ -57,7 +57,7 @@ const stack = document.querySelector('#toasts-top');
 
 document.querySelector('#toast-top').addEventListener('click', () => {
   const item = document.createElement('div');
-  item.className = 'notif notif-[#FFC565] notif-shadow cube-font normal-case text-lg px-4 py-1';
+  item.className = 'notif notif-[#FFC565] notif-shadow font-cube normal-case text-lg px-4 py-1';
   item.textContent = 'Achievement unlocked';
   stack.append(item);
   setTimeout(() => item.remove(), 2500);

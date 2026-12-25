@@ -74,35 +74,35 @@
     </div>
 
     <div class="container-component corner-void flex-col py-12!">
-      <div tooltip-content="tooltip" class="tooltip tooltip-top open">
+      <div data-tip="tooltip" class="tooltip tooltip-top tooltip-open">
         <button class="btn btn-xs w-24 corner-full">top</button>
       </div>
-      <div tooltip-content="tooltip" class="tooltip tooltip-right open">
+      <div data-tip="tooltip" class="tooltip tooltip-right tooltip-open">
         <button class="btn btn-xs w-24 corner-full">right</button>
       </div>
-      <div tooltip-content="tooltip" class="tooltip tooltip-left open">
+      <div data-tip="tooltip" class="tooltip tooltip-left tooltip-open">
         <button class="btn btn-xs w-24 corner-full">left</button>
       </div>
-      <div tooltip-content="tooltip" class="tooltip tooltip-bottom open">
+      <div data-tip="tooltip" class="tooltip tooltip-bottom tooltip-open">
         <button class="btn btn-xs w-24 corner-full">bottom</button>
       </div>
     </div>
 
     <div class="container-component corner-void flex-col py-12!">
-      <div tooltip-content="tooltip" class="tooltip tooltip-right">
+      <div data-tip="tooltip" class="tooltip tooltip-right">
         <button class="btn btn-xs w-24 corner-full">hover</button>
       </div>
       <div class="bg-gray-900 w-full h-max p-3 grid place-items-center">
-        <div tooltip-content="tooltip" class="tooltip tooltip-black tooltip-right open">
+        <div data-tip="tooltip" class="tooltip tooltip-black tooltip-right tooltip-open">
           <button class="btn btn-xs w-24 corner-full">black</button>
         </div>
       </div>
       <div class="bg-gray-100 w-full h-max p-3 grid place-items-center">
-        <div tooltip-content="tooltip" class="tooltip tooltip-white tooltip-right open">
+        <div data-tip="tooltip" class="tooltip tooltip-white tooltip-right tooltip-open">
           <button class="btn btn-xs w-24 corner-full">white</button>
         </div>
       </div>
-      <div tooltip-content="tooltip" class="tooltip tooltip-text-yellow-500 tooltip-right open">
+      <div data-tip="tooltip" class="tooltip tooltip-text-yellow-500 tooltip-right tooltip-open">
         <button class="btn btn-xs corner-full">text color</button>
       </div>
     </div>
@@ -169,14 +169,14 @@
 
     <!-- Tooltip colors -->
     <div class="container-component corner-void flex-col py-12!">
-      <div tooltip-content="tooltip"
-        class="tooltip tooltip-left tooltip-bg-orange-500 tooltip-border-purple-600 tooltip-text-white open">
+      <div data-tip="tooltip"
+        class="tooltip tooltip-left tooltip-bg-orange-500 tooltip-border-purple-600 tooltip-text-white tooltip-open">
         <button class="btn btn-xs w-24 corner-full">colors</button>
       </div>
-      <div tooltip-content="cube font" class="tooltip tooltip-right tooltip-cube-font open">
+      <div data-tip="cube font" class="tooltip tooltip-right tooltip-font-cube tooltip-open">
         <button class="btn btn-xs w-24 corner-full">font</button>
       </div>
-      <div tooltip-content="tooltip" class="tooltip tooltip-bottom open">
+      <div data-tip="tooltip" class="tooltip tooltip-bottom tooltip-open">
         <button class="btn btn-xs w-24 corner-round">round</button>
       </div>
     </div>
@@ -192,10 +192,10 @@
 
     <!-- Fonts -->
     <div class="container-component corner-void">
-      <span class="cube-font text-2xl">cube-font</span>
-      <span class="cube-font-bold text-2xl">cube-font-bold</span>
-      <span class="cube-font-mono text-2xl">cube-font-mono</span>
-      <span class="notif notif-red-500 cube-font">Lorem</span>
+      <span class="font-cube text-2xl">font-cube</span>
+      <span class="font-cube-bold text-2xl">font-cube-bold</span>
+      <span class="font-cube-mono text-2xl">font-cube-mono</span>
+      <span class="notif notif-red-500 font-cube">Lorem</span>
     </div>
 
     <!-- Inputs: on the field itself -->
@@ -264,12 +264,12 @@
       </div>
     </div>
 
-    <!-- Code window -->
+    <!-- Code window: gray by default, code-{color} for one color -->
     <div class="container-component corner-void grid! grid-cols-2 px-3">
       <article class="code corner-full">
         <pre><code>Lorem ipsum dolor sit amet</code></pre>
       </article>
-      <article class="code corner-full">
+      <article class="code code-[#e15f40] corner-full">
         <header>
           <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 7 7" shape-rendering="crispEdges"
             xmlns="http://www.w3.org/2000/svg">
@@ -342,18 +342,31 @@
       <kbd class="kbd corner-full corner-reverse">D</kbd>
       <kbd class="kbd kbd-xs corner-full">Esc</kbd>
       <kbd class="kbd kbd-sm corner-full">Ctrl</kbd>
-      <kbd class="kbd kbd-lg corner-full cube-font">Space</kbd>
+      <kbd class="kbd kbd-lg corner-full font-cube">Space</kbd>
       <kbd class="kbd kbd-amber-300 corner-full">Q</kbd>
       <kbd class="kbd kbd-zinc-800 corner-full">E</kbd>
     </div>
 
-    <!-- Details (styles the native element) -->
+    <!-- States: disabled, invalid, keyboard focus (use the Tab key) -->
     <div class="container-component corner-void">
-      <details class="max-w-xs bg-white py-2">
+      <button class="btn btn-red-500 corner-full" disabled>Disabled</button>
+      <button class="btn btn-red-500 corner-round" disabled>Disabled</button>
+      <button class="btn btn-outline btn-red-500" disabled>Disabled</button>
+      <a class="btn btn-red-500 corner-void" aria-disabled="true">Link</a>
+      <input type="text" value="Disabled" disabled class="input input-sm corner-full w-32" />
+      <input type="text" value="Invalid" aria-invalid="true" class="input input-sm corner-full w-32" />
+      <input type="checkbox" class="toggle-switch corner-full" disabled />
+      <input type="checkbox" class="toggle-classic corner-full" checked disabled />
+      <input type="checkbox" class="checkbox corner-full" checked disabled />
+    </div>
+
+    <!-- Details (needs the details class) -->
+    <div class="container-component corner-void">
+      <details class="details max-w-xs bg-white py-2">
         <summary>Details</summary>
         Something small enough to escape casual notice.
       </details>
-      <details open class="max-w-xs bg-white py-2">
+      <details open class="details max-w-xs bg-white py-2">
         <summary>Open</summary>
         Something small enough to escape casual notice.
       </details>
@@ -363,20 +376,20 @@
     <div class="container-component corner-void">
       <section class="card card-expo w-72 aspect-square"
         style="background-image: linear-gradient(160deg, #9fc5a8 0%, #4f7a5b 45%, #233d32 100%)">
-        <span class="notif notif-red-500 cube-font">Lorem</span>
-        <article class="content" tabindex="0">
-          <span class="tag">Ipsum</span>
-          <h3 class="title">Dolor sit amet consectetur</h3>
+        <span class="notif notif-red-500 font-cube">Lorem</span>
+        <article class="card-content" tabindex="0">
+          <span class="card-tag">Ipsum</span>
+          <h3 class="card-title">Dolor sit amet consectetur</h3>
           <p>
             Adipisicing elit. Placeat, et? Odit, reiciendis, ab cum sapiente
             accusamus tenetur libero quidem, voluptates quas quae.
           </p>
         </article>
       </section>
-      <section class="card card-image w-72">
+      <section class="card card-image card-[#421220] w-72">
         <div class="h-36" style="background-image: linear-gradient(160deg, #f4c27a, #e15f40)"></div>
-        <article class="content">
-          <span class="tag">Tag</span>
+        <article class="card-content">
+          <span class="card-tag">Tag</span>
           <p>A card with an image area on top and its content below.</p>
           <button class="btn btn-sm btn-[#E15F40] corner-full">Action</button>
         </article>

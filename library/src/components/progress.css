@@ -10,7 +10,7 @@
  */
 @layer components {
   .progress {
-    --pix-progress-value: var(--color-gray-600);
+    --pix-progress-value: --theme(--color-gray-600);
     --pix-progress-light: color-mix(in oklch, var(--pix-progress-value), white 45%);
     --pix-progress-dark: color-mix(in oklch, var(--pix-progress-value), black 35%);
     --pix-background-color: color-mix(in oklch, var(--pix-progress-value), black 70%);

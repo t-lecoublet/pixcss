@@ -25,19 +25,19 @@ export default {
         p(`<code>alert-{color}</code> is the border. The background is a light tint of it and the text a dark shade, so one class is enough. A <code>notif</code> placed directly inside takes the same color and makes a good icon.`),
         ex(
           `<div class="alert alert-sky-600 corner-full w-full max-w-lg" role="status">
-  <span class="notif notif-shadow cube-font">i</span>
+  <span class="notif notif-shadow font-cube">i</span>
   <p><strong>Tip.</strong> Press F3 to show the coordinates.</p>
 </div>
 <div class="alert alert-emerald-600 corner-full w-full max-w-lg" role="status">
-  <span class="notif notif-shadow cube-font">ok</span>
+  <span class="notif notif-shadow font-cube">ok</span>
   <p><strong>Saved.</strong> Your world is safe.</p>
 </div>
 <div class="alert alert-amber-500 corner-full w-full max-w-lg" role="status">
-  <span class="notif notif-shadow cube-font">!</span>
+  <span class="notif notif-shadow font-cube">!</span>
   <p><strong>Low battery.</strong> Plug in your controller.</p>
 </div>
 <div class="alert alert-red-600 corner-full w-full max-w-lg" role="alert">
-  <span class="notif notif-shadow cube-font">x</span>
+  <span class="notif notif-shadow font-cube">x</span>
   <p><strong>Connection lost.</strong> The server did not answer.</p>
 </div>`,
           { stage: 'flex-col' },
@@ -52,15 +52,15 @@ export default {
         p(`<code>alert-fill</code> uses the plain color as background. The text turns black or white to stay readable, and the notif inside is inverted.`),
         ex(
           `<div class="alert alert-fill alert-sky-600 corner-full w-full max-w-lg" role="status">
-  <span class="notif cube-font">i</span>
+  <span class="notif font-cube">i</span>
   <p>A new quest is available at the tavern.</p>
 </div>
 <div class="alert alert-fill alert-amber-300 corner-full w-full max-w-lg" role="status">
-  <span class="notif cube-font">!</span>
+  <span class="notif font-cube">!</span>
   <p>Your inventory is almost full.</p>
 </div>
 <div class="alert alert-fill alert-red-600 corner-full w-full max-w-lg" role="alert">
-  <span class="notif cube-font">x</span>
+  <span class="notif font-cube">x</span>
   <p>You died. All your items were dropped.</p>
 </div>`,
           { stage: 'flex-col' },
@@ -103,7 +103,7 @@ export default {
   <button class="btn btn-sm btn-[#E15F40] corner-full ml-auto">Update</button>
 </div>
 <div class="alert alert-red-600 corner-full w-full max-w-lg" role="alert">
-  <span class="notif notif-shadow cube-font">x</span>
+  <span class="notif notif-shadow font-cube">x</span>
   <p>The save file could not be read.</p>
   <button class="btn btn-xs btn-red-600 corner-full ml-auto">Retry</button>
 </div>`,
@@ -112,9 +112,9 @@ export default {
         p(`For a title and a longer text, group them in one element and align the icon to the top with <code>items-start</code>.`),
         ex(
           `<div class="alert alert-amber-500 corner-full items-start w-full max-w-lg" role="status">
-  <span class="notif notif-shadow cube-font">!</span>
+  <span class="notif notif-shadow font-cube">!</span>
   <div>
-    <h3 class="cube-font-bold text-lg">Storm coming</h3>
+    <h3 class="font-cube-bold text-lg">Storm coming</h3>
     <p>Find a shelter before nightfall. Crops left outside will be lost, and the roads to the north will be closed until morning.</p>
   </div>
 </div>`,

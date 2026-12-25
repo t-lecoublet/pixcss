@@ -10,7 +10,7 @@
  */
 @layer components {
   .alert {
-    --pix-alert-value: var(--color-gray-600);
+    --pix-alert-value: --theme(--color-gray-600);
     --pix-alert-content: white;
     --pix-alert-fg: color-mix(in oklch, var(--pix-alert-value), black 60%);
     --pix-background-color: color-mix(in oklch, var(--pix-alert-value), white 85%);

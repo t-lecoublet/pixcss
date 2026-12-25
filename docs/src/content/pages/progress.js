@@ -97,19 +97,19 @@ export default {
         ex(
           `<div class="flex flex-col gap-3 w-full max-w-sm bg-white corner-void corner-[#421220] p-4">
   <div class="flex items-center gap-3">
-    <span class="w-8 cube-font">HP</span>
+    <span class="w-8 font-cube">HP</span>
     <progress class="progress progress-red-500 corner-void bg-[#421220] corner-[#421220] flex-1" value="70" max="100" aria-label="Health"></progress>
-    <span class="w-14 text-right cube-font">70/100</span>
+    <span class="w-14 text-right font-cube">70/100</span>
   </div>
   <div class="flex items-center gap-3">
-    <span class="w-8 cube-font">MP</span>
+    <span class="w-8 font-cube">MP</span>
     <progress class="progress progress-blue-500 corner-void bg-[#421220] corner-[#421220] flex-1" value="18" max="40" aria-label="Mana"></progress>
-    <span class="w-14 text-right cube-font">18/40</span>
+    <span class="w-14 text-right font-cube">18/40</span>
   </div>
   <div class="flex items-center gap-3">
-    <span class="w-8 cube-font">XP</span>
+    <span class="w-8 font-cube">XP</span>
     <progress class="progress progress-lime-400 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-3" value="900" max="1000" aria-label="Experience"></progress>
-    <span class="w-14 text-right cube-font">LV 7</span>
+    <span class="w-14 text-right font-cube">LV 7</span>
   </div>
 </div>`,
         ),

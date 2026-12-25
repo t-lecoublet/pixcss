@@ -23,8 +23,8 @@ async function copy() {
 <template>
   <div class="doc-code">
     <div class="doc-code-bar">
-      <span class="cube-font">{{ label }}</span>
-      <button type="button" class="doc-copy cube-font" @click="copy">
+      <span class="font-cube">{{ label }}</span>
+      <button type="button" class="doc-copy font-cube" @click="copy">
         {{ copied ? 'copied !' : 'copy' }}
       </button>
     </div>

@@ -2,9 +2,8 @@
 import IconDocumentation from '@/components/icons/IconDocumentation.vue';
 import IconClipboard from '@/components/icons/IconClipboard.vue';
 import { onMounted, onUnmounted, ref } from 'vue';
-import { RouterLink, useRouter } from 'vue-router';
-
-const router = useRouter();
+import { RouterLink } from 'vue-router';
+import { repo } from '@/content/links';
 
 
 
@@ -17,9 +16,7 @@ let observer;
 onMounted(() => {
     observer = new IntersectionObserver(
         ([e]) => {
-            console.log('aaa', e.intersectionRatio)
             navBar.value?.classList.toggle('nav-stikcy', e.intersectionRatio < 1)
-            // alert('aaaa')
         }, { threshold: [1] }
     );
 
@@ -33,9 +30,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function copyInstall(e) {
     e.preventDefault();
     navigator.clipboard.writeText('npm i pixcss');
-    tooltipClipboard?.value?.classList.remove('hide');
+    tooltipClipboard?.value?.classList.remove('tooltip-hide');
     await sleep(1000);
-    tooltipClipboard?.value?.classList.add('hide');
+    tooltipClipboard?.value?.classList.add('tooltip-hide');
     
 }
 
@@ -47,17 +44,17 @@ async function copyInstall(e) {
     <!-- border-b-[#e1604044] backdrop-blur-sm bg-[#fbeace]/75-->
     <nav ref="navBar" class="nav z-50 fixed top-0 w-full h-14 monomaniac-one-regular">
         <ul
-            class="flex justify-end items-center h-full gap-6 pl-3 sm:pl-10 sm:pr-10 text-[#fbe68f] font-bold text-2xl uppercase [text-shadow:_0_0px_3px_#421220] lg:max-w-[1700px] lg:mx-auto">
+            class="flex justify-end items-center h-full gap-4 sm:gap-6 pl-3 pr-16 sm:pl-10 sm:pr-10 text-[#fbe68f] font-bold text-lg sm:text-2xl uppercase [text-shadow:_0_0px_3px_#421220] lg:max-w-[1700px] lg:mx-auto">
             <li class="mr-auto flex flex-row items-center w-auto h-full text-3xl ">
-                <img src="/logo.svg" alt="Vue logo" class="h-10 w-10 my-auto " />
+                <img src="/logo.svg" alt="" class="h-10 w-10 my-auto " />
                 <span class="text-[#fbe68f] ml-2 hidden sm:block" style="letter-spacing: .4rem;">PIX</span>
                 <span class="text-[#E15F40] hidden sm:block" style="letter-spacing: .1rem;">CSS</span>
             </li>
-            <li class="tracking-wider hidden sm:block"><RouterLink to="/docs/getting-started">Document</RouterLink></li>
-            <li class="tracking-wider hidden sm:block"><RouterLink to="/docs/button">Components</RouterLink></li>
+            <li class="tracking-wider"><RouterLink to="/docs/getting-started">Docs</RouterLink></li>
+            <li class="tracking-wider"><RouterLink to="/docs/button">Components</RouterLink></li>
+            <li class="tracking-wider hidden md:block"><RouterLink to="/docs/customization">Customize</RouterLink></li>
             <li class="absolute top-0 right-0">
-
-
+                <a :href="repo" target="_blank" rel="noopener" aria-label="PIX CSS on GitHub" class="block">
                 <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="none" viewBox="0 0 60 60">
                     <path fill="#D1583D" d="M0 0h59.5v59.5L0 0Z" />
                     <path fill="url(#a)" d="M42.059 0h24.832v24.832H42.059z" transform="rotate(45 42.059 0)" />
@@ -69,8 +66,7 @@ async function copyInstall(e) {
                             href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAV9JREFUSIndlyFPw0AUx39HCLN4EsTA8S1ImKrZLBYLrnIKWYcFO7miaib2LeZggmQCNwJmhKUIcqTX3r1eLyVr+Jvmrvfe7/2v1/RV4a/cc53yWbTXANyqpOp8HQYxOuW4LaciqxOODaej4chYmD6mXgk94hTs0PG+68bZ0SkAi9UTUHVSJx3v2qedOrae4vXHuzHefG6Mce+gJ86X4wvKNThI03QKQBRFQfFO8OrtFYD+SR+A9eAYgIfBjbEuyzIArmZ3ABzOXgBYPi9FcPdOtXaaJIkxf59fG+M8Lx2Ri59LHMciONjxfDxhPp6EhqNwnOqKEwsY4Pz2UgYo+wcwGOwrF9i51Uoptl/bP4GC4Fgr1LkE1eBfRhsF1AE10wrWEFeSchEesApYfJ1sLn3n6mQFFx0Uk0qApnCx52qcTN5y/55LKdX0+XmrUV9dtwOOIrvVV0uNQLnS//Hv9A3sXnIiMi+3IQAAAABJRU5ErkJggg==" />
                     </defs>
                 </svg>
-
-
+                </a>
             </li>
         </ul>
     </nav>
@@ -81,28 +77,28 @@ async function copyInstall(e) {
         <div class="mt-[3%] flex flex-row flex-nowrap justify-center items-center align-middle
              monomaniac-one-regular text-[#421220] text-6xl sm:text-8xl">
             <span class="sm:w-44 sm:h-28 pl-3 " style="letter-spacing: 1.2rem;">PIX</span>
-            <img src="/logo.svg" alt="Vue logo" class="w-20  sm:w-28 sm:h-28" />
+            <img src="/logo.svg" alt="" class="w-20  sm:w-28 sm:h-28" />
             <span class=" sm:w-44 sm:h-28 pl-4" style="letter-spacing: .7rem;">CSS</span>
         </div>
 
         <div class="test  flex flex-col items-center w-full gap-11 relative">
             <div class="w-fit grid grid-cols-1 sm:grid-cols-2 sm:gap-x-14 gap-y-6">
 
-                <button style="filter: drop-shadow(0px 3px 0px #00000025);" @click="router.push('/docs/getting-started')"
+                <RouterLink style="filter: drop-shadow(0px 3px 0px #00000025);" to="/docs/button"
                     class="btn btn-[#FBEACE] hover:bg-[#efd9b4] btn-sm md:btn-md sm:w-48 sm:px-2 btn-bottom-orange-300 corner-x corner-bottom-[#f3bb62]  text-[#421220] font-bold md:text-xl [text-shadow:_0_2px_0_#FFC565]">
                     DOC HERE
                     <IconDocumentation class="h-5 w-5 sm:w-6 sm:h-6  " />
-                </button>
+                </RouterLink>
 
-                <button style="filter: drop-shadow(0px 3px 0px #00000025);" @click="router.push('/docs/getting-started')"
+                <RouterLink style="filter: drop-shadow(0px 3px 0px #00000025);" to="/docs/getting-started"
                     class="btn btn-[#E15F40] hover:bg-[#e96a4a] btn-sm md:btn-md sm:w-48 corner-x corner-bottom-[#b33213] font-bold md:text-xl [text-shadow:_0_2px_0_#b33213]">GET
-                    STARTED</button>
+                    STARTED</RouterLink>
 
-                <div ref="tooltipClipboard" tooltip-content="Copied to clipboard !" class="tooltip tooltip-white hide tooltip-top tooltip-cube-font col-span-2 mx-auto open">
+                <div ref="tooltipClipboard" data-tip="Copied to clipboard !" class="tooltip tooltip-white tooltip-hide tooltip-top tooltip-font-cube col-span-2 mx-auto tooltip-open">
                     <div style="filter: drop-shadow(0px 3px 0px #00000025);"
                     class="input input-sm sm:input-md corner-full bg-[#421220] corner-[#FBEACE] text-[#FBEACE] w-40 sm:w-48">
-                    <input type="text" value="npm i pixcss" disabled class="code-font cursor-text">
-                    <button class="pr-3 cursor-pointer" @click="copyInstall">
+                    <input type="text" value="npm i pixcss" readonly aria-label="Install command" class="code-font cursor-text">
+                    <button type="button" class="pr-3 cursor-pointer" aria-label="Copy the install command" @click="copyInstall">
                         <IconClipboard class="w-6 h-6" />
                     </button>
                     </div>
@@ -110,10 +106,10 @@ async function copyInstall(e) {
 
             </div>
 
-            <h2
+            <h1
                 class=" monomaniac-one-regular align-middle text-center text-3xl md:text-4xl lg:text-5xl text-white mb-2">
                 Pixelart component library for Tailwind CSS
-            </h2>
+            </h1>
         </div>
 
 

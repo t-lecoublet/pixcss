@@ -5,7 +5,7 @@ const names = ['primary', 'secondary', 'accent', 'neutral', 'info', 'success', '
 // One row per theme color, the same pieces on each row. The class names are
 // built here, so style.css lists them for Tailwind with @source inline().
 const row = (name) => `<div class="flex flex-wrap items-center gap-4">
-  <span class="w-24 cube-font">${name}</span>
+  <span class="w-24 font-cube">${name}</span>
   <button class="btn btn-sm btn-${name} corner-full">btn</button>
   <button class="btn btn-sm btn-outline btn-${name}">outline</button>
   <span class="notif notif-${name} notif-shadow">notif</span>
@@ -22,7 +22,7 @@ const matrixCode = `${row('primary')}
 <!-- same markup for ${names.slice(1).join(', ')} -->`;
 
 const themed = (theme) => `<div ${theme ? `data-theme="${theme}" ` : ''}class="flex flex-wrap items-center gap-3 w-full p-4 bg-surface text-surface-content corner-full corner-neutral">
-  <span class="w-20 cube-font">${theme || 'default'}</span>
+  <span class="w-20 font-cube">${theme || 'default'}</span>
   <button class="btn btn-sm btn-primary corner-full">primary</button>
   <button class="btn btn-sm btn-secondary corner-round">secondary</button>
   <button class="btn btn-sm btn-outline btn-accent">accent</button>
@@ -76,6 +76,8 @@ export default {
             ['alert-{name}', 'border of a message, tint and text derived'],
             ['progress-{name}', 'bar color, track derived'],
             ['kbd-{name}', 'key color, shades and text derived'],
+            ['card-{name}', 'border of a card'],
+            ['code-{name}', 'code window: title bar, pale background and dark frame derived'],
             ['tooltip-{name}', 'bubble color; also <code>tooltip-bg-</code>, <code>tooltip-text-</code>, <code>tooltip-border-{name}</code>'],
             ['corner-{name}', 'border color; also <code>corner-top-{name}</code> and the three other sides'],
           ],
@@ -83,11 +85,11 @@ export default {
         p(`The status colors are made for messages and gauges:`),
         ex(
           `<div class="alert alert-success corner-full w-full max-w-lg" role="status">
-  <span class="notif notif-shadow cube-font">ok</span>
+  <span class="notif notif-shadow font-cube">ok</span>
   <p>alert-success</p>
 </div>
 <div class="alert alert-fill alert-error corner-full w-full max-w-lg" role="alert">
-  <span class="notif cube-font">x</span>
+  <span class="notif font-cube">x</span>
   <p>alert-fill alert-error</p>
 </div>
 <progress class="progress progress-warning corner-full max-w-lg" value="60" max="100" aria-label="progress-warning"></progress>`,
@@ -167,13 +169,13 @@ export default {
 @custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));`),
         ex(
           `<div class="flex items-center gap-3 p-4 bg-surface text-surface-content corner-full corner-neutral">
-  <button class="btn btn-sm btn-primary night:btn-accent forest:cube-font corner-full">default</button>
+  <button class="btn btn-sm btn-primary night:btn-accent forest:font-cube corner-full">default</button>
 </div>
 <div data-theme="forest" class="flex items-center gap-3 p-4 bg-surface text-surface-content corner-full corner-neutral">
-  <button class="btn btn-sm btn-primary night:btn-accent forest:cube-font corner-full">forest: cube font</button>
+  <button class="btn btn-sm btn-primary night:btn-accent forest:font-cube corner-full">forest: cube font</button>
 </div>
 <div data-theme="night" class="flex items-center gap-3 p-4 bg-surface text-surface-content corner-full corner-neutral">
-  <button class="btn btn-sm btn-primary night:btn-accent forest:cube-font corner-full">night: accent</button>
+  <button class="btn btn-sm btn-primary night:btn-accent forest:font-cube corner-full">night: accent</button>
 </div>`,
         ),
         note(`The three buttons carry the same classes. Theme variants apply to colors, sizes and fonts; structure classes such as <code>corner-round</code> take no variant. See <a href="/docs/variants#tailwind-variants">Tailwind variants</a>.`),
@@ -240,6 +242,7 @@ export default {
   /* the library's global settings live here too */
   --pix-border-size: 3px;
   --pix-contrast-threshold: 0.72;
+  --pix-border-contrast: 1;
 
   /* default border of plain elements with a corner-* class */
   --pix-color-top: var(--color-neutral);

@@ -10,10 +10,10 @@
     --pix-background-color: #808080;
     --pix-gradient-light: #c9c9c9;
     --pix-gradient-dark: #535252;
-    --pix-color-top: rgb(52 16 31);
-    --pix-color-right: rgb(52 16 31);
-    --pix-color-bottom: rgb(52 16 31);
-    --pix-color-left: rgb(52 16 31);
+    --pix-color-top: #2e2e2e;
+    --pix-color-right: #2e2e2e;
+    --pix-color-bottom: #2e2e2e;
+    --pix-color-left: #2e2e2e;
     --pix-switch-color: #fff;
 
     position: relative;
@@ -58,19 +58,48 @@
       bottom: calc(100% - 20px);
       left: calc(100% - 20px);
       width: auto;
-      background: transparent;
-      border-radius: 50%;
-      border: solid 2px var(--pix-switch-color);
       opacity: 0.85;
+      /* a pixel ring, not a rounded border: four lines and four corner pixels
+         on a 2px grid */
+      --pix-switch-dot: linear-gradient(var(--pix-switch-color), var(--pix-switch-color));
+      background-color: transparent;
+      background-image:
+        var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot),
+        var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot), var(--pix-switch-dot);
+      background-repeat: no-repeat;
+      background-size:
+        8px 2px, 8px 2px, 2px 8px, 2px 8px,
+        2px 2px, 2px 2px, 2px 2px, 2px 2px;
+      background-position:
+        4px 0, 4px 14px, 0 4px, 14px 4px,
+        2px 2px, 12px 2px, 2px 12px, 12px 12px;
     }
 
     &:checked::before {
       bottom: 4px;
-      border: 0;
-      border-radius: 0;
       width: 2px;
       left: calc(50% - 1px);
+      background-image: none;
       background-color: var(--pix-switch-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
+      outline-offset: 2px;
+    }
+
+    /* the ring goes around what sticks out of the box */
+    &.corner-void:focus-visible {
+      outline-offset: calc(2px + var(--pix-border-size));
+    }
+
+    &.corner-round:focus-visible {
+      outline-offset: calc(2px + 2 * var(--pix-border-size));
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
     }
 
     &.corner-full {
@@ -137,7 +166,8 @@
     height: 18px;
     margin: 6px 3px;
     background: var(--pix-gradient-dark);
-    transition: all 0.3s;
+    /* the color only: "all" would also animate the focus ring */
+    transition: background-color 0.3s;
 
     &:checked {
       background: var(--pix-background-color);
@@ -185,6 +215,17 @@
       left: calc(100% - 20px);
     }
 
+    /* the knob sticks out of the track by 6px, the ring goes around it */
+    &:focus-visible {
+      outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
+      outline-offset: 8px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
     &.toggle-sm {
       height: 12px;
       margin: 9px;
@@ -203,6 +244,10 @@
       height: 24px;
       margin: 3px 0;
       width: 54px;
+
+      &:focus-visible {
+        outline-offset: 5px;
+      }
 
       &::before {
         height: 100%;

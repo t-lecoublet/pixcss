@@ -1,8 +1,35 @@
 @import "tailwindcss";
 @import "pixcss";
 
+/*
+ * The pixel fonts. The library does not ship them: a site declares the files
+ * it wants and names them in --font-cube* (see /docs/fonts). The files are in
+ * the fonts/ folder of the repository, mounted next to this app like library/.
+ */
+@font-face {
+  font-family: "Minecraft";
+  src: url("../fonts/IdreesInc-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Minecraft Bold";
+  src: url("../fonts/IdreesInc-Bold.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/IdreesInc-Mono.otf") format("opentype");
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Noto Sans", sans-serif;
+
+  --font-cube: "Minecraft", ui-monospace, monospace;
+  --font-cube-bold: "Minecraft Bold", ui-monospace, monospace;
+  --font-cube-mono: "Monocraft", ui-monospace, monospace;
 
   --global-color: oklch(26.659% 0.07527 5.853);
 

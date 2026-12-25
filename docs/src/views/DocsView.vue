@@ -1,13 +1,21 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import DocsNav from '@/components/docs/DocsNav.vue';
 import DocPage from '@/components/docs/DocPage.vue';
 import PixelIcon from '@/components/icons/PixelIcon.vue';
 import { findPage } from '@/content';
+import { repo } from '@/content/links';
+import { setHead, siteDescription } from '@/head';
 
 const route = useRoute();
 const page = computed(() => findPage(route.params.slug));
+
+// tab title and description follow the page
+watchEffect(() => {
+  const text = page.value?.lead?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  setHead(page.value ? `${page.value.title} - PIX CSS` : 'Page not found - PIX CSS', text || siteDescription);
+});
 
 // the mobile menu is the library's own sidebar: a checkbox, closed on navigation
 const menuOpen = ref(false);
@@ -21,6 +29,7 @@ const burger = ['##########', '..........', '..........', '##########', '.......
 
 <template>
   <div class="min-h-screen bg-[#fbeace] text-[#421220]">
+    <a href="#content" class="doc-skip font-cube">Skip to the content</a>
     <header class="sticky top-0 z-40 h-14 bg-[#34101F] monomaniac-one-regular">
       <div class="max-w-[1500px] h-full mx-auto px-4 lg:px-8 flex items-center gap-6">
         <label for="docs-menu" class="lg:hidden cursor-pointer text-[#fbe68f]" aria-label="Open the menu">
@@ -37,9 +46,9 @@ const burger = ['##########', '..........', '..........', '##########', '.......
           <RouterLink to="/docs/getting-started" class="hover:text-white">Docs</RouterLink>
           <RouterLink to="/docs/button" class="hover:text-white">Components</RouterLink>
           <RouterLink to="/docs/customization" class="hover:text-white">Customize</RouterLink>
-          <a href="https://github.com/t-lecoublet/PIXCSS" target="_blank" rel="noopener" class="hover:text-white">GitHub</a>
+          <a :href="repo" target="_blank" rel="noopener" class="hover:text-white">GitHub</a>
         </nav>
-        <span class="notif notif-[#E15F40] notif-shadow cube-font text-sm">Tailwind v4</span>
+        <span class="notif notif-[#E15F40] notif-shadow font-cube text-sm">Tailwind v4</span>
       </div>
     </header>
 
@@ -58,19 +67,19 @@ const burger = ['##########', '..........', '..........', '##########', '.......
         </div>
       </aside>
 
-      <main class="min-w-0 py-10">
+      <main id="content" tabindex="-1" class="min-w-0 py-10 outline-none">
         <DocPage v-if="page" :key="page.slug" :page="page" />
         <div v-else class="doc-prose">
           <h1 class="doc-title monomaniac-one-regular">Page not found</h1>
-          <p>There is no documentation page at this address. <RouterLink to="/docs/getting-started">Back to the docs</RouterLink>.</p>
+          <p>There is nothing at this address. <RouterLink to="/docs/getting-started">Back to the docs</RouterLink>, or to the <RouterLink to="/">home page</RouterLink>.</p>
         </div>
       </main>
     </div>
 
     <footer class="bg-[#34101F] text-[#fbeace]/70 text-sm">
       <div class="max-w-[1500px] mx-auto px-4 lg:px-8 py-6 flex flex-wrap justify-between gap-2">
-        <span class="cube-font">PIX CSS - pixel-art components for Tailwind CSS</span>
-        <span class="cube-font">CC BY-NC-SA</span>
+        <span class="font-cube">PIX CSS - pixel-art components for Tailwind CSS</span>
+        <span class="font-cube">CC BY-NC-SA</span>
       </div>
     </footer>
   </div>

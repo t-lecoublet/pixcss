@@ -29,7 +29,7 @@ export default {
       id: 'borders',
       title: 'Borders',
       items: [
-        p(`<code>corner-full</code> draws the frame inside the window, <code>corner-void</code> outside. The frame is dark brown by default and follows <code>corner-{color}</code>.`),
+        p(`<code>corner-full</code> draws the frame inside the window, <code>corner-void</code> outside. The frame is a dark shade of the window color by default and follows <code>corner-{color}</code>.`),
         ex(
           `<article class="code corner-full w-64"><pre><code>corner-full</code></pre></article>
 <article class="code corner-void w-64"><pre><code>corner-void</code></pre></article>
@@ -41,15 +41,22 @@ export default {
       id: 'colors',
       title: 'Colors',
       items: [
-        p(`Two variables color the window: <code>--header-color</code> for the title bar and <code>--accent-color</code> for the background and the dots.`),
+        p(`<code>code-{color}</code> colors the whole window from one color: the title bar takes it, the background and the dots a pale shade of it, the frame a dark one. Without it the window is gray.`),
         ex(
-          `<article class="code corner-full w-64 [--header-color:#2563eb] [--accent-color:#eff6ff] corner-[#1e3a8a]">
+          `<article class="code corner-full w-64"><pre><code>default</code></pre></article>
+<article class="code code-[#e15f40] corner-full w-64"><pre><code>code-[#e15f40]</code></pre></article>
+<article class="code code-sky-600 corner-full w-64"><pre><code>code-sky-600</code></pre></article>
+<article class="code code-primary corner-full w-64"><pre><code>code-primary</code></pre></article>`,
+        ),
+        p(`Three variables set each part on its own: <code>--pix-code-header</code> for the title bar, <code>--pix-code-accent</code> for the background and the dots, <code>--pix-code-frame</code> for the border (or <code>corner-{color}</code>).`),
+        ex(
+          `<article class="code corner-full w-64 [--pix-code-header:#2563eb] [--pix-code-accent:#eff6ff] corner-[#1e3a8a]">
   <pre><code>blue</code></pre>
 </article>
-<article class="code corner-full w-64 [--header-color:#3c8527] [--accent-color:#f0fdf4] corner-[#14532d]">
+<article class="code corner-full w-64 [--pix-code-header:#3c8527] [--pix-code-accent:#f0fdf4] corner-[#14532d]">
   <pre><code>green</code></pre>
 </article>
-<article class="code corner-full w-64 [--header-color:#fbe68f] [--accent-color:#34101f] corner-[#fbe68f] text-[#fbeace]">
+<article class="code corner-full w-64 [--pix-code-header:#fbe68f] [--pix-code-accent:#34101f] corner-[#fbe68f] text-[#fbeace]">
   <pre><code>dark</code></pre>
 </article>`,
         ),
@@ -63,7 +70,7 @@ export default {
         ex(
           `<article class="code corner-full w-full max-w-lg">
   <header>
-    <span class="mr-auto pl-3 cube-font">style.css</span>
+    <span class="mr-auto pl-3 font-cube">style.css</span>
     <button class="btn btn-xs btn-[#f8ebd6] corner-full">Copy</button>
   </header>
   <pre><code>@import "tailwindcss";
@@ -81,6 +88,7 @@ export default {
           ['Class', 'Role'],
           [
             ['code', 'base class, around a <code>pre</code>'],
+            ['code-{color}', 'color of the window: title bar, pale background, dark frame'],
             ['corner-full / corner-void', 'frame inside or outside'],
             ['corner-{color}', 'frame color, also the line under the title bar'],
           ],
@@ -88,8 +96,10 @@ export default {
         table(
           ['Variable', 'Default', 'Role'],
           [
-            ['--header-color', '#e15f40', 'title bar'],
-            ['--accent-color', '#f8ebd6', 'background, dots and header text'],
+            ['--pix-code-value', 'gray-600', 'color of the window, set by <code>code-{color}</code>'],
+            ['--pix-code-header', 'the window color', 'title bar'],
+            ['--pix-code-accent', '88% lighter', 'background, dots and header text'],
+            ['--pix-code-frame', '55% darker', 'frame, and the line under the title bar'],
           ],
         ),
       ],

@@ -122,12 +122,12 @@ export default {
   <input type="search" placeholder="Search a block" />
 </label>
 <label class="input corner-full corner-[#421220] w-80">
-  <span class="pl-3 cube-font text-[#a93015]">https://</span>
+  <span class="pl-3 font-cube text-[#a93015]">https://</span>
   <input type="text" placeholder="example.com" class="pl-1!" />
 </label>
 <label class="input corner-full corner-[#421220] w-80">
   <input type="text" value="64" />
-  <span class="pr-3 cube-font">blocks</span>
+  <span class="pr-3 font-cube">blocks</span>
 </label>`,
           { stage: 'flex-col' },
         ),
@@ -141,12 +141,24 @@ export default {
       id: 'states',
       title: 'States',
       items: [
-        p(`A focused field gets an outline in its top border color. Disabled and invalid styles are written with Tailwind variants.`),
+        p(`A focused field gets a ring in the dark shade of its border (<code>--pix-focus-color</code> to choose another color). A disabled field is faded and shows the "not allowed" cursor.`),
         ex(
           `<input type="text" placeholder="Click to focus" class="input corner-full corner-[#421220] w-64" />
-<input type="text" value="Disabled" disabled class="input corner-full w-64 disabled:opacity-50 disabled:cursor-not-allowed" />
-<input type="email" value="not an email" class="input corner-full w-64 invalid:corner-red-600 invalid:text-red-700" />
+<input type="text" value="Disabled" disabled class="input corner-full w-64" />
+<div class="input corner-full w-64">
+  <input type="text" value="Disabled, in a wrapper" disabled />
+</div>
 <input type="text" placeholder="Focus changes the border" class="input corner-full corner-[#aaa] focus:corner-blue-600 w-64" />`,
+          { stage: 'flex-col' },
+        ),
+        p(`An invalid field turns its four border lines red. Two things trigger it: <code>aria-invalid="true"</code>, which you set yourself after your own check, and the browser's validation (<code>required</code>, <code>type="email"</code>...), which only speaks once the visitor has typed in the field. The color is <code>--pix-input-invalid</code>: the <code>error</code> color of your theme when it has one, <code>red-600</code> otherwise.`),
+        ex(
+          `<input type="text" value="Too short" aria-invalid="true" class="input corner-full w-64" />
+<div class="input corner-full w-64">
+  <input type="text" value="In a wrapper" aria-invalid="true" />
+</div>
+<input type="email" required placeholder="Type something that is not an email" class="input corner-full w-64" />
+<input type="text" value="Your own color" aria-invalid="true" class="input corner-full w-64 [--pix-input-invalid:#b45309]" />`,
           { stage: 'flex-col' },
         ),
       ],
@@ -158,11 +170,11 @@ export default {
         ex(
           `<form class="flex flex-col gap-4 w-80 bg-white p-6 corner-void corner-[#421220]" onsubmit="return false">
   <label class="flex flex-col gap-1">
-    <span class="cube-font uppercase">Name</span>
+    <span class="font-cube uppercase">Name</span>
     <input type="text" class="input input-sm corner-full" />
   </label>
   <label class="flex flex-col gap-1">
-    <span class="cube-font uppercase">Password</span>
+    <span class="font-cube uppercase">Password</span>
     <input type="password" class="input input-sm corner-full" />
   </label>
   <button class="btn btn-sm btn-[#3c8527] corner-full">Log in</button>
@@ -181,6 +193,8 @@ export default {
             ['input-xs / input-sm / input-md / input-lg', 'height, padding and font size'],
             ['corner-full / corner-void / corner-x / corner-y', 'border style'],
             ['corner-{color}', 'border color, also per side'],
+            ['disabled', 'attribute: faded, "not allowed" cursor'],
+            ['aria-invalid="true"', 'attribute: border in the invalid color'],
           ],
         ),
         table(
@@ -193,6 +207,8 @@ export default {
             ['--pix-input-leading', '2', 'line height'],
             ['--pix-file-button', 'gray-600', 'button of a file field'],
             ['--pix-file-button-fg', 'white', 'text of that button'],
+            ['--pix-input-invalid', 'theme error color, or red-600', 'border of an invalid field'],
+            ['--pix-focus-color', 'dark border shade', 'color of the focus ring'],
           ],
         ),
       ],

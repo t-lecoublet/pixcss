@@ -44,7 +44,7 @@ export default {
 <kbd class="kbd kbd-sm corner-full">Ctrl</kbd>
 <kbd class="kbd kbd-md corner-full">Ctrl</kbd>
 <kbd class="kbd kbd-lg corner-full">Ctrl</kbd>
-<kbd class="kbd kbd-lg corner-full cube-font uppercase">Ctrl</kbd>`),
+<kbd class="kbd kbd-lg corner-full font-cube uppercase">Ctrl</kbd>`),
         table(
           ['Class', 'Height'],
           [
@@ -66,27 +66,27 @@ export default {
         p(`The movement keys:`),
         ex(
           `<div class="flex flex-col items-center gap-1">
-  <kbd class="kbd corner-full cube-font text-lg">W</kbd>
+  <kbd class="kbd corner-full font-cube text-lg">W</kbd>
   <div class="flex gap-1">
-    <kbd class="kbd corner-full cube-font text-lg">A</kbd>
-    <kbd class="kbd corner-full cube-font text-lg">S</kbd>
-    <kbd class="kbd corner-full cube-font text-lg">D</kbd>
+    <kbd class="kbd corner-full font-cube text-lg">A</kbd>
+    <kbd class="kbd corner-full font-cube text-lg">S</kbd>
+    <kbd class="kbd corner-full font-cube text-lg">D</kbd>
   </div>
 </div>`,
         ),
         p(`A list of controls:`),
         ex(
           `<dl class="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-2 bg-white corner-void corner-[#421220] p-5">
-  <dt><kbd class="kbd kbd-sm corner-full cube-font">Space</kbd></dt>
+  <dt><kbd class="kbd kbd-sm corner-full font-cube">Space</kbd></dt>
   <dd>Jump</dd>
-  <dt><kbd class="kbd kbd-sm corner-full cube-font">E</kbd></dt>
+  <dt><kbd class="kbd kbd-sm corner-full font-cube">E</kbd></dt>
   <dd>Open the inventory</dd>
   <dt class="flex items-center gap-1">
-    <kbd class="kbd kbd-sm corner-full cube-font">Shift</kbd> +
-    <kbd class="kbd kbd-sm corner-full cube-font">W</kbd>
+    <kbd class="kbd kbd-sm corner-full font-cube">Shift</kbd> +
+    <kbd class="kbd kbd-sm corner-full font-cube">W</kbd>
   </dt>
   <dd>Run</dd>
-  <dt><kbd class="kbd kbd-sm kbd-red-500 corner-full cube-font">Esc</kbd></dt>
+  <dt><kbd class="kbd kbd-sm kbd-red-500 corner-full font-cube">Esc</kbd></dt>
   <dd>Pause</dd>
 </dl>`,
         ),
@@ -112,6 +112,7 @@ export default {
           [
             ['--pix-kbd-value', 'gray-200', 'key color, set by <code>kbd-{color}</code>'],
             ['--pix-kbd-fg', 'black or white', 'text color'],
+            ['--pix-border-contrast', '1', 'strength of the border relief, see <a href="/docs/customization#border-contrast">Border relief</a>'],
             ['--pix-base-height', '2.5rem', 'height, and the smallest width; set by the size classes'],
             ['--pix-kbd-font-size', 'text-base', 'font size, set by the size classes'],
           ],

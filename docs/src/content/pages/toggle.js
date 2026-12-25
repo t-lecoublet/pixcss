@@ -71,15 +71,15 @@ export default {
           `<div class="flex flex-col gap-4">
   <label class="flex items-center gap-3 cursor-pointer">
     <input type="checkbox" checked class="toggle-classic corner-full toggle-[#3c8527]" />
-    <span class="cube-font uppercase">Music</span>
+    <span class="font-cube uppercase">Music</span>
   </label>
   <label class="flex items-center gap-3 cursor-pointer">
     <input type="checkbox" class="toggle-classic corner-full toggle-[#3c8527]" />
-    <span class="cube-font uppercase">Hard mode</span>
+    <span class="font-cube uppercase">Hard mode</span>
   </label>
   <label class="flex items-center gap-3 cursor-pointer">
     <input type="checkbox" checked class="toggle-switch toggle-horizontal corner-full toggle-[#D95C40]" />
-    <span class="cube-font uppercase">Power</span>
+    <span class="font-cube uppercase">Power</span>
   </label>
 </div>`,
         ),
@@ -89,10 +89,14 @@ export default {
       id: 'states',
       title: 'States',
       items: [
-        p(`The checked state is the native one: set the <code>checked</code> attribute, or read <code>:checked</code> in CSS. Disabled is styled with a Tailwind variant.`),
-        ex(`<input type="checkbox" disabled class="toggle-classic corner-full disabled:opacity-40 disabled:cursor-not-allowed" />
-<input type="checkbox" checked disabled class="toggle-classic corner-full toggle-blue-600 disabled:opacity-40 disabled:cursor-not-allowed" />
-<input type="checkbox" checked disabled class="toggle-switch corner-full disabled:opacity-40 disabled:cursor-not-allowed" />`),
+        p(`The checked state is the native one: set the <code>checked</code> attribute, or read <code>:checked</code> in CSS. A disabled toggle is faded and shows the "not allowed" cursor.`),
+        ex(`<input type="checkbox" disabled class="toggle-classic corner-full" />
+<input type="checkbox" checked disabled class="toggle-classic corner-full toggle-blue-600" />
+<input type="checkbox" checked disabled class="toggle-switch corner-full" />`),
+        p(`Reached with the Tab key, a toggle gets a focus ring; the Space key flips it. <code>--pix-focus-color</code> changes the color of the ring.`),
+        ex(`<input type="checkbox" class="toggle-classic corner-full" aria-label="Sound" />
+<input type="checkbox" class="toggle-switch corner-full" aria-label="Music" />
+<input type="checkbox" class="toggle-switch toggle-horizontal corner-full [--pix-focus-color:#e15f40]" aria-label="Vibration" />`),
         p(`Because it is a checkbox, a toggle can drive its neighbours with <code>peer-checked:</code>, without a line of script.`),
         ex(
           `<label class="flex items-center gap-4 cursor-pointer">
@@ -128,6 +132,7 @@ export default {
             ['--pix-gradient-dark', '#535252 / #2e2e2e', 'shadow, and the off track of a classic toggle'],
             ['--pix-switch-color', '#fff', 'O and I marks of a rocker switch'],
             ['--pix-inside-shadow-box', '#fff', 'edge of the knob of a classic toggle'],
+            ['--pix-focus-color', 'dark border shade', 'color of the focus ring'],
           ],
         ),
       ],

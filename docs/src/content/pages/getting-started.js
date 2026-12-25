@@ -1,4 +1,4 @@
-import { p, ex, code, note, list } from '../helpers';
+import { p, ex, code, note, list, table } from '../helpers';
 
 export default {
   slug: 'getting-started',
@@ -16,7 +16,7 @@ export default {
         p(`Import it in your main stylesheet, right after Tailwind:`),
         code(`@import "tailwindcss";
 @import "pixcss";`),
-        p(`That is the whole setup. The three pixel fonts ship with the package and are declared by the import, so there is no font file to copy.`),
+        p(`That is the whole setup. The pixel fonts of these pages are optional and not in the package: <a href="/docs/fonts">Fonts</a> explains how to add them.`),
       ],
     },
     {
@@ -53,13 +53,45 @@ export default {
       ],
     },
     {
+      id: 'partial',
+      title: 'Importing less, or with a prefix',
+      items: [
+        p(`The image frames and the font classes cost nothing until you use them. The other components are always in your CSS, about 40 KB before compression. To take only some of them, import their files one by one, after the two that every component relies on:`),
+        code(`@import "tailwindcss";
+@import "pixcss/components/theme";
+@import "pixcss/components/corner";
+@import "pixcss/components/button";
+@import "pixcss/components/input";`),
+        p(`The file names are those of the components: <code>button</code>, <code>input</code>, <code>checkbox</code>, <code>radio</code>, <code>toggle</code>, <code>card</code>, <code>notif</code>, <code>alert</code>, <code>progress</code>, <code>kbd</code>, <code>tooltip</code>, <code>code</code>, <code>details</code>, <code>sidebar</code>, <code>frame</code> and <code>fonts</code>.`),
+        note(`With a Tailwind prefix (<code>@import "tailwindcss" prefix(tw)</code>), the base classes keep their name and the utilities take the prefix like Tailwind's own: <code>class="btn tw:btn-red-500 corner-full"</code>.`),
+      ],
+    },
+    {
       id: 'from-v3',
       title: 'Coming from the Tailwind 3 plugin',
       items: [
-        p(`The JavaScript plugin is gone. Remove it from the <code>plugins</code> array of <code>tailwind.config.js</code> and import the stylesheet as shown above. Class names are unchanged.`),
+        p(`The JavaScript plugin is gone. Remove it from the <code>plugins</code> array of <code>tailwind.config.js</code> and import the stylesheet as shown above.`),
         list([
           `Sizes (<code>btn-sm</code>, <code>input-lg</code>) are now real utilities, so <code>md:btn-lg</code> works.`,
           `The important modifier moved to the end in Tailwind 4: <code>!flex</code> becomes <code>flex!</code>.`,
+          `The fonts are no longer shipped: see <a href="/docs/fonts">Fonts</a>.`,
+        ]),
+        p(`A few names changed, so that the library no longer touches anything that does not carry one of its classes:`),
+        table(
+          ['Before', 'Now'],
+          [
+            ['<details>', '<code>&lt;details class="details"&gt;</code>: the class is needed'],
+            ['content / title / tag', '<code>card-content</code> / <code>card-title</code> / <code>card-tag</code>, inside a card'],
+            ['open / hide', '<code>tooltip-open</code> / <code>tooltip-hide</code>, on a tooltip'],
+            ['static', '<code>sidebar-static</code>, on a sidebar'],
+            ['tooltip-content="..."', '<code>data-tip="..."</code> (the old attribute is still read)'],
+            ['cube-font / -bold / -mono', '<code>font-cube</code> / <code>-bold</code> / <code>-mono</code> (the old names still work)'],
+            ['--header-color / --accent-color', '<code>--pix-code-header</code> / <code>--pix-code-accent</code>, on a code window'],
+          ],
+        ),
+        list([
+          `A code window is gray by default: <code>code-[#e15f40]</code> gives the former orange one.`,
+          `Buttons, fields and toggles now have their own disabled and keyboard-focus styles.`,
         ]),
       ],
     },

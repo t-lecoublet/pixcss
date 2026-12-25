@@ -1,16 +1,26 @@
 /*
  * .card                      plain framed block
- * .card.card-image           image on top, .content below
- * .card.card-expo            background image, .content slides up on hover/focus
- *   children: .content, .title, .tag, p
+ * .card.card-image           image on top, .card-content below
+ * .card.card-expo            background image, .card-content slides up on hover/focus
+ *   children: .card-content, .card-title, .card-tag, p
+ * Color: card-{color} colors the frame (corner-{color} works too);
+ *        the background is --pix-background-color, or any bg-* class.
  */
 @layer components {
   .card {
-    border: solid var(--pix-border-size) gray;
-    background-color: white;
+    --pix-card-value: gray;
+    --pix-background-color: white;
+    --pix-color-top: var(--pix-card-value);
+    --pix-color-right: var(--pix-card-value);
+    --pix-color-bottom: var(--pix-card-value);
+    --pix-color-left: var(--pix-card-value);
 
-    .tag {
-      @apply uppercase;
+    border: var(--pix-border-size) solid;
+    border-color: var(--pix-color-top) var(--pix-color-right) var(--pix-color-bottom) var(--pix-color-left);
+    background-color: var(--pix-background-color);
+
+    .card-tag {
+      text-transform: uppercase;
       font-weight: 500;
       font-size: 16px;
     }
@@ -21,7 +31,7 @@
       grid-template-rows: min-content;
       gap: 0;
 
-      .content {
+      .card-content {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -30,32 +40,35 @@
         gap: 1rem;
       }
 
-      .tag {
+      .card-tag {
         text-align: center;
       }
     }
 
     &.card-expo {
-      @apply flex flex-col justify-between pt-2 gap-2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
       max-width: 100%;
       background-position: center;
       background-size: cover;
 
-      * {
-        transition: all ease-in-out 0.35s;
-      }
-
-      .content {
+      .card-content {
         position: relative;
         background-color: rgb(0 0 0 / 0.65);
         display: grid;
         place-items: center;
         padding-top: 16px;
         height: 25%;
+        transition:
+          height ease-in-out 0.35s,
+          padding ease-in-out 0.35s,
+          background-color ease-in-out 0.35s;
 
-        .title {
-          @apply uppercase;
-          font-family: var(--font-pix);
+        .card-title {
+          text-transform: uppercase;
           font-weight: 700;
           font-size: 18px;
           line-height: 24px;
@@ -65,7 +78,7 @@
           text-align: center;
         }
 
-        .tag {
+        .card-tag {
           padding: 0.25rem 1rem;
           position: absolute;
           top: -20px;
@@ -86,20 +99,32 @@
           max-height: 100%;
           overflow: hidden;
           padding: 0 0.25rem;
+          transition: opacity ease-in-out 0.35s;
         }
       }
 
-      &:hover .content,
-      &:focus-within .content {
+      &:hover .card-content,
+      &:focus-within .card-content {
         height: 75%;
         background-color: rgb(0 0 0 / 0.75);
         padding: 16px 0;
       }
 
-      &:hover .content p,
-      &:focus-within .content p {
+      &:hover .card-content p,
+      &:focus-within .card-content p {
         opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card-content,
+        .card-content p {
+          transition: none;
+        }
       }
     }
   }
+}
+
+@utility card-* {
+  --pix-card-value: --value(--color, [color]);
 }

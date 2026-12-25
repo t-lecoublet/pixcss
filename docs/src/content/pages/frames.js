@@ -11,6 +11,7 @@ export default {
       title: 'The four frames',
       items: [
         p(`Use <code>border-custom</code> with one of the frame classes. The frame is drawn over the edges of the element, so give the content some padding.`),
+        p(`The images are embedded in the stylesheet and some are heavy (the blue frame is 79 KB). Only the frames you use end up in your CSS.`),
         ex(
           `<div class="border-custom border-custom-golden w-40 h-32 grid place-items-center">golden</div>
 <div class="border-custom border-custom-wood w-40 h-32 grid place-items-center">wood</div>
@@ -57,8 +58,8 @@ export default {
         p(`A frame around real content. The outset of the frame is not part of the layout: leave a margin around the element.`),
         ex(
           `<section class="border-custom border-custom-wood before:border-image-width-[40px] bg-[#f4e3c1] w-80 p-8 text-center">
-  <h3 class="cube-font-bold text-2xl mb-2">Quest complete</h3>
-  <p class="cube-font mb-4">You found the lost pickaxe.</p>
+  <h3 class="font-cube-bold text-2xl mb-2">Quest complete</h3>
+  <p class="font-cube mb-4">You found the lost pickaxe.</p>
   <button class="btn btn-sm btn-[#3c8527] corner-full">Claim</button>
 </section>`,
           { stage: 'p-14' },

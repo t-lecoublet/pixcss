@@ -84,12 +84,12 @@ export default {
         ex(
           `<div class="grid sm:grid-cols-2 gap-6 w-full max-w-2xl">
   <label class="flex flex-col gap-1">
-    <span class="cube-font uppercase">World name</span>
+    <span class="font-cube uppercase">World name</span>
     <input type="text" value="New world" class="input input-sm corner-full corner-[#421220]" />
     <span class="text-sm opacity-70">Shown in the list of saves.</span>
   </label>
   <label class="flex flex-col gap-1">
-    <span class="cube-font uppercase">Seed</span>
+    <span class="font-cube uppercase">Seed</span>
     <input type="text" value="abc" class="input input-sm corner-full corner-red-600 text-red-700" />
     <span class="text-sm text-red-700">A seed is a number.</span>
   </label>
@@ -108,7 +108,7 @@ export default {
         p(`Everything together: toggles, a select, a segmented choice, radios, a checkbox and buttons in a framed panel.`),
         ex(
           `<form class="w-full max-w-md bg-white corner-void corner-[#421220] p-6 flex flex-col gap-5" onsubmit="return false">
-  <h3 class="cube-font-bold text-2xl">Settings</h3>
+  <h3 class="font-cube-bold text-2xl">Settings</h3>
   <label class="flex items-center justify-between cursor-pointer">
     Music
     <input type="checkbox" checked class="toggle-classic toggle-[#3c8527] corner-full" />
@@ -178,7 +178,7 @@ export default {
     <input type="radio" name="named" class="sr-only" /> Squad
   </label>
 </div>`),
-        note(`<code>@apply</code> only takes utilities: colors, sizes and fonts of the library can go in it (<code>btn-sm</code>, <code>corner-[#421220]</code>, <code>cube-font</code>), with their variants. Structure classes such as <code>btn</code>, <code>input</code> or <code>corner-full</code> stay in the markup.`),
+        note(`<code>@apply</code> only takes utilities: colors, sizes and fonts of the library can go in it (<code>btn-sm</code>, <code>corner-[#421220]</code>, <code>font-cube</code>), with their variants. Structure classes such as <code>btn</code>, <code>input</code> or <code>corner-full</code> stay in the markup.`),
       ],
     },
   ],

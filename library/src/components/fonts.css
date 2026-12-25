@@ -1,31 +1,17 @@
-/* Pixel fonts shipped with the library. The url() paths are relative to this
-   file; Tailwind / Vite rebase them when the consumer imports the library. */
-@font-face {
-  font-family: "IdreesInc-Regular";
-  src: url("../fonts/IdreesInc-Regular.otf") format("opentype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IdreesInc-Bold";
-  src: url("../fonts/IdreesInc-Bold.otf") format("opentype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IdreesInc-Mono";
-  src: url("../fonts/IdreesInc-Mono.otf") format("opentype");
-  font-display: swap;
-}
-
+/*
+ * The font utilities are font-cube, font-cube-bold and font-cube-mono: Tailwind
+ * generates them from the --font-cube* theme variables (see theme.css).
+ * The three classes below are their former names, kept so older markup still
+ * works.
+ */
 @utility cube-font {
-  font-family: "IdreesInc-Regular";
+  font-family: --theme(--font-cube);
 }
 
 @utility cube-font-bold {
-  font-family: "IdreesInc-Bold";
+  font-family: --theme(--font-cube-bold);
 }
 
 @utility cube-font-mono {
-  font-family: "IdreesInc-Mono";
+  font-family: --theme(--font-cube-mono);
 }

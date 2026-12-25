@@ -41,8 +41,8 @@ export default {
 <span class="notif notif-[#E15F40]">default</span>
 <span class="notif notif-[#E15F40] text-xl">text-xl</span>
 <span class="notif notif-[#E15F40] normal-case">Normal case</span>
-<span class="notif notif-[#E15F40] cube-font">cube-font</span>
-<span class="notif notif-[#E15F40] cube-font-bold">cube-font-bold</span>`),
+<span class="notif notif-[#E15F40] font-cube">font-cube</span>
+<span class="notif notif-[#E15F40] font-cube-bold">font-cube-bold</span>`),
       ],
     },
     {
@@ -57,7 +57,7 @@ export default {
 </div>
 <div class="relative">
   <button class="btn btn-[#3c8527] corner-round">Quests</button>
-  <span class="notif notif-yellow-300 notif-shadow text-xs cube-font absolute -top-3 -right-3">new</span>
+  <span class="notif notif-yellow-300 notif-shadow text-xs font-cube absolute -top-3 -right-3">new</span>
 </div>`,
           { stage: 'gap-10' },
         ),
@@ -68,9 +68,9 @@ export default {
   <span class="notif notif-[#3c8527] notif-shadow text-sm">online</span>
 </h3>
 <div class="flex gap-2">
-  <span class="notif notif-sky-600 text-sm cube-font">pvp</span>
-  <span class="notif notif-amber-400 text-sm cube-font">economy</span>
-  <span class="notif notif-fuchsia-600 text-sm cube-font">modded</span>
+  <span class="notif notif-sky-600 text-sm font-cube">pvp</span>
+  <span class="notif notif-amber-400 text-sm font-cube">economy</span>
+  <span class="notif notif-fuchsia-600 text-sm font-cube">modded</span>
 </div>`,
           { stage: 'flex-col' },
         ),

@@ -1,44 +1,63 @@
+/*
+ * <div class="code corner-full"><pre>...</pre></div>
+ * A window with a title bar. One color, code-{color}, gives the bar
+ * (--pix-code-header), the pale background and the dots (--pix-code-accent)
+ * and the dark frame (--pix-color-*). Each can also be set on its own.
+ * A <header> before the <pre> replaces the default bar and its dots.
+ */
 @layer components {
   .code {
-    --header-color: #e15f40;
-    --accent-color: #f8ebd6;
-    --pix-color-top: #5d1604;
-    --pix-color-bottom: #5d1604;
-    --pix-color-left: #5d1604;
-    --pix-color-right: #5d1604;
+    --pix-code-value: --theme(--color-gray-600);
+    --pix-code-header: var(--pix-code-value);
+    --pix-code-accent: color-mix(in oklch, var(--pix-code-value), white 88%);
+    --pix-code-frame: color-mix(in oklch, var(--pix-code-value), black 55%);
+    --pix-color-top: var(--pix-code-frame);
+    --pix-color-bottom: var(--pix-code-frame);
+    --pix-color-left: var(--pix-code-frame);
+    --pix-color-right: var(--pix-code-frame);
 
-    background-color: var(--accent-color);
+    background-color: var(--pix-code-accent);
     position: relative;
     min-height: 100px;
     padding: var(--pix-border-size);
 
     pre::before,
     header {
-      color: var(--accent-color);
+      color: var(--pix-code-accent);
       content: "";
       width: 100%;
       height: 35px;
       border-bottom: var(--pix-border-size) solid var(--pix-color-bottom);
-      background-color: var(--header-color);
+      background-color: var(--pix-code-header);
       margin-bottom: 15px;
       display: flex;
       justify-content: end;
       align-items: center;
     }
 
-    /* the three dots of the default header */
+    /* the three dots of the default header: pixel dots (a 15px square with its
+       four corner pixels cut), each drawn as two crossed bars */
     pre::after {
+      --pix-code-dot: linear-gradient(var(--pix-code-accent), var(--pix-code-accent));
       content: "";
       position: absolute;
       top: 10px;
       right: 10px;
       height: 15px;
-      width: 15px;
-      border-radius: 100%;
-      background-color: var(--accent-color);
-      box-shadow:
-        -25px 0 var(--accent-color),
-        -50px 0 var(--accent-color);
+      width: 65px;
+      background-image:
+        var(--pix-code-dot), var(--pix-code-dot),
+        var(--pix-code-dot), var(--pix-code-dot),
+        var(--pix-code-dot), var(--pix-code-dot);
+      background-repeat: no-repeat;
+      background-size:
+        15px 9px, 9px 15px,
+        15px 9px, 9px 15px,
+        15px 9px, 9px 15px;
+      background-position:
+        0 3px, 3px 0,
+        25px 3px, 28px 0,
+        50px 3px, 53px 0;
     }
 
     pre::before {
@@ -82,4 +101,8 @@
       }
     }
   }
+}
+
+@utility code-* {
+  --pix-code-value: --value(--color, [color]);
 }

@@ -13,10 +13,10 @@ export default {
         p(`A bar with a brand on the left and buttons on the right. The buttons share the color of the bar and only change on hover.`),
         ex(
           `<nav class="flex items-center gap-1 w-full bg-[#421220] text-[#fbeace] p-2 corner-void corner-[#E15F40]">
-  <span class="cube-font-bold text-xl px-3 mr-auto">PIX</span>
+  <span class="font-cube-bold text-xl px-3 mr-auto">PIX</span>
   <a href="#" class="btn btn-sm btn-[#421220] hover:btn-[#E15F40]">Home</a>
   <a href="#" class="btn btn-sm btn-[#421220] hover:btn-[#E15F40]">Worlds</a>
-  <a href="#" class="btn btn-sm btn-[#421220] hover:btn-[#E15F40]">Shop <span class="notif notif-yellow-300 text-xs cube-font">new</span></a>
+  <a href="#" class="btn btn-sm btn-[#421220] hover:btn-[#E15F40]">Shop <span class="notif notif-yellow-300 text-xs font-cube">new</span></a>
   <a href="#" class="btn btn-sm btn-[#E15F40] corner-full">Play</a>
 </nav>`,
         ),
@@ -71,7 +71,7 @@ export default {
       title: 'Breadcrumb',
       items: [
         ex(
-          `<nav class="flex items-center gap-2 cube-font text-lg" aria-label="Breadcrumb">
+          `<nav class="flex items-center gap-2 font-cube text-lg" aria-label="Breadcrumb">
   <a href="#" class="underline">Worlds</a>
   <span aria-hidden="true">&gt;</span>
   <a href="#" class="underline">Overworld</a>
@@ -88,10 +88,10 @@ export default {
         p(`A title screen is a column of buttons with the same width.`),
         ex(
           `<nav class="flex flex-col gap-3 w-64">
-  <a href="#" class="btn btn-[#3c8527] corner-round cube-font text-xl">Continue</a>
-  <a href="#" class="btn btn-stone-500 corner-round cube-font text-xl">New game</a>
-  <a href="#" class="btn btn-stone-500 corner-round cube-font text-xl">Options</a>
-  <a href="#" class="btn btn-outline btn-red-600 cube-font text-xl">Quit</a>
+  <a href="#" class="btn btn-[#3c8527] corner-round font-cube text-xl">Continue</a>
+  <a href="#" class="btn btn-stone-500 corner-round font-cube text-xl">New game</a>
+  <a href="#" class="btn btn-stone-500 corner-round font-cube text-xl">Options</a>
+  <a href="#" class="btn btn-outline btn-red-600 font-cube text-xl">Quit</a>
 </nav>`,
         ),
         p(`A side menu with a marker on the current entry.`),

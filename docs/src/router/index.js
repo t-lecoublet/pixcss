@@ -18,6 +18,12 @@ const router = createRouter({
       name: 'docs',
       component: () => import('../views/DocsView.vue'),
     },
+    {
+      // anything else: the "Page not found" of the documentation
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/DocsView.vue'),
+    },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;

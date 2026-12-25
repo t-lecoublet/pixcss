@@ -14,10 +14,10 @@
                     
                     <figure class="w-72 h-40">
                         <img class="w-full h-full object-cover border-[3px] border-gray-500" src="/imagePlaceholder.svg" alt="image" />
-                        <span class="tag cube-font">Card tag</span>
+                        <span class="card-tag font-cube">Card tag</span>
                     </figure>
                     <span class="text">
-                        <h3 class="title">Card Title</h3>
+                        <h3 class="card-title">Card Title</h3>
                         <a :href="`#element` + (index + 1)">next</a>
                     </span>
                 </div>
@@ -204,7 +204,7 @@ const updateIndex = (index) => {
     position: relative;
 
 }
-.slide figure .tag {
+.slide figure .card-tag {
     position: absolute;
     background-color: white;
     bottom: 0;

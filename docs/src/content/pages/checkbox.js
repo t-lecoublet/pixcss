@@ -75,7 +75,7 @@ export default {
   </label>
   <label class="flex items-center gap-3 cursor-pointer">
     <input type="checkbox" checked class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" />
-    <span class="cube-font uppercase">Hard mode</span>
+    <span class="font-cube uppercase">Hard mode</span>
   </label>
 </div>`,
         ),
@@ -120,7 +120,7 @@ export default {
           `<div id="loot" class="flex flex-col gap-3">
   <label class="flex items-center gap-3 cursor-pointer">
     <input type="checkbox" id="loot-all" class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" />
-    <span class="cube-font uppercase">Take everything</span>
+    <span class="font-cube uppercase">Take everything</span>
   </label>
   <label class="flex items-center gap-3 cursor-pointer ml-8">
     <input type="checkbox" checked data-loot class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" />

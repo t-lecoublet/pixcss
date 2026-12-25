@@ -73,7 +73,7 @@ export default {
 <span class="notif notif-primary notif-shadow">primary</span>
 <span class="notif notif-secondary notif-shadow">secondary</span>
 <input type="checkbox" checked class="toggle-classic toggle-primary corner-full" />
-<div class="tooltip tooltip-secondary open" tooltip-content="secondary">
+<div class="tooltip tooltip-secondary tooltip-open" data-tip="secondary">
   <div class="corner-full corner-primary bg-white px-4 py-2">corner-primary</div>
 </div>`,
           { stage: 'pt-14' },
@@ -115,6 +115,48 @@ export default {
         ex(`<button class="btn btn-yellow-300 corner-full">automatic</button>
 <button class="btn btn-yellow-300 corner-full text-red-700">text-red-700</button>
 <button class="btn btn-secondary corner-full">-content color</button>`),
+      ],
+    },
+    {
+      id: 'border-contrast',
+      title: 'Border relief',
+      items: [
+        p(`A button or a key cap draws its border in four shades of its own color: lighter on the top and right, darker on the bottom and left. <code>--pix-border-contrast</code> sets how far those shades move away from the color. It is a multiplier: <code>1</code> by default, <code>0</code> for a border of the same color as the fill, more than <code>1</code> for a stronger relief.`),
+        ex(
+          `<div class="flex flex-wrap items-center gap-3" style="--pix-border-contrast: 0">
+  <span class="w-12">0</span>
+  <button class="btn btn-red-500 corner-full">full</button>
+  <button class="btn btn-emerald-600 corner-void">void</button>
+  <button class="btn btn-blue-600 corner-round">round</button>
+  <kbd class="kbd corner-full">Esc</kbd>
+</div>
+<div class="flex flex-wrap items-center gap-3" style="--pix-border-contrast: 0.5">
+  <span class="w-12">0.5</span>
+  <button class="btn btn-red-500 corner-full">full</button>
+  <button class="btn btn-emerald-600 corner-void">void</button>
+  <button class="btn btn-blue-600 corner-round">round</button>
+  <kbd class="kbd corner-full">Esc</kbd>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+  <span class="w-12">1</span>
+  <button class="btn btn-red-500 corner-full">full</button>
+  <button class="btn btn-emerald-600 corner-void">void</button>
+  <button class="btn btn-blue-600 corner-round">round</button>
+  <kbd class="kbd corner-full">Esc</kbd>
+</div>
+<div class="flex flex-wrap items-center gap-3" style="--pix-border-contrast: 1.25">
+  <span class="w-12">1.25</span>
+  <button class="btn btn-red-500 corner-full">full</button>
+  <button class="btn btn-emerald-600 corner-void">void</button>
+  <button class="btn btn-blue-600 corner-round">round</button>
+  <kbd class="kbd corner-full">Esc</kbd>
+</div>`,
+          { stage: 'flex-col items-start! gap-4' },
+        ),
+        p(`Like the other variables it can be set for the whole site, for a container or for one element. To choose the four shades yourself, use the <code>corner-{color}</code> classes or the <code>--pix-color-*</code> variables.`),
+        code(`@theme {
+  --pix-border-contrast: 0.6;
+}`, 'css'),
       ],
     },
     {
@@ -179,12 +221,16 @@ export default {
           [
             ['--pix-border-size', '3px', 'size of one pixel: borders, rounded corners, tooltip arrow'],
             ['--pix-contrast-threshold', '0.72', 'lightness above which the automatic text turns black'],
+            ['--pix-border-contrast', '1', 'strength of the border relief of buttons and key caps: 0 is flat, above 1 is stronger'],
             ['--pix-color-top', 'set by components', 'color of the top border line'],
             ['--pix-color-right', 'set by components', 'color of the right border line'],
             ['--pix-color-bottom', 'set by components', 'color of the bottom border line'],
             ['--pix-color-left', 'set by components', 'color of the left border line'],
             ['--pix-background-color', 'set by components', 'fill of the element, used by <code>corner-round</code>'],
-            ['--font-pix', '"Noto Sans"', 'font of card titles'],
+            ['--pix-focus-color', 'the color of the component', 'keyboard focus ring of buttons, fields, checkboxes, radios and toggles'],
+            ['--font-cube', 'system monospace', 'pixel font of <code>font-cube</code>: name yours here, see <a href="/docs/fonts">Fonts</a>'],
+            ['--font-cube-bold', 'system monospace', 'pixel font of <code>font-cube-bold</code>'],
+            ['--font-cube-mono', 'system monospace', 'pixel font of <code>font-cube-mono</code>'],
           ],
         ),
         p(`Buttons and inputs:`),
@@ -194,13 +240,14 @@ export default {
             ['--pix-btn-value', 'gray-600', 'button color, set by <code>btn-{color}</code>'],
             ['--pix-btn-fg', 'automatic', 'button text color'],
             ['--pix-btn-font-size', '1rem', 'button font size, set by the size classes'],
-            ['--pix-btn-transition-duration', '0.2s', 'duration of the hover and press transitions'],
+            ['--pix-btn-transition-duration', '0.2s', 'duration of the hover transition'],
             ['--pix-base-height', '3rem', 'height of buttons, inputs and key caps, set by the size classes'],
             ['--pix-input-padding', '1rem', 'horizontal padding of a field'],
             ['--pix-input-font-size', '1rem', 'font size of a field'],
             ['--pix-input-leading', '2', 'line height of a field'],
             ['--pix-file-button', 'gray-600', 'color of the button of a file field'],
             ['--pix-file-button-fg', 'white', 'text color of that button'],
+            ['--pix-input-invalid', 'theme error color, or red-600', 'border of an invalid field'],
           ],
         ),
         p(`The other components:`),
@@ -225,8 +272,15 @@ export default {
             ['--pix-tlp-fg', 'automatic', 'tooltip text color, set by <code>tooltip-text-{color}</code>'],
             ['--pix-tlp-border', 'black', 'tooltip outline, set by <code>tooltip-border-{color}</code>'],
             ['--pix-tlp-z-index', '9999', 'stacking order of the bubble'],
-            ['--header-color', '#e15f40', 'title bar of a <code>code</code> window'],
-            ['--accent-color', '#f8ebd6', 'background of a <code>code</code> window'],
+            ['--pix-tlp-max-width', '30rem', 'width from which the text of a tooltip wraps'],
+            ['--pix-card-value', 'gray', 'border of a card, set by <code>card-{color}</code>'],
+            ['--pix-code-value', 'gray-600', 'color of a <code>code</code> window, set by <code>code-{color}</code>'],
+            ['--pix-code-header', 'the window color', 'title bar of a <code>code</code> window'],
+            ['--pix-code-accent', '88% lighter', 'background and dots of a <code>code</code> window'],
+            ['--pix-code-frame', '55% darker', 'border of a <code>code</code> window'],
+            ['--pix-sidebar-width', '320px', 'width of the sliding panel of a <code>sidebar</code>'],
+            ['--pix-sidebar-bg', '#fff', 'background of that panel'],
+            ['--pix-sidebar-z-index', '999', 'stacking order of that panel'],
           ],
         ),
       ],

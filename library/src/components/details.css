@@ -1,27 +1,55 @@
+/*
+ * <details class="details">
+ *   <summary>Title</summary>
+ *   Content
+ * </details>
+ * The class is needed: a <details> without it keeps the browser's look.
+ */
 @layer components {
-  details {
-    @apply relative w-full px-2;
+  .details {
+    position: relative;
+    width: 100%;
+    padding-inline: 0.5rem;
 
     > summary {
-      @apply relative list-none uppercase font-bold mb-3 select-none;
+      position: relative;
+      list-style: none;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      text-transform: uppercase;
+      font-weight: 700;
 
       &::-webkit-details-marker {
-        @apply hidden;
+        display: none;
       }
 
       &::marker {
-        @apply hidden;
+        content: "";
       }
 
+      /* pixel chevron, in the text color */
       &::after {
         content: "";
         clip-path: polygon(0% 0%, 0% 25%, 14.286% 25%, 14.286% 50%, 28.572% 50%, 28.572% 75%, 42.858% 75%, 42.858% 100%, 57.142% 100%, 57.142% 75%, 71.428% 75%, 71.428% 50%, 85.714% 50%, 85.714% 25%, 100% 25%, 100% 0%, 85.714% 0%, 85.714% 25%, 71.428% 25%, 71.428% 50%, 57.142% 50%, 57.142% 75%, 42.858% 75%, 42.858% 50%, 28.572% 50%, 28.572% 25%, 14.286% 25%, 14.286% 0%);
-        @apply block h-2 absolute right-0 bg-black top-[calc(50%-0.25rem)] aspect-[14/8];
+        display: block;
+        position: absolute;
+        right: 0;
+        top: calc(50% - 0.25rem);
+        height: 0.5rem;
+        aspect-ratio: 14 / 8;
+        background-color: currentColor;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--pix-focus-color, currentColor);
+        outline-offset: 2px;
       }
     }
 
     &[open] > summary::after {
-      @apply rotate-180;
+      rotate: 180deg;
     }
   }
 }
