@@ -162,7 +162,7 @@ licence.
 - The prices of the commercial licence are in [TARIFS.md](TARIFS.md).
 - To ask for a commercial licence, write to pixcss@proton.me.
 
-Versions before 1.0.0 are not covered by this licence and are no longer
+Versions 0.x are not covered by this licence and are no longer
 offered. The fonts in `fonts/` are not part of the library: they are the work
 of Idrees Hassan, under the SIL Open Font License 1.1.
 

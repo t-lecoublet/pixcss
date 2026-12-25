@@ -135,5 +135,5 @@ The binding text is [LICENCE.md](LICENCE.md) (French, with an English
 translation). The prices of the commercial licence are in
 [TARIFS.md](https://github.com/t-lecoublet/PIXCSS/blob/main/TARIFS.md). To ask
 for a commercial licence, write to pixcss@proton.me.
-Versions before 1.0.0 are not covered by this licence and are no longer
+Versions 0.x are not covered by this licence and are no longer
 offered.

@@ -283,10 +283,15 @@ Commerciales payantes. Vous conservez Vos droits sur Votre contribution.
 ## Article 10 — Versions
 
 10.1. La présente licence s'applique aux versions de l'Œuvre publiées avec
-elle, à compter de la version 1.0.0 du paquet `pixcss`.
+elle, à compter de la version 1.0.0 du paquet `pixcss`, y compris les
+préversions de la version 1.0.0 (par exemple 1.0.0-alpha.1, 1.0.0-beta.1,
+1.0.0-rc.1) et celles des versions suivantes. Le fait qu'une version soit
+présentée comme une préversion (« alpha », « beta », « rc » ou toute mention
+équivalente) ne change rien aux conditions de la présente licence.
 
-10.2. Les versions antérieures de l'Œuvre (versions 0.x) ne sont pas régies
-par la présente licence et ne font l'objet d'aucune licence. Si un exemplaire
+10.2. Les versions antérieures de l'Œuvre (versions 0.x, préversions
+comprises) ne sont pas régies par la présente licence et ne font l'objet
+d'aucune licence. Si un exemplaire
 en a été régulièrement obtenu auprès du Concédant sous une licence Creative
 Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes
 Conditions (CC BY-NC-SA), il reste régi par celle-ci, pour ce seul exemplaire.
@@ -713,10 +718,15 @@ Your contribution.
 ## Article 10 — Versions
 
 10.1. This licence applies to the versions of the Work published with it,
-starting with version 1.0.0 of the `pixcss` package.
+starting with version 1.0.0 of the `pixcss` package, including the
+pre-releases of version 1.0.0 (for example 1.0.0-alpha.1, 1.0.0-beta.1,
+1.0.0-rc.1) and those of later versions. The fact that a version is presented
+as a pre-release ("alpha", "beta", "rc" or any similar wording) changes
+nothing in the terms of this licence.
 
-10.2. Earlier versions of the Work (versions 0.x) are not governed by this
-licence and are not licensed at all. If a copy of one was lawfully obtained
+10.2. Earlier versions of the Work (versions 0.x, pre-releases included) are
+not governed by this licence and are not licensed at all. If a copy of one
+was lawfully obtained
 from the Licensor under a Creative Commons
 Attribution-NonCommercial-ShareAlike licence (CC BY-NC-SA), it remains
 governed by that licence, for that copy only. It does not allow commercial
