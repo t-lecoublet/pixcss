@@ -8,7 +8,7 @@ const item = (color, count) =>
 export default {
   slug: 'recipe-game-ui',
   title: 'Game UI',
-  lead: `<p>The library is made for this: dialog boxes, inventories, key caps and
+  lead: `<p>The library is made for this: dialog boxes, inventories, control hints and
     score tables, composed from borders, notifs and pixel fonts.</p>`,
   sections: [
     {
@@ -78,11 +78,11 @@ export default {
   </header>
   <div class="flex items-center gap-2">
     <span class="w-8 cube-font">HP</span>
-    <div class="flex-1 h-4 bg-[#421220] corner-void corner-[#421220]"><div class="h-full w-[80%] bg-red-500"></div></div>
+    <progress class="progress progress-red-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="80" max="100" aria-label="Health"></progress>
   </div>
   <div class="flex items-center gap-2">
     <span class="w-8 cube-font">MP</span>
-    <div class="flex-1 h-4 bg-[#421220] corner-void corner-[#421220]"><div class="h-full w-[35%] bg-blue-500"></div></div>
+    <progress class="progress progress-blue-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="35" max="100" aria-label="Mana"></progress>
   </div>
   <div class="flex gap-2">
     <span class="notif notif-amber-400 text-sm cube-font">fire</span>
@@ -94,24 +94,16 @@ export default {
     },
     {
       id: 'keys',
-      title: 'Key caps',
+      title: 'Controls bar',
       items: [
-        p(`A <code>kbd</code> with a bevel. Useful for controls and shortcuts.`),
+        p(`The line of hints at the bottom of a screen, made of <a href="/docs/kbd">key caps</a>.`),
         ex(
-          `<div class="flex flex-col items-center gap-1">
-  <kbd class="grid place-items-center size-10 bg-zinc-200 cube-font text-lg corner-full corner-top-white corner-right-zinc-100 corner-bottom-zinc-500 corner-left-zinc-400">W</kbd>
-  <div class="flex gap-1">
-    <kbd class="grid place-items-center size-10 bg-zinc-200 cube-font text-lg corner-full corner-top-white corner-right-zinc-100 corner-bottom-zinc-500 corner-left-zinc-400">A</kbd>
-    <kbd class="grid place-items-center size-10 bg-zinc-200 cube-font text-lg corner-full corner-top-white corner-right-zinc-100 corner-bottom-zinc-500 corner-left-zinc-400">S</kbd>
-    <kbd class="grid place-items-center size-10 bg-zinc-200 cube-font text-lg corner-full corner-top-white corner-right-zinc-100 corner-bottom-zinc-500 corner-left-zinc-400">D</kbd>
-  </div>
-</div>
-<p class="flex items-center gap-2">
-  Press
-  <kbd class="grid place-items-center h-8 px-3 bg-zinc-200 cube-font corner-full corner-top-white corner-right-zinc-100 corner-bottom-zinc-500 corner-left-zinc-400">Space</kbd>
-  to jump
-</p>`,
-          { stage: 'gap-12' },
+          `<div class="flex flex-wrap items-center gap-x-6 gap-y-2 bg-[#1d1b2e] text-[#e9e6ff] px-5 py-3 corner-void corner-[#1d1b2e]">
+  <span class="flex items-center gap-2"><kbd class="kbd kbd-xs corner-full cube-font">E</kbd> Talk</span>
+  <span class="flex items-center gap-2"><kbd class="kbd kbd-xs corner-full cube-font">Space</kbd> Jump</span>
+  <span class="flex items-center gap-2"><kbd class="kbd kbd-xs corner-full cube-font">Tab</kbd> Map</span>
+  <span class="flex items-center gap-2 ml-auto"><kbd class="kbd kbd-xs kbd-red-500 corner-full cube-font">Esc</kbd> Menu</span>
+</div>`,
         ),
       ],
     },

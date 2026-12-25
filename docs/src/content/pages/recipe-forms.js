@@ -5,63 +5,16 @@ const chevron = `<svg class="w-3 h-2 absolute right-4 pointer-events-none" viewB
 export default {
   slug: 'recipe-forms',
   title: 'Form controls',
-  lead: `<p>The library ships buttons, inputs and toggles. Checkboxes, radios, selects
-    and text areas are a few classes away: these recipes build them from
-    <code>corner-*</code> borders and plain Tailwind. Copy them as they are.</p>`,
+  lead: `<p>The library ships buttons, inputs, toggles, checkboxes and radios.
+    Selects, text areas and whole forms are a few classes away: these recipes
+    build them from the components, <code>corner-*</code> borders and plain
+    Tailwind. Copy them as they are.</p>`,
   sections: [
     {
-      id: 'checkbox',
-      title: 'Checkbox',
+      id: 'segmented',
+      title: 'Segmented choice',
       items: [
-        p(`A native checkbox without its default look, a pixel border, and a colored square in the middle when checked.`),
-        ex(
-          `<div class="flex flex-col gap-3">
-  <label class="flex items-center gap-3 cursor-pointer">
-    <input type="checkbox" checked class="appearance-none size-6 cursor-pointer bg-white bg-center bg-no-repeat bg-[length:12px_12px] checked:bg-[linear-gradient(#E15F40,#E15F40)] corner-full corner-[#421220]" />
-    Show coordinates
-  </label>
-  <label class="flex items-center gap-3 cursor-pointer">
-    <input type="checkbox" class="appearance-none size-6 cursor-pointer bg-white bg-center bg-no-repeat bg-[length:12px_12px] checked:bg-[linear-gradient(#E15F40,#E15F40)] corner-full corner-[#421220]" />
-    Invert mouse
-  </label>
-  <label class="flex items-center gap-3 cursor-pointer opacity-50">
-    <input type="checkbox" disabled class="appearance-none size-6 bg-white corner-full corner-[#421220]" />
-    Locked option
-  </label>
-</div>`,
-        ),
-        p(`A filled version: the whole box takes the color.`),
-        ex(`<input type="checkbox" checked aria-label="Green" class="appearance-none size-6 cursor-pointer bg-white checked:bg-[#3c8527] corner-full corner-[#421220]" />
-<input type="checkbox" checked aria-label="Blue" class="appearance-none size-6 cursor-pointer bg-white checked:bg-blue-600 corner-void corner-[#421220]" />
-<input type="checkbox" checked aria-label="Large" class="appearance-none size-8 cursor-pointer bg-white checked:bg-[#E15F40] corner-full corner-[#421220] checked:corner-[#7a2412]" />`),
-      ],
-    },
-    {
-      id: 'radio',
-      title: 'Radio',
-      items: [
-        p(`A radio is round, so it uses <code>corner-round</code>. The native input is kept for the keyboard and the form but hidden; a <code>span</code> next to it draws the shape and reacts with <code>peer-checked:</code>. The fill of <code>corner-round</code> is the <code>--pix-background-color</code> variable.`),
-        ex(
-          `<div class="flex flex-col gap-2">
-  <label class="flex items-center gap-3 cursor-pointer">
-    <input type="radio" name="difficulty" class="peer sr-only" />
-    <span class="w-6 h-3 corner-round corner-[#421220] [--pix-background-color:white] peer-checked:[--pix-background-color:#E15F40] peer-focus-visible:corner-[#E15F40]"></span>
-    Easy
-  </label>
-  <label class="flex items-center gap-3 cursor-pointer">
-    <input type="radio" name="difficulty" checked class="peer sr-only" />
-    <span class="w-6 h-3 corner-round corner-[#421220] [--pix-background-color:white] peer-checked:[--pix-background-color:#E15F40] peer-focus-visible:corner-[#E15F40]"></span>
-    Normal
-  </label>
-  <label class="flex items-center gap-3 cursor-pointer">
-    <input type="radio" name="difficulty" class="peer sr-only" />
-    <span class="w-6 h-3 corner-round corner-[#421220] [--pix-background-color:white] peer-checked:[--pix-background-color:#E15F40] peer-focus-visible:corner-[#E15F40]"></span>
-    Hard
-  </label>
-</div>`,
-        ),
-        note(`<code>corner-round</code> adds two border sizes above and below the element. For a square result the element is twice as wide as it is tall: <code>w-6 h-3</code> draws a 24 by 24 pixel radio.`),
-        p(`Radios can also look like buttons. The input is hidden and the label reacts to it with <code>has-checked:</code>.`),
+        p(`Radios that look like a row of buttons. Each input is hidden in its label, and the label takes the active color with <code>has-checked:</code>. For the classic round control, see <a href="/docs/radio">Radio</a>.`),
         ex(
           `<div class="flex">
   <label class="btn btn-sm btn-stone-400 has-checked:btn-[#E15F40] corner-full">
@@ -72,6 +25,20 @@ export default {
   </label>
   <label class="btn btn-sm btn-stone-400 has-checked:btn-[#E15F40] corner-full">
     <input type="radio" name="mode" class="sr-only" /> Squad
+  </label>
+</div>`,
+        ),
+        p(`The same with checkboxes gives a row of filters: several can be active.`),
+        ex(
+          `<div class="flex gap-2">
+  <label class="btn btn-xs btn-stone-400 has-checked:btn-[#3c8527] corner-full">
+    <input type="checkbox" class="sr-only" checked /> Weapons
+  </label>
+  <label class="btn btn-xs btn-stone-400 has-checked:btn-[#3c8527] corner-full">
+    <input type="checkbox" class="sr-only" /> Armor
+  </label>
+  <label class="btn btn-xs btn-stone-400 has-checked:btn-[#3c8527] corner-full">
+    <input type="checkbox" class="sr-only" checked /> Potions
   </label>
 </div>`,
         ),
@@ -113,7 +80,7 @@ export default {
       id: 'field',
       title: 'A complete field',
       items: [
-        p(`Label, field, help and error message. The error state is only a different border color.`),
+        p(`Label, field, help and error message. The error state is only a different border color. The last line is a <a href="/docs/checkbox">checkbox</a>.`),
         ex(
           `<div class="grid sm:grid-cols-2 gap-6 w-full max-w-2xl">
   <label class="flex flex-col gap-1">
@@ -126,6 +93,10 @@ export default {
     <input type="text" value="abc" class="input input-sm corner-full corner-red-600 text-red-700" />
     <span class="text-sm text-red-700">A seed is a number.</span>
   </label>
+  <label class="flex items-center gap-3 cursor-pointer sm:col-span-2">
+    <input type="checkbox" class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" />
+    Start with a bonus chest
+  </label>
 </div>`,
         ),
       ],
@@ -134,7 +105,7 @@ export default {
       id: 'settings',
       title: 'A settings panel',
       items: [
-        p(`Everything together: toggles, a select, radios and buttons in a framed panel.`),
+        p(`Everything together: toggles, a select, a segmented choice, radios, a checkbox and buttons in a framed panel.`),
         ex(
           `<form class="w-full max-w-md bg-white corner-void corner-[#421220] p-6 flex flex-col gap-5" onsubmit="return false">
   <h3 class="cube-font-bold text-2xl">Settings</h3>
@@ -170,6 +141,21 @@ export default {
       </label>
     </div>
   </div>
+  <div class="flex items-center justify-between gap-4">
+    Camera
+    <div class="flex gap-5">
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="radio" name="camera" checked class="radio radio-[#E15F40] corner-[#421220]" /> First person
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="radio" name="camera" class="radio radio-[#E15F40] corner-[#421220]" /> Third
+      </label>
+    </div>
+  </div>
+  <label class="flex items-center gap-3 cursor-pointer">
+    <input type="checkbox" checked class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" />
+    Show coordinates
+  </label>
   <div class="flex justify-end gap-3">
     <button class="btn btn-sm btn-outline btn-[#421220]">Cancel</button>
     <button class="btn btn-sm btn-[#3c8527] corner-full">Save</button>
@@ -177,16 +163,22 @@ export default {
 </form>`,
         ),
         note(`These controls are native elements: they keep their keyboard behavior and work in a form without script. Add a visible focus style for keyboard users, for example <code>focus-visible:outline-2</code>.`),
-        p(`The class lists are long. Once a recipe suits you, give it a name in your CSS and write one class instead:`),
-        code(`@utility checkbox {
-  @apply appearance-none size-6 cursor-pointer bg-white bg-center bg-no-repeat bg-[length:12px_12px];
-  @apply checked:bg-[linear-gradient(#E15F40,#E15F40)] corner-[#421220];
+        p(`Some class lists are long. Once a recipe suits you, give it a name in your CSS and write one class instead. Here the look of the segmented choice becomes <code>segment</code>:`),
+        code(`@utility segment {
+  @apply btn-sm btn-stone-400 has-checked:btn-[#E15F40];
 }`),
-        ex(`<label class="flex items-center gap-3 cursor-pointer">
-  <input type="checkbox" checked class="checkbox corner-full" />
-  One class, plus its border style
-</label>`),
-        note(`<code>@apply</code> only takes utilities: colors, sizes and fonts of the library can go in it (<code>corner-[#421220]</code>, <code>btn-sm</code>, <code>cube-font</code>). Structure classes such as <code>corner-full</code>, <code>btn</code> or <code>input</code> stay in the markup.`),
+        ex(`<div class="flex">
+  <label class="btn segment corner-full">
+    <input type="radio" name="named" class="sr-only" checked /> Solo
+  </label>
+  <label class="btn segment corner-full">
+    <input type="radio" name="named" class="sr-only" /> Duo
+  </label>
+  <label class="btn segment corner-full">
+    <input type="radio" name="named" class="sr-only" /> Squad
+  </label>
+</div>`),
+        note(`<code>@apply</code> only takes utilities: colors, sizes and fonts of the library can go in it (<code>btn-sm</code>, <code>corner-[#421220]</code>, <code>cube-font</code>), with their variants. Structure classes such as <code>btn</code>, <code>input</code> or <code>corner-full</code> stay in the markup.`),
       ],
     },
   ],

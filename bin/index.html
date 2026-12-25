@@ -289,6 +289,64 @@
       </article>
     </div>
 
+    <!-- Checkboxes -->
+    <div class="container-component corner-void">
+      <input type="checkbox" class="checkbox corner-full" />
+      <input type="checkbox" checked class="checkbox corner-full" />
+      <input type="checkbox" checked class="checkbox corner-void" />
+      <input type="checkbox" checked class="checkbox checkbox-sm corner-full" />
+      <input type="checkbox" checked class="checkbox checkbox-lg corner-full" />
+      <input type="checkbox" checked class="checkbox checkbox-red-500 corner-full" />
+      <input type="checkbox" checked class="checkbox checkbox-[#3c8527] corner-void" />
+      <input type="checkbox" checked class="checkbox checkbox-primary corner-full" />
+      <input type="checkbox" checked disabled class="checkbox corner-full" />
+    </div>
+
+    <!-- Radios -->
+    <div class="container-component corner-void">
+      <input type="radio" name="radio-a" class="radio" />
+      <input type="radio" name="radio-a" checked class="radio" />
+      <input type="radio" name="radio-b" checked class="radio radio-sm" />
+      <input type="radio" name="radio-c" checked class="radio radio-lg" />
+      <input type="radio" name="radio-d" checked class="radio radio-red-500" />
+      <input type="radio" name="radio-e" checked class="radio radio-[#3c8527] corner-black" />
+      <input type="radio" name="radio-f" checked class="radio radio-primary" />
+      <input type="radio" name="radio-g" checked disabled class="radio" />
+    </div>
+
+    <!-- Progress (the native element) -->
+    <div class="container-component corner-void flex-col px-8!">
+      <progress class="progress w-64" value="40" max="100"></progress>
+      <progress class="progress progress-red-500 corner-void w-64" value="70" max="100"></progress>
+      <progress class="progress progress-blue-500 corner-full w-64" value="45" max="100"></progress>
+      <progress class="progress progress-lime-400 progress-flat corner-void w-64 h-3" value="9" max="10"></progress>
+      <progress class="progress progress-primary corner-void w-64"></progress>
+    </div>
+
+    <!-- Alerts -->
+    <div class="container-component corner-void flex-col px-8!">
+      <div class="alert corner-full w-96"><span class="notif">i</span>Default alert</div>
+      <div class="alert alert-sky-600 corner-full w-96"><span class="notif notif-shadow">i</span>alert-sky-600</div>
+      <div class="alert alert-amber-500 corner-round w-96"><span class="notif">!</span>corner-round</div>
+      <div class="alert alert-fill alert-red-600 corner-void w-96">
+        <span class="notif">x</span>alert-fill
+        <button class="btn btn-xs btn-white corner-full ml-auto">Retry</button>
+      </div>
+    </div>
+
+    <!-- Key caps -->
+    <div class="container-component corner-void">
+      <kbd class="kbd corner-full">W</kbd>
+      <kbd class="kbd corner-void">A</kbd>
+      <kbd class="kbd corner-round">S</kbd>
+      <kbd class="kbd corner-full corner-reverse">D</kbd>
+      <kbd class="kbd kbd-xs corner-full">Esc</kbd>
+      <kbd class="kbd kbd-sm corner-full">Ctrl</kbd>
+      <kbd class="kbd kbd-lg corner-full cube-font">Space</kbd>
+      <kbd class="kbd kbd-amber-300 corner-full">Q</kbd>
+      <kbd class="kbd kbd-zinc-800 corner-full">E</kbd>
+    </div>
+
     <!-- Details (styles the native element) -->
     <div class="container-component corner-void">
       <details class="max-w-xs bg-white py-2">

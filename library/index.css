@@ -5,8 +5,13 @@
 @import "./src/components/input.css";
 @import "./src/components/card.css";
 @import "./src/components/toggle.css";
+@import "./src/components/checkbox.css";
+@import "./src/components/radio.css";
 @import "./src/components/tooltip.css";
 @import "./src/components/notif.css";
+@import "./src/components/alert.css";
+@import "./src/components/progress.css";
+@import "./src/components/kbd.css";
 @import "./src/components/details.css";
 @import "./src/components/drawer.css";
 @import "./src/components/border.css";

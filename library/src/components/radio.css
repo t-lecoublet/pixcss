@@ -1,0 +1,121 @@
+/*
+ * <input type="radio" name="level" class="radio" />
+ * <input type="radio" name="level" class="radio radio-lg radio-red-500" />
+ *
+ * A pixel circle with a dot, drawn on the input itself with background layers
+ * (no pseudo-element). It draws its own border: no corner-full / corner-void.
+ * The border follows the corner colors, so corner-[#421220] works on it.
+ * Same sizes as .checkbox: 9 "mark pixels" plus the border.
+ *
+ *   . . X X X X . .      X = border, one border size per cell
+ *   . X . . . . X .
+ *   X . . . . . . X
+ *   X . . . . . . X
+ *
+ * radio-sm is too small for two steps per corner: it cuts one cell only, like
+ * corner-round.
+ */
+@layer components {
+  .radio {
+    --pix-radio-value: var(--color-gray-600);
+    --pix-radio-pixel: 2px;
+    --pix-background-color: #ffffff;
+    --pix-color-top: var(--pix-radio-value);
+    --pix-color-right: var(--pix-radio-value);
+    --pix-color-bottom: var(--pix-radio-value);
+    --pix-color-left: var(--pix-radio-value);
+
+    /* internal: the dot color (hidden until checked), how far the corners are
+       cut, and the size of the pixel that joins two lines in a corner */
+    --pix-radio-mark: transparent;
+    --pix-radio-cut: calc(2 * var(--pix-border-size));
+    --pix-radio-joint: var(--pix-border-size);
+
+    appearance: none;
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+    cursor: pointer;
+    width: calc(9 * var(--pix-radio-pixel) + 2 * var(--pix-border-size));
+    height: calc(9 * var(--pix-radio-pixel) + 2 * var(--pix-border-size));
+    background-color: transparent;
+    background-repeat: no-repeat;
+    /* from front to back: the dot (2), the border lines (4), the corner
+       pixels (4), the fill (2) */
+    background-image:
+      linear-gradient(var(--pix-radio-mark), var(--pix-radio-mark)),
+      linear-gradient(var(--pix-radio-mark), var(--pix-radio-mark)),
+      linear-gradient(var(--pix-color-top), var(--pix-color-top)),
+      linear-gradient(var(--pix-color-bottom), var(--pix-color-bottom)),
+      linear-gradient(var(--pix-color-left), var(--pix-color-left)),
+      linear-gradient(var(--pix-color-right), var(--pix-color-right)),
+      linear-gradient(var(--pix-color-left), var(--pix-color-left)),
+      linear-gradient(var(--pix-color-left), var(--pix-color-left)),
+      linear-gradient(var(--pix-color-right), var(--pix-color-right)),
+      linear-gradient(var(--pix-color-right), var(--pix-color-right)),
+      linear-gradient(var(--pix-background-color), var(--pix-background-color)),
+      linear-gradient(var(--pix-background-color), var(--pix-background-color));
+    background-size:
+      calc(3 * var(--pix-radio-pixel)) calc(5 * var(--pix-radio-pixel)),
+      calc(5 * var(--pix-radio-pixel)) calc(3 * var(--pix-radio-pixel)),
+      calc(100% - 2 * var(--pix-radio-cut)) var(--pix-border-size),
+      calc(100% - 2 * var(--pix-radio-cut)) var(--pix-border-size),
+      var(--pix-border-size) calc(100% - 2 * var(--pix-radio-cut)),
+      var(--pix-border-size) calc(100% - 2 * var(--pix-radio-cut)),
+      var(--pix-radio-joint) var(--pix-radio-joint),
+      var(--pix-radio-joint) var(--pix-radio-joint),
+      var(--pix-radio-joint) var(--pix-radio-joint),
+      var(--pix-radio-joint) var(--pix-radio-joint),
+      calc(100% - 2 * var(--pix-border-size)) calc(100% - 2 * var(--pix-radio-cut)),
+      calc(100% - 2 * var(--pix-radio-cut)) calc(100% - 2 * var(--pix-border-size));
+    background-position:
+      center,
+      center,
+      center top,
+      center bottom,
+      left center,
+      right center,
+      var(--pix-border-size) var(--pix-border-size),
+      var(--pix-border-size) calc(100% - var(--pix-border-size)),
+      calc(100% - var(--pix-border-size)) var(--pix-border-size),
+      calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)),
+      center,
+      center;
+
+    &:checked {
+      --pix-radio-mark: var(--pix-radio-value);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--pix-radio-value);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}
+
+@utility radio-sm {
+  --pix-radio-pixel: 1px;
+  --pix-radio-cut: var(--pix-border-size);
+  --pix-radio-joint: 0px;
+}
+
+@utility radio-md {
+  --pix-radio-pixel: 2px;
+  --pix-radio-cut: calc(2 * var(--pix-border-size));
+  --pix-radio-joint: var(--pix-border-size);
+}
+
+@utility radio-lg {
+  --pix-radio-pixel: 3px;
+  --pix-radio-cut: calc(2 * var(--pix-border-size));
+  --pix-radio-joint: var(--pix-border-size);
+}
+
+@utility radio-* {
+  --pix-radio-value: --value(--color, [color]);
+}

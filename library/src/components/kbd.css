@@ -1,0 +1,90 @@
+/*
+ * <kbd class="kbd corner-full">W</kbd>
+ * <kbd class="kbd kbd-sm kbd-amber-300 corner-full">Space</kbd>
+ *
+ * A key cap: a button that does nothing. Like .btn, the four border colors are
+ * derived from one color, lighter on top and darker below. Square for a single
+ * character, wider for a word. corner-reverse gives a pressed key.
+ */
+@layer components {
+  .kbd {
+    --pix-kbd-value: var(--color-gray-200);
+    --pix-kbd-fg: black;
+    --pix-color-top: color-mix(in oklch, var(--pix-kbd-value), white 80%);
+    --pix-color-right: color-mix(in oklch, var(--pix-kbd-value), white 50%);
+    --pix-color-bottom: color-mix(in oklch, var(--pix-kbd-value), black 45%);
+    --pix-color-left: color-mix(in oklch, var(--pix-kbd-value), black 25%);
+    --pix-background-color: var(--pix-kbd-value);
+    --pix-base-height: 2.5rem;
+    --pix-kbd-font-size: var(--text-base);
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-width: var(--pix-base-height);
+    height: var(--pix-base-height);
+    padding: 0 calc(var(--pix-base-height) / 4);
+    font-family: inherit;
+    font-size: var(--pix-kbd-font-size);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--pix-kbd-fg);
+    background-color: var(--pix-background-color);
+
+    /* The void border is outside the box and the round one is a real border:
+       shrink the box and its padding, so the key keeps the same overall size
+       and its text the same place as with corner-full. */
+    &.corner-void {
+      min-width: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
+      height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
+      padding-inline: calc(var(--pix-base-height) / 4 - var(--pix-border-size));
+    }
+
+    &.corner-round {
+      height: calc(var(--pix-base-height) - 4 * var(--pix-border-size));
+      padding-inline: calc(var(--pix-base-height) / 4 - var(--pix-border-size));
+    }
+  }
+
+  /* automatic text color, white or black: same rule as .btn */
+  @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+    .kbd {
+      --pix-kbd-fg: oklch(
+        from var(--pix-kbd-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: kbd-sm md:kbd-md
+ */
+@utility kbd-xs {
+  --pix-base-height: 1.5rem;
+  --pix-kbd-font-size: var(--text-xs);
+}
+
+@utility kbd-sm {
+  --pix-base-height: 2rem;
+  --pix-kbd-font-size: var(--text-sm);
+}
+
+@utility kbd-md {
+  --pix-base-height: 2.5rem;
+  --pix-kbd-font-size: var(--text-base);
+}
+
+@utility kbd-lg {
+  --pix-base-height: 3rem;
+  --pix-kbd-font-size: var(--text-lg);
+}
+
+@utility kbd-* {
+  --pix-kbd-value: --value(--color, [color]);
+  --pix-kbd-fg: --value(--color-*-content);
+}

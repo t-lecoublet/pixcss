@@ -45,7 +45,7 @@ document.querySelectorAll('[data-stepper]').forEach((stepper) => {
       id: 'bound',
       title: 'Linked to a gauge',
       items: [
-        p(`Because the stepper fires a real <code>input</code> event, anything can listen to it. Here the value drives the width of a bar.`),
+        p(`Because the stepper fires a real <code>input</code> event, anything can listen to it. Here the value drives a <a href="/docs/progress">progress bar</a>.`),
         ex(
           `<div id="volume" class="flex items-center gap-4">
   <div class="input input-sm corner-full corner-[#421220] w-40">
@@ -53,15 +53,13 @@ document.querySelectorAll('[data-stepper]').forEach((stepper) => {
     <input type="number" value="60" min="0" max="100" step="20" class="text-center" aria-label="Volume" />
     <button class="btn btn-square btn-[#3c8527] corner-full" data-step="1" aria-label="More">+</button>
   </div>
-  <div class="w-48 h-5 bg-[#421220] corner-void corner-[#421220]">
-    <div class="h-full bg-lime-400 transition-all duration-200" data-bar></div>
-  </div>
+  <progress class="progress progress-lime-400 corner-void bg-[#421220] corner-[#421220] w-48" value="60" max="100" aria-label="Volume"></progress>
 </div>`,
           {
             js: `
 const volume = document.querySelector('#volume');
 const field = volume.querySelector('input');
-const bar = volume.querySelector('[data-bar]');
+const bar = volume.querySelector('progress');
 
 volume.querySelectorAll('[data-step]').forEach((button) => {
   button.addEventListener('click', () => {
@@ -71,7 +69,7 @@ volume.querySelectorAll('[data-step]').forEach((button) => {
   });
 });
 
-const update = () => (bar.style.width = field.value + '%');
+const update = () => (bar.value = field.value);
 field.addEventListener('input', update);
 update();`,
           },

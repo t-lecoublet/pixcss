@@ -6,61 +6,32 @@ const heart = (classes) =>
 export default {
   slug: 'recipe-feedback',
   title: 'Feedback',
-  lead: `<p>Messages, gauges and loaders built from borders, notifs and a few
-    Tailwind utilities. No extra CSS.</p>`,
+  lead: `<p>Alerts and progress bars are components: see <a href="/docs/alert">Alert</a>
+    and <a href="/docs/progress">Progress</a>. These recipes go around them:
+    gauges made of blocks, lives, loaders and empty states, built from borders,
+    notifs and a few Tailwind utilities.</p>`,
   sections: [
     {
-      id: 'alert',
-      title: 'Alert',
+      id: 'task',
+      title: 'A task in progress',
       items: [
-        p(`A framed message with a notif as its icon. The border color carries the meaning.`),
+        p(`An alert that holds a progress bar: the two take the same color.`),
         ex(
-          `<div class="flex items-start gap-3 w-full max-w-lg bg-white p-4 corner-full corner-sky-600">
-  <span class="notif notif-sky-600 notif-shadow cube-font">i</span>
-  <p><strong>Tip.</strong> Press F3 to show the coordinates.</p>
-</div>
-<div class="flex items-start gap-3 w-full max-w-lg bg-white p-4 corner-full corner-emerald-600">
-  <span class="notif notif-emerald-600 notif-shadow cube-font">ok</span>
-  <p><strong>Saved.</strong> Your world is safe.</p>
-</div>
-<div class="flex items-start gap-3 w-full max-w-lg bg-white p-4 corner-full corner-amber-500">
-  <span class="notif notif-amber-400 notif-shadow cube-font">!</span>
-  <p><strong>Low battery.</strong> Plug in your controller.</p>
-</div>
-<div class="flex items-start gap-3 w-full max-w-lg bg-white p-4 corner-full corner-red-600">
-  <span class="notif notif-red-600 notif-shadow cube-font">x</span>
-  <p><strong>Connection lost.</strong> The server did not answer.</p>
-</div>`,
-          { stage: 'flex-col' },
-        ),
-        p(`A filled version with an action.`),
-        ex(
-          `<div class="flex items-center gap-4 w-full max-w-lg bg-[#421220] text-[#fbeace] p-4 corner-void corner-[#E15F40]">
-  <p class="mr-auto">A new version is available.</p>
-  <button class="btn btn-sm btn-[#E15F40] corner-full">Update</button>
+          `<div class="alert alert-sky-600 corner-full items-start w-full max-w-lg" role="status">
+  <span class="notif notif-shadow cube-font">i</span>
+  <div class="flex-1 flex flex-col gap-2">
+    <p><strong>Downloading the update.</strong> 3 of 5 files.</p>
+    <progress class="progress progress-sky-600 progress-flat corner-void h-3" value="3" max="5" aria-label="Download"></progress>
+  </div>
 </div>`,
         ),
       ],
     },
     {
-      id: 'progress',
-      title: 'Progress and health bars',
+      id: 'gauge',
+      title: 'Gauges made of blocks',
       items: [
-        p(`An outer frame with <code>corner-void</code> and an inner bar whose width is the value. The inner bar gets a lighter top and a darker bottom, like a button.`),
-        ex(
-          `<div class="flex flex-col gap-4 w-full max-w-sm">
-  <div class="h-5 bg-[#421220] corner-void corner-[#421220]" role="progressbar" aria-label="Health" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
-    <div class="h-full w-[70%] bg-red-500 corner-full corner-red-500 corner-top-red-300 corner-bottom-red-800"></div>
-  </div>
-  <div class="h-5 bg-[#421220] corner-void corner-[#421220]" role="progressbar" aria-label="Mana" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
-    <div class="h-full w-[45%] bg-blue-500 corner-full corner-blue-500 corner-top-blue-300 corner-bottom-blue-800"></div>
-  </div>
-  <div class="h-3 bg-[#421220] corner-void corner-[#421220]" role="progressbar" aria-label="Experience" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
-    <div class="h-full w-[90%] bg-lime-400"></div>
-  </div>
-</div>`,
-        ),
-        p(`A segmented gauge: one block per unit.`),
+        p(`A segmented gauge: one block per unit, when a continuous bar says too little.`),
         ex(
           `<div class="flex gap-1" role="img" aria-label="6 out of 10">
   <span class="size-5 bg-lime-400 corner-full corner-lime-700"></span>
@@ -91,7 +62,7 @@ export default {
       id: 'loading',
       title: 'Loading',
       items: [
-        p(`Tailwind's animations are enough for a pixel loader.`),
+        p(`Tailwind's animations are enough for a pixel loader. The last one is a <a href="/docs/progress#indeterminate">progress bar without a value</a>.`),
         ex(
           `<div class="flex items-end gap-1 h-8" role="status" aria-label="Loading">
   <span class="size-3 bg-[#E15F40] animate-bounce"></span>
@@ -102,7 +73,8 @@ export default {
 <button class="btn btn-[#3c8527] corner-full pointer-events-none" aria-busy="true">
   <span class="size-3 bg-current animate-spin"></span> Saving
 </button>
-<p class="cube-font text-xl">Press start<span class="animate-pulse">_</span></p>`,
+<p class="cube-font text-xl">Press start<span class="animate-pulse">_</span></p>
+<progress class="progress progress-[#E15F40] corner-void w-40" aria-label="Loading"></progress>`,
           { stage: 'gap-10' },
         ),
       ],

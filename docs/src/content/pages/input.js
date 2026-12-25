@@ -45,7 +45,7 @@ export default {
 <input type="file" class="input corner-full w-80" />`,
           { stage: 'flex-col' },
         ),
-        note(`Text areas, selects, checkboxes and radios are built the same way: see <a href="/docs/recipe-forms">Form controls</a>. For a number field with its own buttons, see <a href="/docs/js-stepper">Stepper</a>.`),
+        note(`<a href="/docs/checkbox">Checkboxes</a> and <a href="/docs/radio">radios</a> have their own classes. Text areas and selects are built from <code>input</code>: see <a href="/docs/recipe-forms">Form controls</a>. For a number field with its own buttons, see <a href="/docs/js-stepper">Stepper</a>.`),
       ],
     },
     {

@@ -4,9 +4,14 @@ import customization from './pages/customization';
 import theming from './pages/theming';
 import button from './pages/button';
 import input from './pages/input';
+import checkbox from './pages/checkbox';
+import radio from './pages/radio';
 import toggle from './pages/toggle';
 import card from './pages/card';
 import notif from './pages/notif';
+import alert from './pages/alert';
+import progress from './pages/progress';
+import kbd from './pages/kbd';
 import tooltip from './pages/tooltip';
 import codeWindow from './pages/code';
 import details from './pages/details';
@@ -29,7 +34,10 @@ import jsTypewriter from './pages/js-typewriter';
 /* The order here is the order of the menu and of the previous / next links. */
 export const groups = [
   { title: 'Start', pages: [gettingStarted, variants, customization, theming] },
-  { title: 'Components', pages: [button, input, toggle, card, notif, tooltip, codeWindow, details, sidebar] },
+  {
+    title: 'Components',
+    pages: [button, input, checkbox, radio, toggle, card, notif, alert, progress, kbd, tooltip, codeWindow, details, sidebar],
+  },
   { title: 'Utilities', pages: [corners, frames, fonts] },
   { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi] },
   {

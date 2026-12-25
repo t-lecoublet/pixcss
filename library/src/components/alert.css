@@ -1,0 +1,60 @@
+/*
+ * <div class="alert alert-sky-600 corner-full" role="status">
+ *   <span class="notif">i</span>
+ *   <p>Press F3 to show the coordinates.</p>
+ * </div>
+ *
+ * One color does everything: the border, a light tint of it as background and
+ * a dark shade of it as text. alert-fill uses the plain color as background
+ * instead. A .notif directly inside takes the color of the alert.
+ */
+@layer components {
+  .alert {
+    --pix-alert-value: var(--color-gray-600);
+    --pix-alert-content: white;
+    --pix-alert-fg: color-mix(in oklch, var(--pix-alert-value), black 60%);
+    --pix-background-color: color-mix(in oklch, var(--pix-alert-value), white 85%);
+    --pix-color-top: var(--pix-alert-value);
+    --pix-color-right: var(--pix-alert-value);
+    --pix-color-bottom: var(--pix-alert-value);
+    --pix-color-left: var(--pix-alert-value);
+
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: var(--pix-alert-fg);
+    background-color: var(--pix-background-color);
+
+    > .notif {
+      --pix-notif-value: var(--pix-alert-value);
+      flex: none;
+    }
+
+    &.alert-fill {
+      --pix-background-color: var(--pix-alert-value);
+      --pix-alert-fg: var(--pix-alert-content);
+
+      > .notif {
+        --pix-notif-value: var(--pix-alert-content);
+      }
+    }
+  }
+
+  /* automatic text color of alert-fill, white or black: same rule as .btn */
+  @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+    .alert {
+      --pix-alert-content: oklch(
+        from var(--pix-alert-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+}
+
+@utility alert-* {
+  --pix-alert-value: --value(--color, [color]);
+  --pix-alert-content: --value(--color-*-content);
+}

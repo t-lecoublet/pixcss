@@ -10,6 +10,8 @@ const row = (name) => `<div class="flex flex-wrap items-center gap-4">
   <button class="btn btn-sm btn-outline btn-${name}">outline</button>
   <span class="notif notif-${name} notif-shadow">notif</span>
   <input type="checkbox" checked class="toggle-classic toggle-${name} corner-full" />
+  <input type="checkbox" checked class="checkbox checkbox-${name} corner-full" aria-label="checkbox" />
+  <input type="radio" checked class="radio radio-${name}" aria-label="radio" />
   <div class="corner-full corner-${name} bg-white px-3 py-1">corner</div>
 </div>`;
 
@@ -70,9 +72,26 @@ export default {
             ['btn-{name}', 'button color, shades and text derived'],
             ['notif-{name}', 'label color, shadow derived'],
             ['toggle-{name}', 'active color of a toggle'],
+            ['checkbox-{name} / radio-{name}', 'border and mark of a checkbox or a radio'],
+            ['alert-{name}', 'border of a message, tint and text derived'],
+            ['progress-{name}', 'bar color, track derived'],
+            ['kbd-{name}', 'key color, shades and text derived'],
             ['tooltip-{name}', 'bubble color; also <code>tooltip-bg-</code>, <code>tooltip-text-</code>, <code>tooltip-border-{name}</code>'],
             ['corner-{name}', 'border color; also <code>corner-top-{name}</code> and the three other sides'],
           ],
+        ),
+        p(`The status colors are made for messages and gauges:`),
+        ex(
+          `<div class="alert alert-success corner-full w-full max-w-lg" role="status">
+  <span class="notif notif-shadow cube-font">ok</span>
+  <p>alert-success</p>
+</div>
+<div class="alert alert-fill alert-error corner-full w-full max-w-lg" role="alert">
+  <span class="notif cube-font">x</span>
+  <p>alert-fill alert-error</p>
+</div>
+<progress class="progress progress-warning corner-full max-w-lg" value="60" max="100" aria-label="progress-warning"></progress>`,
+          { stage: 'flex-col' },
         ),
         p(`They are theme colors for Tailwind too, so the usual utilities follow: <code>bg-primary</code>, <code>text-error</code>, <code>border-secondary</code>, <code>ring-accent</code>.`),
         ex(`<div class="bg-primary text-white px-4 py-2">bg-primary</div>
@@ -96,7 +115,7 @@ export default {
 <button class="btn btn-warning corner-full">warning, automatic</button>
 <span class="notif notif-neutral notif-shadow">neutral, with -content</span>
 <span class="notif notif-info notif-shadow">info, automatic</span>`),
-        p(`<code>btn-{name}</code>, <code>notif-{name}</code> and <code>tooltip-{name}</code> read it. As a Tailwind color it also gives <code>text-primary-content</code>, for your own blocks.`),
+        p(`<code>btn-{name}</code>, <code>notif-{name}</code>, <code>tooltip-{name}</code>, <code>checkbox-{name}</code>, <code>kbd-{name}</code> and a filled <code>alert-{name}</code> read it. As a Tailwind color it also gives <code>text-primary-content</code>, for your own blocks.`),
       ],
     },
     {
@@ -264,7 +283,7 @@ export default {
           ['You write', 'You get'],
           [
             ['--color-{name}', 'the color classes of every component, and Tailwind\'s <code>bg-</code>, <code>text-</code>, <code>border-{name}</code>'],
-            ['--color-{name}-content', 'the text color on <code>btn-</code>, <code>notif-</code> and <code>tooltip-{name}</code>'],
+            ['--color-{name}-content', 'the text color on <code>btn-</code>, <code>notif-</code>, <code>tooltip-</code>, <code>checkbox-</code>, <code>kbd-</code> and filled <code>alert-{name}</code>'],
             ['[data-theme="x"] { ... }', 'another theme, applied where the attribute is set'],
             ['@custom-variant x (...)', 'the <code>x:</code> prefix for classes that apply in that theme only'],
             ['@utility btn-{name} { ... }', 'a variant that sets several variables at once'],

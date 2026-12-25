@@ -75,9 +75,8 @@
 }
 
 /* recipe of the Form controls page, named so it can be written as one class */
-@utility checkbox {
-  @apply appearance-none size-6 cursor-pointer bg-white bg-center bg-no-repeat bg-[length:12px_12px];
-  @apply checked:bg-[linear-gradient(#E15F40,#E15F40)] corner-[#421220];
+@utility segment {
+  @apply btn-sm btn-stone-400 has-checked:btn-[#E15F40];
 }
 
 @utility btn-xl {
@@ -86,7 +85,7 @@
 }
 
 /* /docs/theming builds these class names in a loop: name them for Tailwind */
-@source inline("{btn,notif,toggle,corner}-{primary,secondary,accent,neutral,info,success,warning,error}");
+@source inline("{btn,notif,toggle,corner,checkbox,radio,progress,alert,kbd}-{primary,secondary,accent,neutral,info,success,warning,error}");
 
 body {
   font-family: var(--font-sans);

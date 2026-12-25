@@ -15,11 +15,11 @@ export default {
         table(
           ['Class', 'Question', 'Examples'],
           [
-            ['btn', 'What is it?', '<code>btn</code> <code>input</code> <code>notif</code> <code>tooltip</code> <code>card</code>'],
-            ['btn-red-500', 'Which color?', '<code>btn-lime-600</code> <code>notif-[#421220]</code> <code>toggle-primary</code>'],
+            ['btn', 'What is it?', '<code>btn</code> <code>input</code> <code>checkbox</code> <code>notif</code> <code>alert</code> <code>card</code>'],
+            ['btn-red-500', 'Which color?', '<code>btn-lime-600</code> <code>notif-[#421220]</code> <code>alert-primary</code>'],
             ['corner-full', 'Which border?', '<code>corner-void</code> <code>corner-round</code> <code>corner-x</code> <code>corner-y</code>'],
-            ['btn-sm', 'Which size?', '<code>btn-xs</code> <code>btn-lg</code> <code>input-sm</code> <code>toggle-sm</code>'],
-            ['btn-outline', 'Which look?', '<code>btn-square</code> <code>notif-shadow</code> <code>toggle-horizontal</code>'],
+            ['btn-sm', 'Which size?', '<code>btn-xs</code> <code>input-sm</code> <code>checkbox-lg</code> <code>kbd-sm</code>'],
+            ['btn-outline', 'Which look?', '<code>btn-square</code> <code>notif-shadow</code> <code>alert-fill</code>'],
           ],
         ),
         ex(`<button class="btn">btn</button>
@@ -121,6 +121,7 @@ export default {
             ['-lg', '3.5rem (56px)', '<code>btn-lg</code> <code>input-lg</code>'],
           ],
         ),
+        p(`Key caps have a scale of their own, one step smaller (<code>kbd-xs</code> to <code>kbd-lg</code>). Checkboxes and radios have three sizes, counted in pixels of their mark (<code>checkbox-sm</code>, <code>-md</code>, <code>-lg</code>).`),
         ex(
           `<div class="flex gap-2"><input class="input input-xs corner-full w-40" placeholder="input-xs" /><button class="btn btn-xs corner-full">btn-xs</button></div>
 <div class="flex gap-2"><input class="input input-sm corner-full w-40" placeholder="input-sm" /><button class="btn btn-sm corner-full">btn-sm</button></div>
@@ -143,10 +144,10 @@ export default {
         table(
           ['Kind', 'Classes', 'Variants'],
           [
-            ['color', '<code>btn-{color}</code> <code>notif-{color}</code> <code>toggle-{color}</code> <code>tooltip-{color}</code> <code>corner-{color}</code>', 'yes'],
-            ['size', '<code>btn-xs</code> ... <code>btn-lg</code>, <code>input-xs</code> ... <code>input-lg</code>', 'yes'],
+            ['color', '<code>btn-{color}</code> <code>notif-{color}</code> <code>toggle-{color}</code> <code>tooltip-{color}</code> <code>checkbox-{color}</code> <code>radio-{color}</code> <code>progress-{color}</code> <code>alert-{color}</code> <code>kbd-{color}</code> <code>corner-{color}</code>', 'yes'],
+            ['size', '<code>btn-xs</code> ... <code>btn-lg</code>, <code>input-xs</code> ... <code>input-lg</code>, <code>kbd-xs</code> ... <code>kbd-lg</code>, <code>checkbox-sm</code> ... <code>checkbox-lg</code>, <code>radio-sm</code> ... <code>radio-lg</code>', 'yes'],
             ['font', '<code>cube-font</code> <code>cube-font-bold</code> <code>cube-font-mono</code>', 'yes'],
-            ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>corner-reverse</code> <code>btn-outline</code> <code>btn-square</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>tooltip-top</code> ...', 'no'],
+            ['structure', '<code>corner-full</code> <code>corner-void</code> <code>corner-round</code> <code>corner-reverse</code> <code>btn-outline</code> <code>btn-square</code> <code>toggle-horizontal</code> <code>notif-shadow</code> <code>alert-fill</code> <code>progress-flat</code> <code>tooltip-top</code> ...', 'no'],
           ],
           { plain: true },
         ),
