@@ -45,14 +45,19 @@ frames.
 
 Every class of the library is a Tailwind utility: it is written to your CSS
 only when Tailwind finds it in your files, it takes variants (`md:btn`,
-`hover:alert-fill`) and it can go in `@apply`. With no class of the library in
+`hover:alert-fill`, `md:corner-void`) and it can go in `@apply`. With no class of the library in
 use, the import adds about 100 bytes; a button with one corner style adds about
-7 KB before compression (1.2 KB gzipped).
+6 KB before compression (1.2 KB gzipped).
 
 Tailwind looks for class names as plain words, so `input`, `code`, `details`,
 `card`, `alert`, `progress` and `sidebar` are usually found in a project even
 when the component is not used. Their rules cost 1 to 3 KB each and do nothing
 as long as no element carries the class.
+To leave them out, name the ones you do not use (Tailwind 4.1 or later):
+
+```css
+@source not inline("input code details card alert progress sidebar");
+```
 
 Tailwind classes next to a component still win (`btn h-20`, `input w-64`). Your
 own rules that change a component must be outside any layer or be utilities

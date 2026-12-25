@@ -10,11 +10,12 @@
  * that button: it would shrink it back inside, and the two borders would stack.
  *
  * input is a Tailwind utility: nothing is written to the CSS until it is used,
- * and it takes variants (md:input). Every rule weighs one class (the states,
- * the corner styles and the field inside are reached through :where()), so a
- * Tailwind class on the field or on the wrapper still wins; with equal weights
- * the order of the rules below decides, which is why the wrapper and its
- * field come before the states.
+ * and it takes variants (md:input). Every rule weighs one class (the states
+ * and the field inside are reached through :where()), so a Tailwind class on
+ * the field or on the wrapper still wins; with equal weights the order of the
+ * rules below decides, which is why the wrapper and its field come before the
+ * states. The corner style is read from the variables it sets
+ * (--pix-corner-void, see corner.css), not from its class.
  */
 @utility input {
   /* defaults, at zero specificity: a size or variable class always wins over
@@ -32,12 +33,21 @@
     --pix-file-button: --theme(--color-gray-600);
     --pix-file-button-fg: white;
     --pix-input-invalid: --theme(--color-error, --theme(--color-red-600));
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
   }
 
   flex-shrink: 1;
   appearance: none;
-  height: var(--pix-base-height);
+  /* the void border is outside the box: the box is shorter and its left
+     padding smaller by as much, so the field and its text stay in place */
+  height: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
   padding: 0 var(--pix-input-padding);
+  padding-left: calc(var(--pix-input-padding) - var(--pix-border-size) * var(--pix-corner-void));
   font-size: var(--pix-input-font-size);
   line-height: var(--pix-input-leading);
   width: auto;
@@ -50,6 +60,7 @@
      A textarea or a select carrying .input is a field, not a wrapper. */
   &:where(:not(input, textarea, select)) {
     padding: var(--pix-border-size) 0;
+    padding-left: calc((var(--pix-input-padding) - var(--pix-border-size)) * var(--pix-corner-void));
   }
 
   :where(input) {
@@ -71,7 +82,8 @@
   /* the ring takes the dark border shade: the light one is lost on a pale page */
   &:where(:focus, :focus-within) {
     outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
-    outline-offset: 2px;
+    /* around the void border, which is outside the box */
+    outline-offset: calc(2px + var(--pix-border-size) * var(--pix-corner-void));
   }
 
   /*
@@ -91,15 +103,6 @@
   &:where(:disabled, :has(> input:disabled)) {
     cursor: not-allowed;
     opacity: 0.5;
-  }
-
-  &:where(:is(.corner-void, [class*=":corner-void"])) {
-    height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-    padding-left: calc(var(--pix-input-padding) - var(--pix-border-size));
-  }
-
-  &:where(:is(.corner-void, [class*=":corner-void"]):focus, :is(.corner-void, [class*=":corner-void"]):focus-within) {
-    outline-offset: calc(2px + var(--pix-border-size));
   }
 
   /* a button in the wrapper is as tall as the wrapper, whatever its size */

@@ -166,12 +166,16 @@ export default {
             ['component', '<code>btn</code> <code>input</code> <code>checkbox</code> <code>radio</code> <code>toggle-switch</code> <code>toggle-classic</code> <code>tooltip</code> <code>notif</code> <code>alert</code> <code>progress</code> <code>kbd</code> <code>card</code> <code>code</code> <code>details</code> <code>sidebar</code>', 'yes'],
             ['state of a component', '<code>alert-fill</code> <code>progress-flat</code>', 'yes'],
             ['corner size', '<code>corner-round-3</code> <code>corner-round-4</code> <code>corner-round-5</code>', 'yes'],
-            ['corner style', '<code>corner-full</code> <code>corner-void</code> <code>corner-x</code> <code>corner-y</code> <code>corner-round</code>', 'on a plain element'],
+            ['corner style', '<code>corner-full</code> <code>corner-void</code> <code>corner-x</code> <code>corner-y</code> <code>corner-round</code>', 'yes'],
             ['read by a component', '<code>btn-outline</code> <code>btn-square</code> <code>btn-depth</code> <code>notif-shadow</code> <code>notif-widest</code> <code>toggle-horizontal</code> <code>toggle-sm</code> <code>card-image</code> <code>card-expo</code> <code>tooltip-top</code> <code>tooltip-open</code> <code>sidebar-open</code> ..., and the children: <code>card-content</code> <code>sidebar-side</code> ...', 'no'],
           ],
           { plain: true },
         ),
-        note(`A corner style takes variants on a plain element (<code>md:corner-full</code> on a <code>div</code>). On a component that changes size with its corner (buttons, fields, key caps, toggles, checkboxes, the progress bar, the code window), write the style without a variant: the component reads the class, not whether the variant applies.`),
+        p(`A corner style takes variants too, on a plain element and on a component. A button is shorter with <code>corner-void</code> and a switch wider with <code>corner-full</code>: they follow the style that applies, because each corner style sets a few variables that the component reads.`),
+        ex(`<button class="btn btn-slate-600 max-md:corner-round md:corner-full">round, then full from md</button>
+<button class="btn btn-slate-600 max-md:corner-full md:corner-void">full, then void from md</button>
+<input type="checkbox" class="toggle-switch max-md:corner-void md:corner-full" />`),
+        note(`To go from one style to another, give each its own variant, as in <code>max-md:corner-round md:corner-full</code>. With <code>corner-round md:corner-full</code> both apply from <code>md</code> up, and <code>corner-round</code> keeps its margins and side borders.`),
       ],
     },
     {

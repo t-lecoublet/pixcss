@@ -26,7 +26,7 @@ const PROFILES = {
 };
 
 const B = 'var(--pix-border-size)';
-const BASE = 'var(--pix-round-base)';
+const BASE = 'var(--pix-corner-base)';
 /** n pixels, as a term of a calc() */
 const term = (n) => (n === 1 ? B : `${n} * ${B}`);
 /** n pixels, as CSS */
@@ -102,9 +102,9 @@ function build(profile) {
   const layers = [];
 
   // the base of a button with a base (btn-depth): the same shape, lower by
-  // --pix-round-base. First in the list, so painted over the layers below
+  // --pix-corner-base. First in the list, so painted over the layers below
   // where they run through it. Nothing shows while that height is 0.
-  const baseColor = 'var(--pix-round-base-color)';
+  const baseColor = 'var(--pix-corner-base-color)';
   layers.push(layer(baseColor, 'left 0px bottom 0px', '100%', BASE));
   for (let r = 1; r < rows; r++) {
     if (inset[r - 1] === inset[r]) continue;

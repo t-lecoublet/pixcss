@@ -48,3 +48,9 @@
 .check-apply-round {
   @apply corner-round corner-round-3;
 }
+
+/* a component with its corner style: the component reads the variables the
+   corner style sets, so the class does not have to be in the markup */
+.check-apply-btn-corner {
+  @apply btn btn-sm corner-void md:corner-round;
+}

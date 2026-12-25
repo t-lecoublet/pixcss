@@ -30,9 +30,17 @@
     --pix-color-bottom: var(--pix-checkbox-value);
     --pix-color-left: var(--pix-checkbox-value);
 
-    /* internal: the tick color (hidden until checked) and where the grid starts */
+    /* internal: the tick color (hidden until checked) and where the grid
+       starts: after the border, which is inside the box except with
+       corner-void */
     --pix-checkbox-mark: transparent;
-    --pix-checkbox-inset: var(--pix-border-size);
+    --pix-checkbox-inset: calc(var(--pix-border-size) * (1 - var(--pix-corner-void)));
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
 
     /* automatic tick color, white or black: same rule as .btn */
     @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
@@ -50,8 +58,10 @@
   flex: none;
   vertical-align: middle;
   cursor: pointer;
-  width: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-border-size));
-  height: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-border-size));
+  /* nine pixels and the border; the void border is outside the box, so the
+     overall size is the same with every corner style */
+  width: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-checkbox-inset));
+  height: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-checkbox-inset));
   background-color: var(--pix-background-color);
   background-repeat: no-repeat;
   background-image:
@@ -103,23 +113,13 @@
 
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-checkbox-value));
-    outline-offset: 2px;
+    /* around the void border, which is outside the box */
+    outline-offset: calc(2px + var(--pix-border-size) * var(--pix-corner-void));
   }
 
   &:where(:disabled) {
     cursor: not-allowed;
     opacity: 0.5;
-  }
-
-  /* the void border is outside the box: same overall size as corner-full */
-  &:where(:is(.corner-void, [class*=":corner-void"])) {
-    --pix-checkbox-inset: 0px;
-    width: calc(9 * var(--pix-checkbox-pixel));
-    height: calc(9 * var(--pix-checkbox-pixel));
-  }
-
-  &:where(:is(.corner-void, [class*=":corner-void"]):focus-visible) {
-    outline-offset: calc(2px + var(--pix-border-size));
   }
 }
 

@@ -178,7 +178,7 @@ export default {
     <input type="radio" name="named" class="sr-only" /> Squad
   </label>
 </div>`),
-        note(`<code>@apply</code> takes the utilities of the library with their variants: the components (<code>btn</code>, <code>input</code>, <code>notif</code>...), colors, sizes, fonts and <code>corner-reverse</code>. Keep in the markup what a component reads there: its corner style (<code>corner-full</code>) and names such as <code>btn-outline</code>.`),
+        note(`<code>@apply</code> takes the utilities of the library with their variants: the components (<code>btn</code>, <code>input</code>, <code>notif</code>...), colors, sizes, fonts, corner styles and <code>corner-reverse</code>: <code>@apply btn btn-sm corner-void</code> gives the same button as the three classes. Keep in the markup the names a component reads there, such as <code>btn-outline</code>.`),
       ],
     },
   ],

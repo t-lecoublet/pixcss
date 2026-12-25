@@ -14,8 +14,9 @@
  *   display and sets many: it is printed before block, h-12, px-6, text-xs...
  *   and the utilities that only set variables (kbd-sm, kbd-amber-300) are
  *   printed last;
- * - the combinations with a corner style are written with :where(), so they
- *   weigh one class, like h-12, and not two.
+ * - the corner style is read from the variables it sets (--pix-corner-void
+ *   and --pix-corner-round, see corner.css): the sizes are computed in the
+ *   one rule of kbd, which weighs one class, like h-12.
  * One known exception: sr-only, which sets position first, is printed before
  * kbd and loses its height and padding to it.
  */
@@ -33,6 +34,12 @@
     --pix-base-height: 2.5rem;
     --pix-kbd-font-size: --theme(--text-base);
 
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
     /* automatic text color, white or black: same rule as .btn */
     @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
       --pix-kbd-fg: oklch(
@@ -49,29 +56,18 @@
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  min-width: var(--pix-base-height);
-  height: var(--pix-base-height);
-  padding: 0 calc(var(--pix-base-height) / 4);
+  /* The void border is outside the box and the round one is a real border:
+     the box and its padding shrink by as much, so the key keeps the same
+     overall size and its text the same place as with corner-full. */
+  min-width: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
+  height: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
+  padding: 0 calc(var(--pix-base-height) / 4 - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
   font-family: inherit;
   font-size: var(--pix-kbd-font-size);
   line-height: 1;
   white-space: nowrap;
   color: var(--pix-kbd-fg);
   background-color: var(--pix-background-color);
-
-  /* The void border is outside the box and the round one is a real border:
-     shrink the box and its padding, so the key keeps the same overall size
-     and its text the same place as with corner-full. */
-  &:where(:is(.corner-void, [class*=":corner-void"])) {
-    min-width: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-    height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-    padding-inline: calc(var(--pix-base-height) / 4 - var(--pix-border-size));
-  }
-
-  &:where(:is(.corner-round, [class*=":corner-round"])) {
-    height: calc(var(--pix-base-height) - 2 * var(--pix-round) * var(--pix-border-size));
-    padding-inline: calc(var(--pix-base-height) / 4 - var(--pix-border-size));
-  }
 }
 
 /*

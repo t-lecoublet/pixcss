@@ -6,10 +6,12 @@
  *
  * toggle-switch and toggle-classic are Tailwind utilities: nothing is written
  * to the CSS until they are used, and they take variants. toggle-horizontal
- * and toggle-sm are names they read. Every rule weighs one class (the states,
- * the modifiers and the corner styles are written with :where()), so a
- * Tailwind class on the toggle still wins; with equal weights the order of the
- * rules below decides.
+ * and toggle-sm are names they read. Every rule weighs one class (the states
+ * and the modifiers are written with :where()), so a Tailwind class on the
+ * toggle still wins; with equal weights the order of the rules below decides.
+ * The corner style is not read from its class but from the variables it
+ * sets (--pix-corner-full..., see corner.css), so it can come with a variant,
+ * a prefix or an @apply.
  */
 @utility toggle-switch {
   /* defaults, at zero specificity: a color or variable class always wins over
@@ -24,14 +26,30 @@
     --pix-color-bottom: #2e2e2e;
     --pix-color-left: #2e2e2e;
     --pix-switch-color: #fff;
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+    --pix-corner-reverse: 0;
+
+    /* internal: the border of corner-full, which is inside the box */
+    --pix-switch-inset: calc(var(--pix-border-size) * var(--pix-corner-full));
   }
 
   position: relative;
   cursor: pointer;
   appearance: none;
-  width: 24px;
-  height: 48px;
-  margin: var(--pix-border-size);
+  /* corner-full draws inside the box: the box grows by the border and takes
+     the place of the margin, so a switch is as big with any corner style */
+  width: calc(24px + 2 * var(--pix-switch-inset));
+  height: calc(48px + 2 * var(--pix-switch-inset));
+  margin: calc(var(--pix-border-size) - var(--pix-switch-inset));
+  /* corner-round on a switch: without its two side borders */
+  border: none;
+  /* corner-full with corner-reverse: a switch without its lines */
+  --pix-corner-line: calc(var(--pix-border-size) * (1 - var(--pix-corner-reverse)));
   background: linear-gradient(
     var(--pix-deg),
     var(--pix-gradient-dark) 0%,
@@ -65,8 +83,8 @@
     position: absolute;
     height: 16px;
     aspect-ratio: 1;
-    bottom: calc(100% - 20px);
-    left: calc(100% - 20px);
+    bottom: calc(100% - 20px - var(--pix-switch-inset));
+    left: calc(100% - 20px - var(--pix-switch-inset));
     width: auto;
     opacity: 0.85;
     /* a pixel ring, not a rounded border: four lines and four corner pixels
@@ -86,25 +104,18 @@
   }
 
   &:where(:checked)::before {
-    bottom: 4px;
+    bottom: calc(4px + var(--pix-switch-inset));
     width: 2px;
     left: calc(50% - 1px);
     background-image: none;
     background-color: var(--pix-switch-color);
   }
 
+  /* the ring goes around what sticks out of the box: the void border, or
+     the height of a round corner */
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
-    outline-offset: 2px;
-  }
-
-  /* the ring goes around what sticks out of the box */
-  &:where(:is(.corner-void, [class*=":corner-void"]):focus-visible) {
-    outline-offset: calc(2px + var(--pix-border-size));
-  }
-
-  &:where(:is(.corner-round, [class*=":corner-round"]):focus-visible) {
-    outline-offset: calc(2px + var(--pix-round) * var(--pix-border-size));
+    outline-offset: calc(2px + var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
   }
 
   &:where(:disabled) {
@@ -112,33 +123,10 @@
     opacity: 0.5;
   }
 
-  &:where(:is(.corner-full, [class*=":corner-full"])) {
-    width: calc(24px + 2 * var(--pix-border-size));
-    height: calc(48px + 2 * var(--pix-border-size));
-    margin: 0;
-  }
-
-  /* Only the plain class: corner-reverse takes variants, and the second
-     spelling would also match hover:corner-reverse while not hovered. So with
-     a prefix (tw:corner-reverse) this rule does not apply. */
-  &:where(:is(.corner-full, [class*=":corner-full"]).corner-reverse) {
-    box-shadow: none;
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]))::before {
-    bottom: calc(100% - 20px - var(--pix-border-size));
-    left: calc(100% - 20px - var(--pix-border-size));
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]):checked)::before {
-    bottom: calc(4px + var(--pix-border-size));
-    left: calc(50% - 1px);
-  }
-
   &:where(.toggle-horizontal) {
     --pix-deg: 90deg;
-    width: 48px;
-    height: 24px;
+    width: calc(48px + 2 * var(--pix-switch-inset));
+    height: calc(24px + 2 * var(--pix-switch-inset));
   }
 
   &:where(.toggle-horizontal:checked) {
@@ -155,19 +143,6 @@
     width: 16px;
     height: 2px;
   }
-
-  &:where(.toggle-horizontal:is(.corner-full, [class*=":corner-full"])) {
-    width: calc(48px + 2 * var(--pix-border-size));
-    height: calc(24px + 2 * var(--pix-border-size));
-  }
-
-  /* corner-round on a switch: no side border and no shadow, on the box and on
-     the layer that draws the corner */
-  &:where(:is(.corner-round, [class*=":corner-round"])),
-  &:where(:is(.corner-round, [class*=":corner-round"]))::after {
-    box-shadow: none !important;
-    border: none;
-  }
 }
 
 @utility toggle-classic {
@@ -182,14 +157,25 @@
     --pix-color-right: #000;
     --pix-color-bottom: #000;
     --pix-color-left: #000;
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* internal: 3px with corner-full, 0px without. The border of
+       corner-full is inside the box: the track is that much bigger on each
+       side and the knob that much further in. */
+    --pix-toggle-inset: calc(3px * var(--pix-corner-full));
   }
 
   position: relative;
   cursor: pointer;
   appearance: none;
-  width: 48px;
-  height: 18px;
-  margin: 6px 3px;
+  width: calc(48px + 2 * var(--pix-toggle-inset));
+  height: calc(18px + 2 * var(--pix-toggle-inset));
+  margin: calc(6px - var(--pix-toggle-inset)) calc(3px - var(--pix-toggle-inset));
   background: var(--pix-gradient-dark);
 
   /* the color only: "all" would also animate the focus ring */
@@ -203,10 +189,10 @@
   &::before {
     content: "";
     position: absolute;
-    height: calc(100% + 6px);
+    height: calc(100% + 6px - 2 * var(--pix-toggle-inset));
     aspect-ratio: 1;
-    bottom: -3px;
-    left: 0;
+    bottom: calc(var(--pix-toggle-inset) - 3px);
+    left: var(--pix-toggle-inset);
     background: #000;
     transition: left 0.15s;
     box-shadow:
@@ -220,10 +206,10 @@
   &::after {
     content: "";
     position: absolute;
-    height: 100%;
+    height: calc(100% - 2 * var(--pix-toggle-inset));
     aspect-ratio: 1;
-    bottom: 0;
-    left: 3px;
+    bottom: var(--pix-toggle-inset);
+    left: calc(3px + var(--pix-toggle-inset));
     background: #fff;
     transition: left 0.15s;
     box-shadow:
@@ -234,17 +220,17 @@
   }
 
   &:where(:checked)::before {
-    left: calc(100% - 23px);
+    left: calc(100% - 23px - var(--pix-toggle-inset));
   }
 
   &:where(:checked)::after {
-    left: calc(100% - 20px);
+    left: calc(100% - 20px - var(--pix-toggle-inset));
   }
 
   /* the knob sticks out of the track by 6px, the ring goes around it */
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
-    outline-offset: 8px;
+    outline-offset: calc(8px - var(--pix-toggle-inset));
   }
 
   &:where(:disabled) {
@@ -253,61 +239,17 @@
   }
 
   &:where(.toggle-sm) {
-    height: 12px;
-    margin: 9px;
-    width: 36px;
+    height: calc(12px + 2 * var(--pix-toggle-inset));
+    margin: calc(9px - var(--pix-toggle-inset));
+    width: calc(36px + 2 * var(--pix-toggle-inset));
   }
 
   &:where(.toggle-sm:checked)::before {
-    left: calc(100% - 18px);
+    left: calc(100% - 18px - var(--pix-toggle-inset));
   }
 
   &:where(.toggle-sm:checked)::after {
-    left: calc(100% - 15px);
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"])) {
-    height: 24px;
-    margin: 3px 0;
-    width: 54px;
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]):focus-visible) {
-    outline-offset: 5px;
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]))::before {
-    height: 100%;
-    bottom: 0;
-    left: 3px;
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]))::after {
-    height: calc(100% - 6px);
-    bottom: 3px;
-    left: 6px;
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]):checked)::before {
-    left: calc(100% - 26px);
-  }
-
-  &:where(:is(.corner-full, [class*=":corner-full"]):checked)::after {
-    left: calc(100% - 23px);
-  }
-
-  &:where(.toggle-sm:is(.corner-full, [class*=":corner-full"])) {
-    height: 18px;
-    margin: 6px;
-    width: 42px;
-  }
-
-  &:where(.toggle-sm:is(.corner-full, [class*=":corner-full"]):checked)::before {
-    left: calc(100% - 21px);
-  }
-
-  &:where(.toggle-sm:is(.corner-full, [class*=":corner-full"]):checked)::after {
-    left: calc(100% - 18px);
+    left: calc(100% - 15px - var(--pix-toggle-inset));
   }
 }
 

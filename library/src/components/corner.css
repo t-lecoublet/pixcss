@@ -5,35 +5,83 @@
  * instance.
  *
  * The five styles are Tailwind utilities: a style that is not used is not
- * written to the CSS, and with a prefix they are tw:corner-full and so on.
- * Everything they declare is at zero specificity (:where(&)), so the component
- * on the same element and any Tailwind class win over them, as they did when
- * the styles were in the components layer: m-4 over the margin of corner-void,
- * shadow-none over the lines.
+ * written to the CSS, with a prefix they are tw:corner-full and so on, and
+ * they take variants (md:corner-void) and @apply.
  *
- * A component that changes with the corner style finds it by its class, in
- * both spellings, plain and with a prefix:
- *   &:where(:is(.corner-void, [class*=":corner-void"]))
- * The second form also matches a class with a variant (md:corner-void)
- * whether the variant applies or not: use one corner style per element, without
- * a variant, on the components that adapt to it (buttons, fields, toggles...).
+ * What a style draws is declared at zero specificity (:where(&)), so the
+ * component on the same element and any Tailwind class win over it: m-4 over
+ * the margin of corner-void, shadow-none over the lines.
+ *
+ * What a style says about itself is a few variables, at the normal weight of
+ * a class. A component that changes with its corner style (a button is
+ * shorter with corner-void, a switch wider with corner-full) reads them and
+ * never looks at the class, so it follows a variant, a prefix or an @apply:
+ *
+ *   --pix-corner-full / -void / -round   1 for the style in use, 0 for the
+ *                                        others: height: calc(3rem - 2 *
+ *                                        var(--pix-border-size) *
+ *                                        var(--pix-corner-void))
+ *   --pix-corner-shadow                  the lines, as a box-shadow list
+ *   --pix-corner-shadow-base             the same list, with a band under the
+ *                                        element (see --pix-corner-base)
+ *   --pix-corner-align                   center when the corner makes the box
+ *                                        shorter than a line of text
+ *   --pix-corner-reverse                 1 with corner-reverse
+ *
+ * Each style sets all of them, so the last style that applies decides. A
+ * component that reads them first sets them back to "no corner" in its
+ * :where(&) block (they are inherited, and the parent may have a corner).
+ *
+ * In the other direction, a component can ask three things of its corner:
+ *   --pix-corner-base, --pix-corner-base-color   height and color of a band
+ *                                        under the element, which follows the
+ *                                        shape of the corner (btn-depth, which
+ *                                        then uses --pix-corner-shadow-base)
+ *   --pix-corner-line                    thickness of the lines of
+ *                                        corner-full (a switch hides them)
+ *   --pix-corner-transition              duration for the fill of
+ *                                        corner-round (a button on hover)
  */
 @utility corner-full {
+  --pix-corner-full: 1;
+  --pix-corner-void: 0;
+  --pix-corner-round: 0;
+  --pix-corner-align: normal;
+  --pix-corner-shadow:
+    inset 0 var(--pix-corner-line) var(--pix-edge-top),
+    inset 0 calc(var(--pix-corner-line) * -1) var(--pix-edge-bottom),
+    inset var(--pix-corner-line) 0 var(--pix-edge-left),
+    inset calc(var(--pix-corner-line) * -1) 0 var(--pix-edge-right);
+  --pix-corner-shadow-base: var(--pix-corner-shadow), 0 var(--pix-corner-base) var(--pix-corner-base-color);
+
   :where(&) {
     --pix-edge-top: var(--pix-color-top);
     --pix-edge-right: var(--pix-color-right);
     --pix-edge-bottom: var(--pix-color-bottom);
     --pix-edge-left: var(--pix-color-left);
+    --pix-corner-line: var(--pix-border-size);
 
-    box-shadow:
-      inset 0 var(--pix-border-size) var(--pix-edge-top),
-      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
-      inset var(--pix-border-size) 0 var(--pix-edge-left),
-      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
+    box-shadow: var(--pix-corner-shadow);
   }
 }
 
+/* the lines are outside the box: the base goes under the three lower ones */
 @utility corner-void {
+  --pix-corner-full: 0;
+  --pix-corner-void: 1;
+  --pix-corner-round: 0;
+  --pix-corner-align: normal;
+  --pix-corner-shadow:
+    0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
+    0 var(--pix-border-size) var(--pix-edge-bottom),
+    calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
+    var(--pix-border-size) 0 var(--pix-edge-right);
+  --pix-corner-shadow-base:
+    var(--pix-corner-shadow),
+    0 calc(var(--pix-border-size) + var(--pix-corner-base)) var(--pix-corner-base-color),
+    calc(var(--pix-border-size) * -1) var(--pix-corner-base) var(--pix-corner-base-color),
+    var(--pix-border-size) var(--pix-corner-base) var(--pix-corner-base-color);
+
   :where(&) {
     --pix-edge-top: var(--pix-color-top);
     --pix-edge-right: var(--pix-color-right);
@@ -41,37 +89,47 @@
     --pix-edge-left: var(--pix-color-left);
 
     margin: var(--pix-border-size);
-    box-shadow:
-      0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
-      0 var(--pix-border-size) var(--pix-edge-bottom),
-      calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
-      var(--pix-border-size) 0 var(--pix-edge-right);
+    box-shadow: var(--pix-corner-shadow);
   }
 }
 
 @utility corner-x {
+  --pix-corner-full: 0;
+  --pix-corner-void: 0;
+  --pix-corner-round: 0;
+  --pix-corner-align: normal;
+  --pix-corner-shadow:
+    inset 0 var(--pix-border-size) var(--pix-edge-top),
+    inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom);
+  --pix-corner-shadow-base: var(--pix-corner-shadow), 0 var(--pix-corner-base) var(--pix-corner-base-color);
+
   :where(&) {
     --pix-edge-top: var(--pix-color-top);
     --pix-edge-right: var(--pix-color-right);
     --pix-edge-bottom: var(--pix-color-bottom);
     --pix-edge-left: var(--pix-color-left);
 
-    box-shadow:
-      inset 0 var(--pix-border-size) var(--pix-edge-top),
-      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom);
+    box-shadow: var(--pix-corner-shadow);
   }
 }
 
 @utility corner-y {
+  --pix-corner-full: 0;
+  --pix-corner-void: 0;
+  --pix-corner-round: 0;
+  --pix-corner-align: normal;
+  --pix-corner-shadow:
+    inset var(--pix-border-size) 0 var(--pix-edge-left),
+    inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
+  --pix-corner-shadow-base: var(--pix-corner-shadow), 0 var(--pix-corner-base) var(--pix-corner-base-color);
+
   :where(&) {
     --pix-edge-top: var(--pix-color-top);
     --pix-edge-right: var(--pix-color-right);
     --pix-edge-bottom: var(--pix-color-bottom);
     --pix-edge-left: var(--pix-color-left);
 
-    box-shadow:
-      inset var(--pix-border-size) 0 var(--pix-edge-left),
-      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right);
+    box-shadow: var(--pix-corner-shadow);
   }
 }
 
@@ -89,10 +147,18 @@
  * corner; corner-round-3, corner-round-4... (at the end of this file) set
  * them for bigger ones. They come from tools/corner-round.mjs.
  *
- * --pix-round-base is for an element standing on a base (btn-depth): the
- * same shape, drawn that much lower in --pix-round-base-color.
+ * --pix-corner-base is for an element standing on a base (btn-depth): the
+ * same shape, drawn that much lower in --pix-corner-base-color.
  */
 @utility corner-round {
+  --pix-corner-full: 0;
+  --pix-corner-void: 0;
+  --pix-corner-round: 1;
+  --pix-corner-align: center;
+  /* the part of the base that is under the two side borders */
+  --pix-corner-shadow: 0 var(--pix-corner-base) var(--pix-corner-base-color);
+  --pix-corner-shadow-base: var(--pix-corner-shadow);
+
   :where(&) {
     --pix-edge-top: var(--pix-color-top);
     --pix-edge-right: var(--pix-color-right);
@@ -103,25 +169,24 @@
     --pix-round: 2;
     --pix-round-clip: polygon(calc(100% - var(--pix-border-size)) 0px, calc(100% - var(--pix-border-size)) var(--pix-border-size), 100% var(--pix-border-size), 100% calc(100% - var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - var(--pix-border-size)) 100%, var(--pix-border-size) 100%, var(--pix-border-size) calc(100% - var(--pix-border-size)), 0px calc(100% - var(--pix-border-size)), 0px var(--pix-border-size), var(--pix-border-size) var(--pix-border-size), var(--pix-border-size) 0px);
     --pix-round-layers:
-      linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / 100% var(--pix-round-base) no-repeat,
-      linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-      linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+      linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / 100% var(--pix-corner-base) no-repeat,
+      linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+      linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
       linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / 100% var(--pix-border-size) no-repeat,
-      linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+      linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
       linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px top 0px / var(--pix-border-size) calc(2 * var(--pix-border-size)) no-repeat,
-      linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+      linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
       linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px top 0px / var(--pix-border-size) calc(2 * var(--pix-border-size)) no-repeat,
-      linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat;
-    --pix-round-base: 0px;
-    --pix-round-base-color: transparent;
+      linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat;
+    --pix-corner-base: 0px;
+    --pix-corner-base-color: transparent;
 
     position: relative;
     isolation: isolate;
     margin-block: calc(var(--pix-round) * var(--pix-border-size));
     border-left: var(--pix-border-size) solid var(--pix-edge-left);
     border-right: var(--pix-border-size) solid var(--pix-edge-right);
-    /* the part of the base that is under the two side borders */
-    box-shadow: 0 var(--pix-round-base) var(--pix-round-base-color);
+    box-shadow: var(--pix-corner-shadow);
   }
 
   :where(&)::after {
@@ -130,11 +195,13 @@
     z-index: -1;
     inset-inline: 0;
     top: calc(var(--pix-round) * var(--pix-border-size) * -1);
-    bottom: calc(var(--pix-round) * var(--pix-border-size) * -1 - var(--pix-round-base));
+    bottom: calc(var(--pix-round) * var(--pix-border-size) * -1 - var(--pix-corner-base));
     background: var(--pix-round-layers);
     /* its own declaration: it is kept even if a border color is missing */
     background-color: var(--pix-background-color);
     clip-path: var(--pix-round-clip);
+    /* a component that animates its fill gives the duration (btn on hover) */
+    transition: background-color var(--pix-corner-transition, 0s);
   }
 }
 
@@ -223,6 +290,8 @@
   --pix-edge-right: var(--pix-color-left);
   --pix-edge-bottom: var(--pix-color-top);
   --pix-edge-left: var(--pix-color-right);
+  /* for the component that wants to know (see the top of this file) */
+  --pix-corner-reverse: 1;
 }
 
 /*
@@ -237,15 +306,15 @@
   --pix-round: 2;
   --pix-round-clip: polygon(calc(100% - var(--pix-border-size)) 0px, calc(100% - var(--pix-border-size)) var(--pix-border-size), 100% var(--pix-border-size), 100% calc(100% - var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - var(--pix-border-size)) 100%, var(--pix-border-size) 100%, var(--pix-border-size) calc(100% - var(--pix-border-size)), 0px calc(100% - var(--pix-border-size)), 0px var(--pix-border-size), var(--pix-border-size) var(--pix-border-size), var(--pix-border-size) 0px);
   --pix-round-layers:
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / 100% var(--pix-round-base) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / 100% var(--pix-corner-base) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / 100% var(--pix-border-size) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px top 0px / var(--pix-border-size) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px top 0px / var(--pix-border-size) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat;
+    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat;
 }
 
 /* profile 3 1 1 0 */
@@ -253,19 +322,19 @@
   --pix-round: 3;
   --pix-round-clip: polygon(calc(100% - 2 * var(--pix-border-size)) 0px, calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size), 100% var(--pix-border-size), 100% calc(100% - var(--pix-border-size)), calc(100% - 2 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - 2 * var(--pix-border-size)) 100%, calc(2 * var(--pix-border-size)) 100%, calc(2 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), 0px calc(100% - var(--pix-border-size)), 0px var(--pix-border-size), calc(2 * var(--pix-border-size)) var(--pix-border-size), calc(2 * var(--pix-border-size)) 0px);
   --pix-round-layers:
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / 100% var(--pix-round-base) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / 100% var(--pix-corner-base) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / 100% var(--pix-border-size) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px top 0px / var(--pix-border-size) calc(3 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px top 0px / var(--pix-border-size) calc(3 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left var(--pix-border-size) top 0px / var(--pix-border-size) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left var(--pix-border-size) bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left var(--pix-border-size) bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) right var(--pix-border-size) top 0px / var(--pix-border-size) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) right var(--pix-border-size) bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat;
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) right var(--pix-border-size) bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat;
 }
 
 /* profile 4 2 1 1 0 */
@@ -273,21 +342,21 @@
   --pix-round: 4;
   --pix-round-clip: polygon(calc(100% - 3 * var(--pix-border-size)) 0px, calc(100% - 3 * var(--pix-border-size)) var(--pix-border-size), calc(100% - var(--pix-border-size)) var(--pix-border-size), calc(100% - var(--pix-border-size)) calc(2 * var(--pix-border-size)), 100% calc(2 * var(--pix-border-size)), 100% calc(100% - 2 * var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - 2 * var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - 3 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - 3 * var(--pix-border-size)) 100%, calc(3 * var(--pix-border-size)) 100%, calc(3 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), var(--pix-border-size) calc(100% - var(--pix-border-size)), var(--pix-border-size) calc(100% - 2 * var(--pix-border-size)), 0px calc(100% - 2 * var(--pix-border-size)), 0px calc(2 * var(--pix-border-size)), var(--pix-border-size) calc(2 * var(--pix-border-size)), var(--pix-border-size) var(--pix-border-size), calc(3 * var(--pix-border-size)) var(--pix-border-size), calc(3 * var(--pix-border-size)) 0px);
   --pix-round-layers:
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / 100% var(--pix-round-base) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / 100% var(--pix-corner-base) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / 100% var(--pix-border-size) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / calc(3 * var(--pix-border-size)) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) right 0px top 0px / calc(3 * var(--pix-border-size)) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) right 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) right 0px bottom 0px / calc(3 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px top 0px / var(--pix-border-size) calc(4 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(4 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(4 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px top 0px / var(--pix-border-size) calc(4 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(4 * var(--pix-border-size) + var(--pix-round-base)) no-repeat;
+    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(4 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat;
 }
 
 /* profile 5 3 2 1 1 0 */
@@ -295,27 +364,27 @@
   --pix-round: 5;
   --pix-round-clip: polygon(calc(100% - 4 * var(--pix-border-size)) 0px, calc(100% - 4 * var(--pix-border-size)) var(--pix-border-size), calc(100% - 2 * var(--pix-border-size)) var(--pix-border-size), calc(100% - 2 * var(--pix-border-size)) calc(2 * var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(2 * var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(3 * var(--pix-border-size)), 100% calc(3 * var(--pix-border-size)), 100% calc(100% - 3 * var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - 3 * var(--pix-border-size)), calc(100% - var(--pix-border-size)) calc(100% - 2 * var(--pix-border-size)), calc(100% - 2 * var(--pix-border-size)) calc(100% - 2 * var(--pix-border-size)), calc(100% - 2 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - 4 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(100% - 4 * var(--pix-border-size)) 100%, calc(4 * var(--pix-border-size)) 100%, calc(4 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(2 * var(--pix-border-size)) calc(100% - var(--pix-border-size)), calc(2 * var(--pix-border-size)) calc(100% - 2 * var(--pix-border-size)), var(--pix-border-size) calc(100% - 2 * var(--pix-border-size)), var(--pix-border-size) calc(100% - 3 * var(--pix-border-size)), 0px calc(100% - 3 * var(--pix-border-size)), 0px calc(3 * var(--pix-border-size)), var(--pix-border-size) calc(3 * var(--pix-border-size)), var(--pix-border-size) calc(2 * var(--pix-border-size)), calc(2 * var(--pix-border-size)) calc(2 * var(--pix-border-size)), calc(2 * var(--pix-border-size)) var(--pix-border-size), calc(4 * var(--pix-border-size)) var(--pix-border-size), calc(4 * var(--pix-border-size)) 0px);
   --pix-round-layers:
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / 100% var(--pix-round-base) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
-    linear-gradient(var(--pix-round-base-color), var(--pix-round-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / 100% var(--pix-corner-base) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) left 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
+    linear-gradient(var(--pix-corner-base-color), var(--pix-corner-base-color)) right 0px bottom 0px / var(--pix-border-size) calc(3 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / 100% var(--pix-border-size) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / 100% calc(var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) left 0px top 0px / calc(4 * var(--pix-border-size)) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) left 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-top), var(--pix-edge-top)) right 0px top 0px / calc(4 * var(--pix-border-size)) calc(2 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) right 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-bottom), var(--pix-edge-bottom)) right 0px bottom 0px / calc(4 * var(--pix-border-size)) calc(2 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px top 0px / calc(2 * var(--pix-border-size)) calc(3 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(3 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(3 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px top 0px / calc(2 * var(--pix-border-size)) calc(3 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(3 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / calc(2 * var(--pix-border-size)) calc(3 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px top 0px / var(--pix-border-size) calc(5 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(5 * var(--pix-border-size) + var(--pix-round-base)) no-repeat,
+    linear-gradient(var(--pix-edge-left), var(--pix-edge-left)) left 0px bottom 0px / var(--pix-border-size) calc(5 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat,
     linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px top 0px / var(--pix-border-size) calc(5 * var(--pix-border-size)) no-repeat,
-    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(5 * var(--pix-border-size) + var(--pix-round-base)) no-repeat;
+    linear-gradient(var(--pix-edge-right), var(--pix-edge-right)) right 0px bottom 0px / var(--pix-border-size) calc(5 * var(--pix-border-size) + var(--pix-corner-base)) no-repeat;
 }
 
 /* ---- end of the generated part ---- */

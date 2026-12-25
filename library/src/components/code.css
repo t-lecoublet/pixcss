@@ -22,12 +22,21 @@
     --pix-color-bottom: var(--pix-code-frame);
     --pix-color-left: var(--pix-code-frame);
     --pix-color-right: var(--pix-code-frame);
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* internal: room for the border, which is inside the box except with corner-void */
+    --pix-code-inset: calc(var(--pix-border-size) * (1 - var(--pix-corner-void)));
   }
 
   background-color: var(--pix-code-accent);
   position: relative;
   min-height: 100px;
-  padding: var(--pix-border-size);
+  padding: var(--pix-code-inset);
 
   :where(pre)::before,
   :where(header) {
@@ -70,9 +79,9 @@
 
   :where(pre)::before {
     position: absolute;
-    top: var(--pix-border-size);
-    left: var(--pix-border-size);
-    width: calc(100% - 2 * var(--pix-border-size));
+    top: var(--pix-code-inset);
+    left: var(--pix-code-inset);
+    width: calc(100% - 2 * var(--pix-code-inset));
   }
 
   :where(header) {
@@ -97,16 +106,6 @@
 
   > :where(pre:last-child) {
     padding-bottom: 15px;
-  }
-
-  &:where(:is(.corner-void, [class*=":corner-void"])) {
-    padding: 0;
-
-    :where(pre)::before {
-      width: 100%;
-      left: 0;
-      top: 0;
-    }
   }
 }
 

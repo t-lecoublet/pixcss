@@ -3,10 +3,12 @@
  *
  * btn is a Tailwind utility: nothing is written to the CSS until it is used,
  * and it takes variants (md:btn) and @apply. btn-outline, btn-square and
- * btn-depth are names read by .btn. Every rule weighs one class (the states,
- * the modifiers and the corner styles are written with :where()), so a
- * Tailwind class on the button still wins; with equal weights the order of
- * the rules below decides.
+ * btn-depth are names read by .btn. Every rule weighs one class (the states
+ * and the modifiers are written with :where()), so a Tailwind class on the
+ * button still wins; with equal weights the order of the rules below decides.
+ * The corner style is not read from its class but from the variables it
+ * sets (--pix-corner-void..., see corner.css), so it can come with a variant
+ * (md:corner-void), a prefix or an @apply.
  */
 @utility btn {
   /* defaults, at zero specificity: a color, size or variable class always
@@ -28,6 +30,14 @@
     --pix-base-height: 3rem;
     --pix-btn-font-size: --theme(--text-base);
     --pix-btn-transition-duration: 0.2s;
+
+    /* no corner, until a corner style on the button says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+    --pix-corner-align: initial;
+    --pix-corner-shadow-base: initial;
 
     /*
      * Automatic text color: white on the button color, black once it is light.
@@ -67,12 +77,24 @@
   line-height: 1.5;
   letter-spacing: 0.05em;
 
+  /*
+   * How far the corner sticks out above and below the box: one border with
+   * corner-void, the height of the corner with corner-round, nothing with the
+   * others. The box gives that height back, so a button is as tall with any
+   * corner style.
+   */
+  --pix-btn-out: calc(var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
+
   padding: 0 calc(var(--pix-base-height) / 2);
-  height: var(--pix-base-height);
+  height: calc(var(--pix-base-height) - 2 * var(--pix-btn-out));
   background-color: var(--pix-background-color);
   align-items: center;
+  /* center with corner-round: a big corner leaves a box shorter than a line of text */
+  align-content: var(--pix-corner-align, normal);
 
   transition: background-color var(--pix-btn-transition-duration);
+  /* the fill of corner-round is on another layer: it follows at the same speed */
+  --pix-corner-transition: var(--pix-btn-transition-duration);
 
   /* hover changes the variable, so corner-round's ::after follows */
   &:where(:hover) {
@@ -108,7 +130,7 @@
   /* keyboard focus: a ring outside the border, --pix-focus-color to change it */
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-btn-value));
-    outline-offset: 2px;
+    outline-offset: calc(2px + var(--pix-btn-out));
   }
 
   /*
@@ -151,35 +173,12 @@
     stroke-width: 2;
   }
 
-  &:where(:is(.corner-void, [class*=":corner-void"])) {
-    height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-  }
-
-  /* the void border is outside the box, the ring goes around it */
-  &:where(:is(.corner-void, [class*=":corner-void"]):focus-visible) {
-    outline-offset: calc(2px + var(--pix-border-size));
-  }
-
-  /* the corner sticks out above and below: the box gives that height back */
-  &:where(:is(.corner-round, [class*=":corner-round"])) {
-    height: calc(var(--pix-base-height) - 2 * var(--pix-round) * var(--pix-border-size));
-    /* with a big corner the box is shorter than a line of text: keep it centered */
-    align-content: center;
-  }
-
-  &:where(:is(.corner-round, [class*=":corner-round"]):focus-visible) {
-    outline-offset: calc(2px + var(--pix-round) * var(--pix-border-size));
-  }
-
-  &:where(:is(.corner-round, [class*=":corner-round"]))::after {
-    transition: background-color var(--pix-btn-transition-duration);
-  }
-
   /*
    * btn-depth: the button stands on a base, a dark band under it, and a
-   * press pushes it into the base. The band is one more line in the box
-   * shadow of each corner style (a filter would also shadow the focus
-   * ring), and the margin keeps its room in the layout. Not for
+   * press pushes it into the base. The corner style draws the band, since it
+   * knows its own shape (--pix-corner-shadow-base is its lines and the band,
+   * as high as --pix-corner-base); without a corner style it is a plain
+   * shadow. The margin keeps its room in the layout. Not for
    * btn-outline, which has nothing to stand on.
    */
   &:where(.btn-depth:not(.btn-outline)) {
@@ -187,68 +186,22 @@
     --pix-btn-depth-color: color-mix(in oklch, var(--pix-btn-value), black 65%);
     /* what is left of the base once the button has sunk */
     --pix-btn-base: max(0px, var(--pix-btn-depth) - var(--pix-btn-sink, 0px));
+    --pix-corner-base: var(--pix-btn-base);
+    --pix-corner-base-color: var(--pix-btn-depth-color);
 
-    margin-bottom: var(--pix-btn-depth);
-    box-shadow: 0 var(--pix-btn-base) var(--pix-btn-depth-color);
-  }
-
-  &:where(.btn-depth:not(.btn-outline):is(.corner-full, [class*=":corner-full"])) {
-    box-shadow:
-      inset 0 var(--pix-border-size) var(--pix-edge-top),
-      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
-      inset var(--pix-border-size) 0 var(--pix-edge-left),
-      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
-      0 var(--pix-btn-base) var(--pix-btn-depth-color);
-  }
-
-  /* corner-x and corner-y are matched as whole words: with a prefix,
-     tw:corner-yellow-300 also starts with tw:corner-y */
-  &:where(.btn-depth:not(.btn-outline):is(.corner-x, [class$=":corner-x"], [class*=":corner-x "])) {
-    box-shadow:
-      inset 0 var(--pix-border-size) var(--pix-edge-top),
-      inset 0 calc(var(--pix-border-size) * -1) var(--pix-edge-bottom),
-      0 var(--pix-btn-base) var(--pix-btn-depth-color);
-  }
-
-  &:where(.btn-depth:not(.btn-outline):is(.corner-y, [class$=":corner-y"], [class*=":corner-y "])) {
-    box-shadow:
-      inset var(--pix-border-size) 0 var(--pix-edge-left),
-      inset calc(var(--pix-border-size) * -1) 0 var(--pix-edge-right),
-      0 var(--pix-btn-base) var(--pix-btn-depth-color);
-  }
-
-  /* the border is outside the box: the base goes under its three lower lines */
-  &:where(.btn-depth:not(.btn-outline):is(.corner-void, [class*=":corner-void"])) {
-    margin-bottom: calc(var(--pix-border-size) + var(--pix-btn-depth));
-    box-shadow:
-      0 calc(var(--pix-border-size) * -1) var(--pix-edge-top),
-      0 var(--pix-border-size) var(--pix-edge-bottom),
-      calc(var(--pix-border-size) * -1) 0 var(--pix-edge-left),
-      var(--pix-border-size) 0 var(--pix-edge-right),
-      0 calc(var(--pix-border-size) + var(--pix-btn-base)) var(--pix-btn-depth-color),
-      calc(var(--pix-border-size) * -1) var(--pix-btn-base) var(--pix-btn-depth-color),
-      var(--pix-border-size) var(--pix-btn-base) var(--pix-btn-depth-color);
-  }
-
-  /* corner-round draws the base itself, following its corner */
-  &:where(.btn-depth:not(.btn-outline):is(.corner-round, [class*=":corner-round"])) {
-    --pix-round-base: var(--pix-btn-base);
-    --pix-round-base-color: var(--pix-btn-depth-color);
-    margin-bottom: calc(var(--pix-round) * var(--pix-border-size) + var(--pix-btn-depth));
+    margin-bottom: calc(var(--pix-btn-out) + var(--pix-btn-depth));
+    box-shadow: var(--pix-corner-shadow-base, 0 var(--pix-btn-base) var(--pix-btn-depth-color));
   }
 
   &:where(.btn-square) {
     padding: 0;
     display: grid;
     place-items: center;
-    width: var(--pix-base-height);
+    /* the void border is outside the box: shrink the width like the height */
+    width: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
     aspect-ratio: 1 / 1;
   }
 
-  /* the void border is outside the box: shrink the width like the height */
-  &:where(.btn-square:is(.corner-void, [class*=":corner-void"])) {
-    width: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
-  }
 
   /*
    * Disabled: <button disabled>, or aria-disabled="true" on a link (which

@@ -1,4 +1,4 @@
-import { p, ex, note, table } from '../helpers';
+import { p, ex, code, note, table } from '../helpers';
 
 export default {
   slug: 'corners',
@@ -135,13 +135,41 @@ export default {
       ],
     },
     {
+      id: 'own-component',
+      title: 'In your own component',
+      items: [
+        p(`A button is shorter with <code>corner-void</code>, whose lines are outside the box, and a switch is wider with <code>corner-full</code>. The components do not look for the class: each corner style sets a few variables, and they compute their size from them. So the style can come with a variant (<code>md:corner-void</code>), a prefix or an <code>@apply</code>, and your own component can do the same.`),
+        table(
+          ['Variable', 'Value'],
+          [
+            ['--pix-corner-full', '1 with <code>corner-full</code>, 0 with another style'],
+            ['--pix-corner-void', '1 with <code>corner-void</code>, 0 with another style'],
+            ['--pix-corner-round', '1 with <code>corner-round</code>, 0 with another style'],
+            ['--pix-round', 'with <code>corner-round</code>: the height of the corner, in borders (2 by default)'],
+            ['--pix-corner-reverse', '1 with <code>corner-reverse</code>'],
+          ],
+        ),
+        code(`@utility chip {
+  /* no corner, unless a corner style on the chip says otherwise: the
+     variables are inherited, and a parent may have a corner */
+  :where(&) {
+    --pix-corner-void: 0;
+  }
+
+  /* 2rem in all, with the lines of corner-void (outside the box) or without */
+  height: calc(2rem - 2 * var(--pix-border-size) * var(--pix-corner-void));
+}`),
+        note(`The <code>:where(&)</code> block weighs nothing, so the value set by the corner style wins, whatever the order of the classes.`),
+      ],
+    },
+    {
       id: 'reference',
       title: 'Reference',
       items: [
         table(
           ['Class', 'Role'],
           [
-            ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style; take variants on a plain element (<code>md:corner-full</code>), one style without variant on a component'],
+            ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style; take variants (<code>md:corner-full</code>)'],
             ['corner-round-3 / corner-round-4 / corner-round-5', 'with <code>corner-round</code>: a corner 3, 4 or 5 pixels wide; <code>corner-round-2</code> is the default; take variants'],
             ['corner-reverse', 'swap top with bottom and left with right; takes variants'],
             ['corner-{color}', 'color of the four lines'],

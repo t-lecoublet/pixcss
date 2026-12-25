@@ -58,6 +58,10 @@ export default {
       items: [
         p(`Every class of the library is a Tailwind utility, like <code>flex</code> or <code>px-4</code>: Tailwind writes it to your CSS only when it finds it in your files. A project that uses the button and one corner style gets the button and that corner style, nothing else. With no class of the library in use, the import adds about 100 bytes.`),
         note(`Tailwind looks for class names as plain words. <code>input</code>, <code>code</code>, <code>details</code>, <code>card</code>, <code>alert</code>, <code>progress</code> or <code>sidebar</code> are words a project often contains (an <code>&lt;input&gt;</code> tag, the word "code" in a text), so their rules are usually written even when you do not use the component: 1 to 3 KB each before compression, and no effect on the page as long as no element carries the class.`),
+        p(`To leave them out, name the components you do not use. Tailwind (4.1 or later) then never writes these classes:`),
+        code(`@import "tailwindcss";
+@import "pixcss";
+@source not inline("input code details card alert progress sidebar");`, 'css', 'app.css'),
         p(`The components can also be imported one by one, after the two files every component relies on. It no longer saves weight; it only limits which class names exist.`),
         code(`@import "tailwindcss";
 @import "pixcss/components/theme";
