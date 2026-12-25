@@ -11,15 +11,24 @@
 /** A paragraph (HTML allowed). */
 export const p = (html) => ({ type: 'p', html });
 
-/** A live example: preview + code from one string. `stage` adds classes to the preview area. */
-export const ex = (code, options = {}) => ({ type: 'example', code: code.trim(), ...options });
+/**
+ * A live example: preview + code from one string.
+ * Options: `stage` adds classes to the preview area, `js` is a script printed
+ * under the HTML and run on the preview (it must find its elements by id).
+ */
+export const ex = (code, options = {}) => ({
+  type: 'example',
+  code: code.trim(),
+  ...options,
+  js: options.js?.trim(),
+});
 
-/** Code only, no preview. lang: xml | css | plaintext */
+/** Code only, no preview. lang: xml | css | js | plaintext */
 export const code = (source, lang = 'css', label) => ({
   type: 'code',
   code: source.trim(),
   lang,
-  label: label ?? { xml: 'HTML', css: 'CSS', plaintext: 'Terminal' }[lang],
+  label: label ?? { xml: 'HTML', css: 'CSS', js: 'JavaScript', plaintext: 'Terminal' }[lang],
 });
 
 /** A highlighted remark. */

@@ -79,6 +79,7 @@ export default {
           { stage: 'pt-14' },
         ),
         p(`A color named <code>--color-{name}-content</code> is the text color used on top of <code>--color-{name}</code>. It is optional: without it the library picks black or white by itself.`),
+        p(`<a href="/docs/theming">Theming</a> goes further: a full set of named colors, several themes on one site and a variant per theme.`),
       ],
     },
     {
@@ -165,6 +166,7 @@ export default {
 <button class="btn btn-danger corner-round">Delete</button>
 <button class="btn btn-outline btn-danger">Delete</button>
 <button class="btn btn-slate-600 hover:btn-danger corner-full">Danger on hover</button>`),
+        p(`More examples, for borders and sizes too, in <a href="/docs/theming#own-variants">Theming</a>.`),
       ],
     },
     {

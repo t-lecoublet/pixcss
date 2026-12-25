@@ -11,3 +11,4 @@
 @source inline("btn-xs btn-sm md:btn-md btn-lg input-xs input-sm sm:input-md");
 @source inline("tooltip tooltip-left tooltip-bg-orange-500 tooltip-text-white tooltip-border-purple-600 tooltip-cube-font");
 @source inline("card card-expo code sidebar border-custom border-custom-wood before:border-image-width-[30px] cube-font cube-font-mono");
+@source inline("corner-transparent corner-top-transparent hover:corner-left-transparent corner-current corner-bottom-current md:corner-right-current");

@@ -56,14 +56,14 @@ export default {
       items: [
         p(`A frame around real content. The outset of the frame is not part of the layout: leave a margin around the element.`),
         ex(
-          `<section class="border-custom border-custom-wood before:border-image-width-[40px] before:pointer-events-none bg-[#f4e3c1] w-80 p-8 text-center">
+          `<section class="border-custom border-custom-wood before:border-image-width-[40px] bg-[#f4e3c1] w-80 p-8 text-center">
   <h3 class="cube-font-bold text-2xl mb-2">Quest complete</h3>
   <p class="cube-font mb-4">You found the lost pickaxe.</p>
   <button class="btn btn-sm btn-[#3c8527] corner-full">Claim</button>
 </section>`,
           { stage: 'p-14' },
         ),
-        note(`The frame is a layer that covers the whole element, so it catches the clicks. When the panel holds buttons, links or fields, add <code>before:pointer-events-none</code> as above.`),
+        note(`The frame is a layer drawn over the element, but it lets the pointer through: buttons, links and fields under it stay clickable.`),
       ],
     },
     {

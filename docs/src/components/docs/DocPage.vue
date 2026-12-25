@@ -46,6 +46,7 @@ function onClick(event) {
             :code="item.code"
             :preview="item.preview"
             :stage="item.stage"
+            :js="item.js"
           />
 
           <div v-else-if="item.type === 'code'" class="doc-example">

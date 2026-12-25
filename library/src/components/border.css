@@ -12,6 +12,8 @@
 	height: 100%;
 	z-index: 1;
 	border: 30px solid transparent;
+	/* the frame is only a decoration: let clicks reach the content under it */
+	pointer-events: none;
 
 }
 

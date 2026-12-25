@@ -51,8 +51,9 @@
       }
     }
 
-    /* Wrapper mode: the borders are on the wrapper, the field inside is bare */
-    &:not(input) {
+    /* Wrapper mode: the borders are on the wrapper, the field inside is bare.
+       A textarea or a select carrying .input is a field, not a wrapper. */
+    &:not(input, textarea, select) {
       padding: var(--pix-border-size) 0;
     }
 

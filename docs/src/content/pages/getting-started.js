@@ -38,6 +38,8 @@ export default {
         list([
           `<a href="/docs/variants">Variants</a> explains the logic shared by all components: border styles, the four sides, colors, sizes.`,
           `<a href="/docs/customization">Customization</a> lists the CSS variables and shows how to change them globally or locally.`,
+          `<a href="/docs/theming">Theming</a> shows how to name your colors (primary, secondary...) and switch between themes.`,
+          `<a href="/docs/recipe-forms">Recipes</a> and <a href="/docs/js-carousel">Extra JS</a> are ready-to-copy pieces built with the library.`,
           `Each component page ends with a table of its classes and variables.`,
         ]),
       ],

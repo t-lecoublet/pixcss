@@ -10,19 +10,83 @@
   --pix-color-bottom: #421220;
   --pix-color-left: #421220;
 
-  /* theme colors of this site: btn-primary, notif-secondary, corner-primary...
-     A matching --color-*-content sets the text color (see /docs/customization) */
+  /* Theme colors of this site: btn-primary, notif-secondary, corner-accent...
+     A matching --color-*-content sets the text color; without it the text is
+     black or white automatically. Explained in /docs/theming. */
   --color-primary: #e15f40;
   --color-primary-content: #ffffff;
   --color-secondary: #ffc565;
   --color-secondary-content: #421220;
+  --color-accent: #3c8527;
+  --color-accent-content: #ffffff;
+  --color-neutral: #421220;
+  --color-neutral-content: #fbeace;
+  --color-surface: #fff8ea;
+  --color-surface-content: #421220;
+  --color-info: #3b82c4;
+  --color-success: #5aa02c;
+  --color-warning: #f2b632;
+  --color-error: #c92f53;
 }
 
-/* a home-made variant, shown in /docs/customization */
+/* two more themes: the same names with other values (shown in /docs/theming) */
+[data-theme="forest"] {
+  --color-primary: #2f6b3a;
+  --color-primary-content: #f1f7e8;
+  --color-secondary: #d9b23c;
+  --color-secondary-content: #1d2a16;
+  --color-accent: #8b5a2b;
+  --color-accent-content: #fff4e0;
+  --color-neutral: #1d2a16;
+  --color-neutral-content: #e6efd8;
+  --color-surface: #eef4e2;
+  --color-surface-content: #1d2a16;
+  --pix-border-size: 4px;
+}
+
+[data-theme="night"] {
+  --color-primary: #8f7bff;
+  --color-primary-content: #120f24;
+  --color-secondary: #33d6c5;
+  --color-secondary-content: #0b2622;
+  --color-accent: #ff6fb1;
+  --color-accent-content: #2a0b1a;
+  --color-neutral: #c9c3f0;
+  --color-neutral-content: #16122b;
+  --color-surface: #16122b;
+  --color-surface-content: #e9e6ff;
+}
+
+/* a Tailwind variant per theme: forest:btn-accent, night:corner-secondary... */
+@custom-variant forest (&:where([data-theme="forest"], [data-theme="forest"] *));
+@custom-variant night (&:where([data-theme="night"], [data-theme="night"] *));
+
+/* home-made variants, shown in /docs/theming and /docs/customization */
 @utility btn-danger {
   --pix-btn-value: var(--color-red-700);
   --pix-btn-fg: var(--color-red-50);
 }
+
+@utility corner-ink {
+  --pix-color-top: var(--color-neutral);
+  --pix-color-right: var(--color-neutral);
+  --pix-color-bottom: var(--color-neutral);
+  --pix-color-left: var(--color-neutral);
+}
+
+/* recipe of the Form controls page, named so it can be written as one class */
+@utility checkbox {
+  @apply appearance-none size-6 cursor-pointer bg-white bg-center bg-no-repeat bg-[length:12px_12px];
+  @apply checked:bg-[linear-gradient(#E15F40,#E15F40)] corner-[#421220];
+}
+
+@utility btn-xl {
+  --pix-base-height: 4.5rem;
+  --pix-btn-font-size: var(--text-2xl);
+}
+
+/* /docs/theming builds these class names in a loop: name them for Tailwind */
+@source inline("{btn,notif,toggle,corner}-{primary,secondary,accent,neutral,info,success,warning,error}");
 
 body {
   font-family: var(--font-sans);
@@ -131,6 +195,14 @@ body {
     white-space: nowrap;
   }
 
+  /* on a phone a long chip may be wider than the page: let it break */
+  @media (width < 40rem) {
+    .doc-prose code {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
   .doc-prose a,
   .doc-table a {
     color: #a93015;
@@ -184,7 +256,8 @@ body {
     background-color: #34101f;
   }
 
-  .doc-stage + .doc-code {
+  .doc-stage + .doc-code,
+  .doc-code + .doc-code {
     border-top: 3px solid #421220;
   }
 
@@ -397,6 +470,14 @@ body {
 .doc-code .hljs-number,
 .doc-code .hljs-built_in {
   color: #ffc565 !important;
+  font-weight: 400;
+}
+
+.doc-code .hljs-title,
+.doc-code .hljs-property,
+.doc-code .hljs-variable,
+.doc-code .hljs-literal {
+  color: #ffb199 !important;
   font-weight: 400;
 }
 

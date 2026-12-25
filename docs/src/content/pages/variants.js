@@ -42,7 +42,7 @@ export default {
         list([
           `a color of your Tailwind theme: <code>btn-red-500</code>, <code>notif-lime-400</code>;`,
           `an arbitrary color in brackets: <code>btn-[#3c8527]</code>, <code>btn-[rgb(60_133_39)]</code>;`,
-          `a named color you added to the theme: <code>btn-primary</code> (see <a href="/docs/customization#theme-colors">Customization</a>).`,
+          `a named color you added to the theme: <code>btn-primary</code> (see <a href="/docs/theming">Theming</a>).`,
         ]),
       ],
     },

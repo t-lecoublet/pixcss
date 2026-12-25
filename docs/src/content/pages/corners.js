@@ -57,9 +57,14 @@ export default {
         ex(`<div class="corner-full corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">raised</div>
 <div class="corner-full corner-top-zinc-600 corner-right-zinc-600 corner-bottom-white corner-left-white bg-zinc-300 px-6 py-4">sunken</div>
 <div class="corner-void corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">raised, void</div>`),
-        p(`A transparent side hides a line. <code>transparent</code> is not a theme color, so it goes in brackets: <code>corner-top-[transparent]</code>. Here <code>corner-x</code> keeps only its bottom line, as an underline.`),
-        ex(`<a href="#" class="corner-x corner-top-[transparent] corner-bottom-[#E15F40] px-1 py-2 cube-font text-xl">A pixel underline</a>
-<div class="corner-full corner-[transparent] corner-left-[#E15F40] bg-white px-6 py-3">A quote bar</div>`),
+        p(`Two keywords are accepted in place of a color, on the four lines or on one side. <code>transparent</code> hides a line: here <code>corner-x</code> keeps only its bottom line, as an underline.`),
+        ex(`<a href="#" class="corner-x corner-top-transparent corner-bottom-[#E15F40] px-1 py-2 cube-font text-xl">A pixel underline</a>
+<div class="corner-full corner-transparent corner-left-[#E15F40] bg-white px-6 py-3">A quote bar</div>`),
+        p(`<code>current</code> follows the text color, so one class colors the text and its border together, hover included.`),
+        ex(`<span class="corner-full corner-current text-[#E15F40] px-4 py-2">text-[#E15F40]</span>
+<span class="corner-full corner-current text-[#3c8527] px-4 py-2">text-[#3c8527]</span>
+<a href="#" class="corner-void corner-current text-[#421220] hover:text-[#E15F40] px-4 py-2 transition-colors">Hover me</a>
+<span class="corner-x corner-top-transparent corner-bottom-current text-sky-700 px-1 py-2">corner-bottom-current</span>`),
       ],
     },
     {
@@ -125,6 +130,8 @@ export default {
             ['corner-reverse', 'swap top with bottom and left with right'],
             ['corner-{color}', 'color of the four lines'],
             ['corner-top-{color} / -right- / -bottom- / -left-', 'color of one line'],
+            ['corner-transparent / corner-{side}-transparent', 'hide the four lines, or one'],
+            ['corner-current / corner-{side}-current', 'follow the text color'],
           ],
         ),
         table(

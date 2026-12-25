@@ -137,7 +137,12 @@
   }
 }
 
-/* Corner colors: corner-red-500, corner-[#421220], corner-top-blue-500, ... */
+/*
+ * Corner colors: corner-red-500, corner-[#421220], corner-top-blue-500, ...
+ * Two keywords are accepted next to theme and arbitrary colors, like Tailwind's
+ * own color utilities: corner-transparent (hide a line) and corner-current
+ * (follow the text color). Both also exist per side: corner-top-transparent.
+ */
 @utility corner-* {
   --pix-color-top: --value(--color, [color]);
   --pix-color-right: --value(--color, [color]);
@@ -159,4 +164,50 @@
 
 @utility corner-left-* {
   --pix-color-left: --value(--color, [color]);
+}
+
+@utility corner-transparent {
+  --pix-color-top: transparent;
+  --pix-color-right: transparent;
+  --pix-color-bottom: transparent;
+  --pix-color-left: transparent;
+}
+
+@utility corner-top-transparent {
+  --pix-color-top: transparent;
+}
+
+@utility corner-right-transparent {
+  --pix-color-right: transparent;
+}
+
+@utility corner-bottom-transparent {
+  --pix-color-bottom: transparent;
+}
+
+@utility corner-left-transparent {
+  --pix-color-left: transparent;
+}
+
+@utility corner-current {
+  --pix-color-top: currentColor;
+  --pix-color-right: currentColor;
+  --pix-color-bottom: currentColor;
+  --pix-color-left: currentColor;
+}
+
+@utility corner-top-current {
+  --pix-color-top: currentColor;
+}
+
+@utility corner-right-current {
+  --pix-color-right: currentColor;
+}
+
+@utility corner-bottom-current {
+  --pix-color-bottom: currentColor;
+}
+
+@utility corner-left-current {
+  --pix-color-left: currentColor;
 }

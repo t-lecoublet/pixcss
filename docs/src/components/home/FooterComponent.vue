@@ -20,6 +20,9 @@ import { RouterLink } from 'vue-router';
                     <RouterLink to="/docs/getting-started" class="hover:text-white hover:underline">Getting started</RouterLink>
                     <RouterLink to="/docs/variants" class="hover:text-white hover:underline">Variants</RouterLink>
                     <RouterLink to="/docs/customization" class="hover:text-white hover:underline">Customization</RouterLink>
+                    <RouterLink to="/docs/theming" class="hover:text-white hover:underline">Theming</RouterLink>
+                    <RouterLink to="/docs/recipe-forms" class="hover:text-white hover:underline">Recipes</RouterLink>
+                    <RouterLink to="/docs/js-carousel" class="hover:text-white hover:underline">Extra JS</RouterLink>
                 </div>
                 <div class="flex flex-col gap-2">
                     <h4 class="monomaniac-one-regular text-xl tracking-widest text-[#fbe68f] uppercase">Components</h4>
