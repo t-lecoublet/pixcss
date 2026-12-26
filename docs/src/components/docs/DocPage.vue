@@ -1,10 +1,14 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, defineAsyncComponent } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import DocExample from './DocExample.vue';
 import DocCode from './DocCode.vue';
 import ComponentTile from '@/components/ComponentTile.vue';
+import FrameExplorer from './FrameExplorer.vue';
 import { neighbours } from '@/content';
+
+// the tool of one page only: loaded when that page is opened
+const FrameMaker = defineAsyncComponent(() => import('./FrameMaker.vue'));
 
 const props = defineProps({
   page: { type: Object, required: true },
@@ -68,6 +72,10 @@ function onClick(event) {
           <div v-else-if="item.type === 'gallery'" class="doc-gallery">
             <ComponentTile v-for="tile in item.tiles" :key="tile.slug" :tile="tile" />
           </div>
+
+          <FrameExplorer v-else-if="item.type === 'frames'" :frames="item.frames" />
+
+          <FrameMaker v-else-if="item.type === 'frame-maker'" />
 
           <div v-else-if="item.type === 'table'" class="doc-table-wrap">
             <table class="doc-table">

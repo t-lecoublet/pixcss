@@ -40,5 +40,11 @@ export const table = (head, rows, options = {}) => ({ type: 'table', head, rows,
 /** A bullet list (HTML allowed in each entry). */
 export const list = (entries) => ({ type: 'list', entries });
 
+/** The frame explorer: a grid of small squares, the picked frame on a panel, its markup (see content/frames.js). */
+export const frameExplorer = (frames) => ({ type: 'frames', frames });
+
+/** The frame maker tool of /docs/frame-maker. */
+export const frameMaker = () => ({ type: 'frame-maker' });
+
 /** A grid of component tiles (see content/components.js): live preview + link to the page. */
 export const gallery = (tiles) => ({ type: 'gallery', tiles });

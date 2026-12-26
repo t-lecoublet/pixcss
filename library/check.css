@@ -12,7 +12,9 @@
 @source inline("tooltip tooltip-left tooltip-open tooltip-hide tooltip-bg-orange-500 tooltip-text-white tooltip-border-purple-600 tooltip-font-cube tooltip-cube-font");
 @source inline("card card-expo card-image card-content card-title card-tag card-red-500 hover:card-[#421220] code code-[#e15f40] md:code-sky-600");
 @source inline("sidebar sidebar-side sidebar-right sidebar-open sidebar-static details");
-@source inline("border-custom border-custom-golden border-custom-glass border-custom-wood border-custom-blue before:border-image-width-[30px]");
+@source inline("border-custom border-custom-golden border-custom-planks border-custom-wood border-custom-blue before:border-image-width-[30px]");
+@source inline("border-custom-glass border-custom-navy border-custom-cobalt border-custom-azure border-custom-rivet border-custom-bolt border-custom-pastel border-custom-gothic border-custom-lava border-custom-olive border-custom-ice border-custom-parchment border-custom-stone border-custom-royal border-custom-vines");
+@source inline("border-custom-timber border-custom-bamboo border-custom-rope border-custom-chain border-custom-bones border-custom-cobweb border-custom-spikes border-custom-sunflower border-custom-straw border-custom-carrot border-custom-hull border-custom-map border-custom-coins border-custom-neon border-custom-hazard border-custom-pipes border-custom-moss border-custom-carved border-custom-crystal border-custom-brackets border-custom-leaves border-custom-jade border-custom-steel border-custom-plate border-custom-chest border-custom-studs border-custom-lacquer border-custom-crimson border-custom-bevel border-custom-candy");
 @source inline("font-cube font-cube-bold md:font-cube-mono cube-font cube-font-bold cube-font-mono");
 @source inline("corner-transparent corner-top-transparent hover:corner-left-transparent corner-current corner-bottom-current md:corner-right-current");
 @source inline("checkbox checkbox-sm md:checkbox-lg checkbox-red-500 checkbox-[#E15F40] radio radio-lg radio-blue-500 hover:radio-[#E15F40]");

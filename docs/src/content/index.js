@@ -19,6 +19,7 @@ import details from './pages/details';
 import sidebar from './pages/sidebar';
 import corners from './pages/corners';
 import frames from './pages/frames';
+import frameMakerPage from './pages/frame-maker';
 import fonts from './pages/fonts';
 import recipeForms from './pages/recipe-forms';
 import recipeFeedback from './pages/recipe-feedback';
@@ -39,7 +40,7 @@ export const groups = [
     title: 'Components',
     pages: [allComponents, button, input, checkbox, radio, toggle, card, notif, alert, progress, kbd, tooltip, codeWindow, details, sidebar],
   },
-  { title: 'Utilities', pages: [corners, frames, fonts] },
+  { title: 'Utilities', pages: [corners, frames, frameMakerPage, fonts] },
   { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi] },
   {
     title: 'Extra JS',

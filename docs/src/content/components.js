@@ -160,7 +160,7 @@ export const categories = [
       {
         slug: 'frames',
         title: 'Frames',
-        html: `<div class="border-custom border-custom-wood before:border-image-width-[30px] before:border-image-outset-[6px] bg-[#f4e3c1] px-8 py-4 font-cube">wood</div>`,
+        html: `<div class="border-custom border-custom-wood [--pix-frame-scale:1] bg-[#f4e3c1] px-8 py-4 font-cube">wood</div>`,
       },
       {
         slug: 'fonts',
