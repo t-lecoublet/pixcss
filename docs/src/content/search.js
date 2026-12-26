@@ -26,6 +26,8 @@ function itemText(item) {
       return item.entries.map(strip).join(' ');
     case 'table':
       return item.rows.flat().map(strip).join(' ');
+    case 'gallery':
+      return item.tiles.map((tile) => tile.title).join(' ');
     default:
       return '';
   }

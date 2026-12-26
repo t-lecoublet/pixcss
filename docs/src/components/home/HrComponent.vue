@@ -1,55 +1,57 @@
 <script setup>
-
-import IconPixcss from '@/components/icons/IconPixcss.vue';
-
-
 const props = defineProps({
   title: String
 })
-
 </script>
 
 <template>
-    <div class="w-full max-w-full sm:max-w-[1400px] mx-auto flex flex-nowrap justify-between monomaniac-one-regular text-[#421220] text-2xl md:text-3xl lg:text-[2.15rem] tracking-[.2em]">
-        <IconPixcss class="hidden md:block" />
-        <h2 class="underline underline-offset-[12px] decoration-[#E15F40] decoration-[5px] px-0 w-full text-wrap">
-            {{ props.title }}
-        </h2>
-        <IconPixcss  class="hidden md:block" />
-    </div>
+    <h2 class="section-title monomaniac-one-regular">
+        <span>{{ props.title }}</span>
+    </h2>
 </template>
 
 <style scoped>
-h2 {
+/* the title of a section of the home page: the word, a short orange line
+   under it, and from the tablet up a thin line on each side that fades out */
+.section-title {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    height: 1rem;
-    white-space: nowrap;
+    gap: 2rem;
     width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: #421220;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    letter-spacing: 0.2em;
+    text-align: center;
+}
+
+.section-title span {
+    /* the letter spacing adds a gap after the last letter: same gap before */
+    padding: 0 0 0.5rem 0.2em;
+    border-bottom: 3px solid #e15f40;
 }
 
 @media (min-width: 768px) {
-    h2::before, h2::after {
-        height: .30rem;
-        width: 100%;
-        flex-grow: 1;
-        content:'';
-        background-color: #34101F;
-    
+    .section-title {
+        font-size: 2.5rem;
     }
 
-    h2::before {
-        margin-right: 3.5rem;
-        margin-left: 1rem;
+    .section-title::before,
+    .section-title::after {
+        content: '';
+        flex: 1;
+        height: 2px;
     }
 
-    h2::after {
-        margin-left: 3.5rem;
-        margin-right: 1rem;
+    .section-title::before {
+        background: linear-gradient(90deg, transparent, #42122066);
+    }
+
+    .section-title::after {
+        background: linear-gradient(90deg, #42122066, transparent);
     }
 }
 </style>

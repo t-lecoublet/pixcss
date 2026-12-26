@@ -5,7 +5,7 @@ import FooterComponent from '@/components/home/FooterComponent.vue'
 import { onMounted } from 'vue'
 import { setHead, siteDescription } from '@/head'
 
-onMounted(() => setHead('PIX CSS - Pixelart component library for Tailwind CSS', siteDescription))
+onMounted(() => setHead('PIX CSS - Pixelart CSS library for Tailwind 4', siteDescription))
 </script>
 
 <template>

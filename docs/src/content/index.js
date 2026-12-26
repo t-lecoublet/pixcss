@@ -2,6 +2,7 @@ import gettingStarted from './pages/getting-started';
 import variants from './pages/variants';
 import customization from './pages/customization';
 import theming from './pages/theming';
+import allComponents from './pages/components';
 import button from './pages/button';
 import input from './pages/input';
 import checkbox from './pages/checkbox';
@@ -36,7 +37,7 @@ export const groups = [
   { title: 'Start', pages: [gettingStarted, variants, customization, theming] },
   {
     title: 'Components',
-    pages: [button, input, checkbox, radio, toggle, card, notif, alert, progress, kbd, tooltip, codeWindow, details, sidebar],
+    pages: [allComponents, button, input, checkbox, radio, toggle, card, notif, alert, progress, kbd, tooltip, codeWindow, details, sidebar],
   },
   { title: 'Utilities', pages: [corners, frames, fonts] },
   { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi] },

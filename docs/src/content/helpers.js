@@ -39,3 +39,6 @@ export const table = (head, rows, options = {}) => ({ type: 'table', head, rows,
 
 /** A bullet list (HTML allowed in each entry). */
 export const list = (entries) => ({ type: 'list', entries });
+
+/** A grid of component tiles (see content/components.js): live preview + link to the page. */
+export const gallery = (tiles) => ({ type: 'gallery', tiles });

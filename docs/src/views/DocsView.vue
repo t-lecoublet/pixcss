@@ -45,7 +45,7 @@ const burger = ['##########', '..........', '..........', '##########', '.......
 
         <nav class="hidden md:flex items-center gap-6 text-xl uppercase tracking-wider text-[#fbe68f]">
           <RouterLink to="/docs/getting-started" class="hover:text-white">Docs</RouterLink>
-          <RouterLink to="/docs/button" class="hover:text-white">Components</RouterLink>
+          <RouterLink to="/docs/components" class="hover:text-white">Components</RouterLink>
           <RouterLink to="/docs/customization" class="hover:text-white">Customize</RouterLink>
           <a :href="repo" target="_blank" rel="noopener" class="hover:text-white">GitHub</a>
         </nav>

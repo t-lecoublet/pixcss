@@ -120,6 +120,19 @@
   --pix-code-frame: #5d1604;
 }
 
+/* same window in the two other colors of the site (steps of the home page) */
+@utility code-brand-dark {
+  --pix-code-header: #421220;
+  --pix-code-accent: #f8ebd6;
+  --pix-code-frame: #1d060d;
+}
+
+@utility code-brand-gold {
+  --pix-code-header: #ffc565;
+  --pix-code-accent: #f8ebd6;
+  --pix-code-frame: #7a4a06;
+}
+
 @utility btn-xl {
   --pix-base-height: 4.5rem;
   --pix-btn-font-size: var(--text-2xl);
@@ -267,6 +280,15 @@ body {
     color: #e15f40;
   }
 
+  /* grid of component tiles (/docs/components): same stage color as the examples */
+  .doc-gallery {
+    --tile-stage: #d4ba85;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.5rem;
+    margin: 0 6px 2rem 0;
+  }
+
   /* example = preview + code */
   .doc-example {
     border: 3px solid #421220;
@@ -284,7 +306,7 @@ body {
     padding: 2rem;
     overflow-x: auto;
     color: #1f1f1f;
-    background-color: #fff8ea;
+    background-color: #d4ba85;
     background-image:
       linear-gradient(#4212200d 1px, transparent 1px),
       linear-gradient(90deg, #4212200d 1px, transparent 1px);

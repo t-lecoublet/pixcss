@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import DocExample from './DocExample.vue';
 import DocCode from './DocCode.vue';
+import ComponentTile from '@/components/ComponentTile.vue';
 import { neighbours } from '@/content';
 
 const props = defineProps({
@@ -62,6 +63,10 @@ function onClick(event) {
             <ul>
               <li v-for="(entry, i) in item.entries" :key="i" v-html="entry"></li>
             </ul>
+          </div>
+
+          <div v-else-if="item.type === 'gallery'" class="doc-gallery">
+            <ComponentTile v-for="tile in item.tiles" :key="tile.slug" :tile="tile" />
           </div>
 
           <div v-else-if="item.type === 'table'" class="doc-table-wrap">
