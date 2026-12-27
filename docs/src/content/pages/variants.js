@@ -99,7 +99,7 @@ export default {
 <div class="corner-void corner-[#421220] doc-swatch">corner-void</div>
 <div class="corner-x corner-[#421220] doc-swatch">corner-x</div>
 <div class="corner-y corner-[#421220] doc-swatch">corner-y</div>
-<div class="corner-round corner-[#421220] [--pix-background-color:white] doc-swatch">corner-round</div>`,
+<div class="corner-round corner-[#421220] doc-swatch">corner-round</div>`,
           { stage: 'gap-6' },
         ),
         table(

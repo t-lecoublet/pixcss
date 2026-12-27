@@ -139,8 +139,10 @@
  * content (isolation + z-index: -1), sticks out above and below by the
  * height of the corner (--pix-round pixels) and draws the rest: the top and
  * bottom lines and the pixels of the four corners are background layers, and
- * a clip-path cuts the shape. The fill is a real background-color, so it
- * follows --pix-background-color and can be transitioned (hover).
+ * a clip-path cuts the shape. The fill is a real background-color, so it can
+ * be transitioned (hover). It is --pix-background-color, set by a component
+ * or by hand; where nothing sets that variable, it is the background-color
+ * of the element, so a bg-* class is enough on a plain element.
  *
  * The size of the corner is three variables: its height in pixels, its
  * outline and its border pixels. corner-round sets them for the smallest
@@ -197,8 +199,9 @@
     top: calc(var(--pix-round) * var(--pix-border-size) * -1);
     bottom: calc(var(--pix-round) * var(--pix-border-size) * -1 - var(--pix-corner-base));
     background: var(--pix-round-layers);
-    /* its own declaration: it is kept even if a border color is missing */
-    background-color: var(--pix-background-color);
+    /* its own declaration: it is kept even if a border color is missing.
+       inherit, for a pseudo-element, is the color of its element */
+    background-color: var(--pix-background-color, inherit);
     clip-path: var(--pix-round-clip);
     /* a component that animates its fill gives the duration (btn on hover) */
     transition: background-color var(--pix-corner-transition, 0s);

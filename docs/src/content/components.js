@@ -155,7 +155,7 @@ export const categories = [
         title: 'Corners',
         html: `<div class="corner-full corner-[#421220] bg-white px-3 py-2 font-cube">full</div>
 <div class="corner-void corner-[#E15F40] bg-white px-3 py-2 font-cube">void</div>
-<div class="corner-round corner-[#421220] [--pix-background-color:white] px-3 py-1 font-cube">round</div>`,
+<div class="corner-round corner-[#421220] bg-white px-3 py-1 font-cube">round</div>`,
       },
       {
         slug: 'frames',

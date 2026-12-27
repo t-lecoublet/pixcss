@@ -16,7 +16,7 @@ export default {
 <div class="corner-void corner-[#421220] doc-swatch">corner-void</div>
 <div class="corner-x corner-[#421220] doc-swatch">corner-x</div>
 <div class="corner-y corner-[#421220] doc-swatch">corner-y</div>
-<div class="corner-round corner-[#421220] [--pix-background-color:white] doc-swatch">corner-round</div>`,
+<div class="corner-round corner-[#421220] doc-swatch">corner-round</div>`,
           { stage: 'gap-6' },
         ),
         table(
@@ -41,7 +41,7 @@ export default {
 <div class="corner-full corner-[#6d28d9] doc-swatch">#6d28d9</div>
 <div class="corner-full corner-primary doc-swatch">primary</div>
 <div class="corner-void corner-sky-500 doc-swatch">void</div>
-<div class="corner-round corner-amber-500 [--pix-background-color:white] doc-swatch">round</div>`),
+<div class="corner-round corner-amber-500 doc-swatch">round</div>`),
       ],
     },
     {
@@ -103,20 +103,20 @@ export default {
       title: 'Rounded corners',
       items: [
         p(`<code>corner-round</code> cuts a corner two pixels wide. Add <code>corner-round-3</code>, <code>corner-round-4</code> or <code>corner-round-5</code> for a wider one: the number is the width of the corner in pixels, and the steps follow a quarter circle.`),
-        ex(`<div class="corner-round corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round</div>
-<div class="corner-round corner-round-3 corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round-3</div>
-<div class="corner-round corner-round-4 corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round-4</div>
-<div class="corner-round corner-round-5 corner-[#421220] [--pix-background-color:white] px-6 py-1">corner-round-5</div>`, { stage: 'gap-8 py-10' }),
+        ex(`<div class="corner-round corner-[#421220] bg-white px-6 py-1">corner-round</div>
+<div class="corner-round corner-round-3 corner-[#421220] bg-white px-6 py-1">corner-round-3</div>
+<div class="corner-round corner-round-4 corner-[#421220] bg-white px-6 py-1">corner-round-4</div>
+<div class="corner-round corner-round-5 corner-[#421220] bg-white px-6 py-1">corner-round-5</div>`, { stage: 'gap-8 py-10' }),
         p(`The four sides keep their own colors, <code>corner-reverse</code> still flips the light, and the size takes variants: <code>md:corner-round-4</code>. With a bigger pixel the same corners read as real pixel art.`),
-        ex(`<div class="corner-round corner-round-5 corner-top-sky-400 corner-right-lime-500 corner-bottom-rose-500 corner-left-amber-400 [--pix-background-color:white] [--pix-border-size:6px] px-8 py-1">four colors</div>
-<div class="corner-round corner-round-4 corner-[#421220] [--pix-background-color:#fde68a] [--pix-border-size:6px] px-8 py-1">6px pixels</div>
+        ex(`<div class="corner-round corner-round-5 corner-top-sky-400 corner-right-lime-500 corner-bottom-rose-500 corner-left-amber-400 bg-white [--pix-border-size:6px] px-8 py-1">four colors</div>
+<div class="corner-round corner-round-4 corner-[#421220] bg-amber-200 [--pix-border-size:6px] px-8 py-1">6px pixels</div>
 <button class="btn btn-[#E15F40] corner-round corner-round-4">button</button>
 <button class="btn btn-[#E15F40] corner-round corner-round-4 corner-reverse">reversed</button>
 <button class="btn btn-[#3c8527] corner-round corner-round-5 btn-depth">on a base</button>`, { stage: 'gap-8 py-14' }),
-        p(`<code>corner-round</code> draws its top and bottom lines outside the element, as many pixels above and below as the corner is wide (two by default). The fill of that extra area comes from <code>--pix-background-color</code>, not from a <code>bg-*</code> class.`),
-        ex(`<div class="corner-round corner-[#421220] [--pix-background-color:#fde68a] px-6 py-2">--pix-background-color</div>
-<div class="corner-round corner-[#421220] bg-amber-200 px-6 py-2">bg-amber-200 only</div>`),
-        note(`Components set <code>--pix-background-color</code> for you: on a <code>btn</code>, <code>corner-round</code> just works. On a plain element, set the variable as in the first box.`),
+        p(`<code>corner-round</code> draws its top and bottom lines outside the element, as many pixels above and below as the corner is wide (two by default). The fill of that extra area follows the background of the element, so a <code>bg-*</code> class is enough. <code>--pix-background-color</code> does the same job, and it comes first when it is set.`),
+        ex(`<div class="corner-round corner-[#421220] bg-amber-200 px-6 py-2">bg-amber-200</div>
+<div class="corner-round corner-[#421220] [--pix-background-color:#fde68a] px-6 py-2">--pix-background-color</div>`),
+        note(`Components set <code>--pix-background-color</code> for themselves and for what they contain: on a <code>btn</code>, <code>corner-round</code> just works, and a plain rounded element inside a card or an alert takes the fill of that component unless you set the variable on it. Also use the variable for a see-through color: a <code>bg-*</code> class paints the element and the area behind it, so the middle would come out darker than the top and the bottom.`),
       ],
     },
     {
@@ -127,7 +127,7 @@ export default {
         ex(`<div class="corner-full corner-[#421220] [--pix-border-size:1px] doc-swatch">1px</div>
 <div class="corner-full corner-[#421220] doc-swatch">3px</div>
 <div class="corner-full corner-[#421220] [--pix-border-size:6px] doc-swatch">6px</div>
-<div class="corner-round corner-[#421220] [--pix-background-color:white] [--pix-border-size:6px] doc-swatch">6px</div>
+<div class="corner-round corner-[#421220] [--pix-border-size:6px] doc-swatch">6px</div>
 <div class="corner-void corner-[#421220] [--pix-border-size:9px] doc-swatch">9px</div>`,
           { stage: 'gap-8' },
         ),
@@ -201,7 +201,7 @@ export default {
           [
             ['--pix-border-size', '3px', 'thickness of the lines'],
             ['--pix-color-top / -right / -bottom / -left', 'none', 'color of each line'],
-            ['--pix-background-color', 'none', 'fill used by <code>corner-round</code>'],
+            ['--pix-background-color', 'none', 'fill used by <code>corner-round</code>; without it, the background of the element'],
           ],
         ),
       ],
