@@ -5,7 +5,7 @@
  * to that frame (its background, mostly). `to` is the recipe it comes from.
  */
 const slot = (inner = '') =>
-  `<div class="relative size-10 grid place-items-center bg-[#8b8b8b] corner-full corner-top-[#373737] corner-left-[#373737] corner-bottom-white corner-right-white">${inner}</div>`;
+  `<div class="relative size-10 grid place-items-center bg-[#8b8b8b] corner-full corner-reverse">${inner}</div>`;
 const item = (color, count) =>
   `<span class="size-5 ${color}"></span>${count ? `<span class="absolute bottom-0 right-0.5 font-cube text-xs text-white [text-shadow:1px_1px_0_#000]">${count}</span>` : ''}`;
 
@@ -32,7 +32,7 @@ export const scenes = [
     title: 'Inventory',
     to: '/docs/recipe-game-ui#inventory',
     stage: 'bg-[#34101F]',
-    html: `<div class="grid grid-cols-5 gap-1 w-fit p-2 bg-[#c6c6c6] corner-void corner-top-white corner-left-white corner-bottom-[#555] corner-right-[#555]">
+    html: `<div class="grid grid-cols-5 gap-1 w-fit p-2 bg-[#c6c6c6] corner-void corner-tl-white corner-br-[#555]">
   ${slot(item('bg-amber-700', 12))}${slot(item('bg-sky-400', 3))}${slot(item('bg-lime-500', 64))}${slot()}${slot()}
   ${slot(item('bg-zinc-200'))}${slot()}${slot(item('bg-red-500', 7))}${slot()}${slot()}
 </div>`,

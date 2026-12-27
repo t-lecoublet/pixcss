@@ -53,10 +53,15 @@ export default {
 <div class="corner-full corner-[#d4d4d4] corner-right-red-500 doc-swatch">right</div>
 <div class="corner-full corner-[#d4d4d4] corner-bottom-red-500 doc-swatch">bottom</div>
 <div class="corner-full corner-[#d4d4d4] corner-left-red-500 doc-swatch">left</div>`),
-        p(`Two light sides and two dark sides give the classic bevel. Swap them and the block sinks.`),
-        ex(`<div class="corner-full corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">raised</div>
-<div class="corner-full corner-top-zinc-600 corner-right-zinc-600 corner-bottom-white corner-left-white bg-zinc-300 px-6 py-4">sunken</div>
-<div class="corner-void corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">raised, void</div>`),
+        p(`<code>corner-tl-{color}</code>, <code>corner-tr-{color}</code>, <code>corner-br-{color}</code> and <code>corner-bl-{color}</code> color the two sides that meet in a corner: top and left, top and right, bottom and right, bottom and left. When classes disagree on a side, the one that names the fewest sides wins: a side over a pair, a pair over <code>corner-{color}</code>.`),
+        ex(`<div class="corner-full corner-[#d4d4d4] corner-tl-red-500 doc-swatch">tl</div>
+<div class="corner-full corner-[#d4d4d4] corner-tr-red-500 doc-swatch">tr</div>
+<div class="corner-full corner-[#d4d4d4] corner-br-red-500 doc-swatch">br</div>
+<div class="corner-full corner-[#d4d4d4] corner-bl-red-500 doc-swatch">bl</div>`),
+        p(`Two light sides and two dark sides give the classic bevel, in two classes. Swap them and the block sinks.`),
+        ex(`<div class="corner-full corner-tr-white corner-bl-zinc-600 bg-zinc-300 px-6 py-4">raised</div>
+<div class="corner-full corner-tr-zinc-600 corner-bl-white bg-zinc-300 px-6 py-4">sunken</div>
+<div class="corner-void corner-tr-white corner-bl-zinc-600 bg-zinc-300 px-6 py-4">raised, void</div>`),
         p(`Two keywords are accepted in place of a color, on the four lines or on one side. <code>transparent</code> hides a line: here <code>corner-x</code> keeps only its bottom line, as an underline.`),
         ex(`<a href="#" class="corner-x corner-top-transparent corner-bottom-[#E15F40] px-1 py-2 font-cube text-xl">A pixel underline</a>
 <div class="corner-full corner-transparent corner-left-[#E15F40] bg-white px-6 py-3">A quote bar</div>`),
@@ -72,14 +77,25 @@ export default {
       title: 'Reverse',
       items: [
         p(`<code>corner-reverse</code> swaps top with bottom and left with right, without touching the colors. Toggle it to press a block in.`),
-        ex(`<div class="corner-full corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">normal</div>
-<div class="corner-full corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">corner-reverse</div>
+        ex(`<div class="corner-full corner-tr-white corner-bl-zinc-600 bg-zinc-300 px-6 py-4">normal</div>
+<div class="corner-full corner-reverse corner-tr-white corner-bl-zinc-600 bg-zinc-300 px-6 py-4">corner-reverse</div>
 <button class="btn btn-[#E15F40] corner-round">normal</button>
 <button class="btn btn-[#E15F40] corner-round corner-reverse">corner-reverse</button>`),
-        p(`It takes Tailwind variants, so the light can flip on hover, for the time of a press, or from a breakpoint.`),
-        ex(`<div class="corner-full hover:corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">hover:corner-reverse</div>
+        p(`<code>corner-reverse-x</code> and <code>corner-reverse-y</code> are each half of it. They are named after the corner style that draws the same lines: <code>-x</code> swaps top with bottom, <code>-y</code> swaps left with right. A button is lit from the top right: <code>-y</code> moves the light to the top left, <code>-x</code> to the bottom right, and the two together to the bottom left, like <code>corner-reverse</code>.`),
+        ex(`<button class="btn btn-[#E15F40] corner-full">normal</button>
+<button class="btn btn-[#E15F40] corner-full corner-reverse-y">corner-reverse-y</button>
+<button class="btn btn-[#E15F40] corner-full corner-reverse-x">corner-reverse-x</button>
+<button class="btn btn-[#E15F40] corner-full corner-reverse">corner-reverse</button>`),
+        p(`The colors of a border are inherited, so an element inside a panel can take the colors of the panel and reverse them, without naming them again.`),
+        ex(`<div class="flex gap-2 p-3 bg-zinc-300 corner-void corner-tr-white corner-bl-zinc-600">
+  <div class="size-12 bg-zinc-400 corner-full corner-reverse"></div>
+  <div class="size-12 bg-zinc-400 corner-full corner-reverse"></div>
+  <div class="size-12 bg-zinc-400 corner-full corner-reverse"></div>
+</div>`),
+        p(`They take Tailwind variants, so the light can flip on hover, for the time of a press, or from a breakpoint.`),
+        ex(`<div class="corner-full hover:corner-reverse corner-tr-white corner-bl-zinc-600 bg-zinc-300 px-6 py-4">hover:corner-reverse</div>
 <button class="btn btn-[#E15F40] corner-full active:corner-reverse [--pix-btn-press:0px]">active:corner-reverse</button>
-<div class="corner-void md:corner-reverse corner-top-white corner-right-white corner-bottom-zinc-600 corner-left-zinc-600 bg-zinc-300 px-6 py-4">md:corner-reverse</div>`),
+<div class="corner-void md:corner-reverse corner-tr-white corner-bl-zinc-600 bg-zinc-300 px-6 py-4">md:corner-reverse</div>`),
       ],
     },
     {
@@ -146,7 +162,7 @@ export default {
             ['--pix-corner-void', '1 with <code>corner-void</code>, 0 with another style'],
             ['--pix-corner-round', '1 with <code>corner-round</code>, 0 with another style'],
             ['--pix-round', 'with <code>corner-round</code>: the height of the corner, in borders (2 by default)'],
-            ['--pix-corner-reverse', '1 with <code>corner-reverse</code>'],
+            ['--pix-corner-reverse', '1 with <code>corner-reverse</code> (not with <code>corner-reverse-x</code> or <code>-y</code>)'],
           ],
         ),
         code(`@utility chip {
@@ -172,10 +188,12 @@ export default {
             ['corner-full / corner-void / corner-x / corner-y / corner-round', 'border style; take variants (<code>md:corner-full</code>)'],
             ['corner-round-3 / corner-round-4 / corner-round-5', 'with <code>corner-round</code>: a corner 3, 4 or 5 pixels wide; <code>corner-round-2</code> is the default; take variants'],
             ['corner-reverse', 'swap top with bottom and left with right; takes variants'],
+            ['corner-reverse-x / corner-reverse-y', 'swap top with bottom only, or left with right only; take variants'],
             ['corner-{color}', 'color of the four lines'],
             ['corner-top-{color} / -right- / -bottom- / -left-', 'color of one line'],
-            ['corner-transparent / corner-{side}-transparent', 'hide the four lines, or one'],
-            ['corner-current / corner-{side}-current', 'follow the text color'],
+            ['corner-tl-{color} / -tr- / -br- / -bl-', 'color of two lines that meet in a corner: top and left, top and right, bottom and right, bottom and left'],
+            ['corner-transparent / corner-{side}-transparent', 'hide the four lines, one, or two (<code>corner-tl-transparent</code>)'],
+            ['corner-current / corner-{side}-current', 'follow the text color; same sides'],
           ],
         ),
         table(

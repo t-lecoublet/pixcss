@@ -32,7 +32,7 @@ export default {
         p(`The border follows the corner colors, so it can differ from the dot. The inside is <code>--pix-background-color</code>.`),
         ex(`<input type="radio" name="border" checked class="radio radio-[#E15F40] corner-[#421220]" aria-label="Dark border" />
 <input type="radio" name="border" class="radio radio-[#E15F40] corner-[#421220]" aria-label="Dark border" />
-<input type="radio" name="border-2" checked class="radio radio-[#3c8527] corner-top-[#8fd17a] corner-left-[#8fd17a] corner-bottom-[#1f4a14] corner-right-[#1f4a14]" aria-label="Relief" />
+<input type="radio" name="border-2" checked class="radio radio-[#3c8527] corner-tl-[#8fd17a] corner-br-[#1f4a14]" aria-label="Relief" />
 <input type="radio" name="border-3" checked class="radio radio-[#421220] [--pix-background-color:#ffc565]" aria-label="Yellow inside" />`),
         p(`On a dark surface, give it a light color and a transparent inside.`),
         ex(

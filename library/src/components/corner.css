@@ -210,6 +210,9 @@
  * Two keywords are accepted next to theme and arbitrary colors, like Tailwind's
  * own color utilities: corner-transparent (hide a line) and corner-current
  * (follow the text color). Both also exist per side: corner-top-transparent.
+ * When several of these classes meet on one element, the one that names the
+ * fewest sides wins: a side over a pair of sides (corner-tl-*, further down),
+ * a pair over corner-*.
  */
 @utility corner-* {
   --pix-color-top: --value(--color, [color]);
@@ -281,6 +284,72 @@
 }
 
 /*
+ * Two sides that meet in a corner, named like rounded-tl: corner-tl-white is
+ * corner-top-white corner-left-white, and so on for -tr, -br and -bl. A bevel
+ * is two of them: corner-tl-white corner-br-zinc-600. They take the same
+ * values as the classes of one side, transparent and current included.
+ */
+@utility corner-tl-* {
+  --pix-color-top: --value(--color, [color]);
+  --pix-color-left: --value(--color, [color]);
+}
+
+@utility corner-tr-* {
+  --pix-color-top: --value(--color, [color]);
+  --pix-color-right: --value(--color, [color]);
+}
+
+@utility corner-br-* {
+  --pix-color-bottom: --value(--color, [color]);
+  --pix-color-right: --value(--color, [color]);
+}
+
+@utility corner-bl-* {
+  --pix-color-bottom: --value(--color, [color]);
+  --pix-color-left: --value(--color, [color]);
+}
+
+@utility corner-tl-transparent {
+  --pix-color-top: transparent;
+  --pix-color-left: transparent;
+}
+
+@utility corner-tr-transparent {
+  --pix-color-top: transparent;
+  --pix-color-right: transparent;
+}
+
+@utility corner-br-transparent {
+  --pix-color-bottom: transparent;
+  --pix-color-right: transparent;
+}
+
+@utility corner-bl-transparent {
+  --pix-color-bottom: transparent;
+  --pix-color-left: transparent;
+}
+
+@utility corner-tl-current {
+  --pix-color-top: currentColor;
+  --pix-color-left: currentColor;
+}
+
+@utility corner-tr-current {
+  --pix-color-top: currentColor;
+  --pix-color-right: currentColor;
+}
+
+@utility corner-br-current {
+  --pix-color-bottom: currentColor;
+  --pix-color-right: currentColor;
+}
+
+@utility corner-bl-current {
+  --pix-color-bottom: currentColor;
+  --pix-color-left: currentColor;
+}
+
+/*
  * corner-reverse: top swaps with bottom and left with right, so the light
  * comes from the other side. A utility, so it takes variants:
  * active:corner-reverse, hover:corner-reverse, md:corner-reverse...
@@ -292,6 +361,24 @@
   --pix-edge-left: var(--pix-color-right);
   /* for the component that wants to know (see the top of this file) */
   --pix-corner-reverse: 1;
+}
+
+/*
+ * Half a reverse, named after the corner style that draws the same two lines:
+ * corner-reverse-x swaps top with bottom (the lines of corner-x),
+ * corner-reverse-y swaps left with right (the lines of corner-y). With the
+ * light of a button, from the top right, -y sends it to the top left and -x
+ * to the bottom right. The two together draw what corner-reverse draws, but
+ * only corner-reverse sets --pix-corner-reverse.
+ */
+@utility corner-reverse-x {
+  --pix-edge-top: var(--pix-color-bottom);
+  --pix-edge-bottom: var(--pix-color-top);
+}
+
+@utility corner-reverse-y {
+  --pix-edge-right: var(--pix-color-left);
+  --pix-edge-left: var(--pix-color-right);
 }
 
 /*

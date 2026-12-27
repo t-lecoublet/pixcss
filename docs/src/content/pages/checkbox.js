@@ -32,7 +32,7 @@ export default {
         p(`The border follows the corner colors, like everywhere else: one color, or one per side for a relief. The empty box is <code>--pix-background-color</code>.`),
         ex(`<input type="checkbox" checked class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" aria-label="Dark border" />
 <input type="checkbox" class="checkbox checkbox-[#E15F40] corner-full corner-[#421220]" aria-label="Dark border" />
-<input type="checkbox" checked class="checkbox checkbox-[#3c8527] corner-full corner-top-[#8fd17a] corner-left-[#8fd17a] corner-bottom-[#1f4a14] corner-right-[#1f4a14]" aria-label="Relief" />
+<input type="checkbox" checked class="checkbox checkbox-[#3c8527] corner-full corner-tl-[#8fd17a] corner-br-[#1f4a14]" aria-label="Relief" />
 <input type="checkbox" class="checkbox checkbox-[#E15F40] corner-void corner-[#421220] [--pix-background-color:#ffc565]" aria-label="Yellow box" />`),
       ],
     },

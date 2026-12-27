@@ -70,7 +70,7 @@ export default {
         ex(`<button class="btn btn-amber-400 corner-full corner-black">corner-black</button>
 <button class="btn btn-amber-400 corner-void corner-[#421220]">void + color</button>
 <button class="btn btn-[#FBEACE] corner-x corner-bottom-[#f3bb62]">thick bottom</button>
-<button class="btn btn-zinc-800 corner-full corner-top-fuchsia-400 corner-right-fuchsia-400">two sides</button>`),
+<button class="btn btn-zinc-800 corner-full corner-tr-fuchsia-400">two sides</button>`),
       ],
     },
     {

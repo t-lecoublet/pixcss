@@ -1,9 +1,12 @@
 import { p, ex, note } from '../helpers';
 
-const slot = (inner = '', extra = '') =>
-  `<div class="relative size-12 grid place-items-center bg-[#8b8b8b] corner-full corner-top-[#373737] corner-left-[#373737] corner-bottom-white corner-right-white ${extra}">${inner}</div>`;
+const slot = (inner = '', extra = '') => `<div${extra && ` class="${extra}"`}>${inner}</div>`;
 const item = (color, count) =>
-  `<span class="size-6 ${color}"></span>${count ? `<span class="absolute bottom-0 right-1 font-cube text-sm text-white [text-shadow:1px_1px_0_#000]">${count}</span>` : ''}`;
+  `<span class="size-6 ${color}"></span>${count ? `<span class="absolute bottom-0 right-1">${count}</span>` : ''}`;
+/* what every slot is, said once on the panel with Tailwind's child variant */
+const slots = `*:relative *:size-12 *:grid *:place-items-center
+            *:bg-[#8b8b8b] *:corner-full *:corner-reverse`;
+const counts = 'font-cube text-sm text-white [text-shadow:1px_1px_0_#000]';
 
 export default {
   slug: 'recipe-game-ui',
@@ -36,9 +39,13 @@ export default {
       id: 'inventory',
       title: 'Inventory',
       items: [
-        p(`A raised panel holding sunken slots. The two looks are the same four border colors, swapped.`),
+        p(`A raised panel holding sunken slots. Two classes light the panel from the top left: <code>corner-tl-white</code> and <code>corner-br-[#555]</code>. The colors of a border are inherited, so a slot names none: <code>corner-reverse</code> swaps them and the slot sinks.`),
+        p(`The classes that start with <code>*:</code> use the child variant of Tailwind. Written once on the panel, they apply to every slot.`),
         ex(
-          `<div class="grid grid-cols-5 gap-1 w-fit p-2 bg-[#c6c6c6] corner-void corner-top-white corner-left-white corner-bottom-[#555] corner-right-[#555]">
+          `<div class="grid grid-cols-5 gap-1 w-fit p-2 bg-[#c6c6c6]
+            corner-void corner-tl-white corner-br-[#555]
+            ${counts}
+            ${slots}">
   ${slot(item('bg-amber-700', 12))}
   ${slot(item('bg-sky-400', 3))}
   ${slot(item('bg-lime-500', 64))}
@@ -51,9 +58,12 @@ export default {
   ${slot()}
 </div>`,
         ),
-        p(`A hotbar: one row, the selected slot marked by a different border.`),
+        p(`A hotbar: one row, the selected slot marked by a different border. The bar has no border of its own, but it can still carry the colors for its slots: the color classes only set variables.`),
         ex(
-          `<div class="flex gap-1 w-fit p-1 bg-[#1d1b2e]">
+          `<div class="flex gap-1 w-fit p-1 bg-[#1d1b2e]
+            corner-tl-white corner-br-[#373737]
+            ${counts}
+            ${slots}">
   ${slot(item('bg-zinc-200'), 'corner-white')}
   ${slot(item('bg-amber-700', 12))}
   ${slot(item('bg-lime-500', 64))}
