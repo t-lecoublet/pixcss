@@ -56,11 +56,11 @@
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  /* The void border is outside the box and the round one is a real border:
-     the box and its padding shrink by as much, so the key keeps the same
-     overall size and its text the same place as with corner-full. */
-  min-width: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
-  height: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
+  /* corner-void and corner-round are real borders, inside the box: only the
+     padding gives their side borders back. So the key keeps the same size
+     and its text the same place as with corner-full. */
+  min-width: var(--pix-base-height);
+  height: var(--pix-base-height);
   padding: 0 calc(var(--pix-base-height) / 4 - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
   font-family: inherit;
   font-size: var(--pix-kbd-font-size);
@@ -68,6 +68,8 @@
   white-space: nowrap;
   color: var(--pix-kbd-fg);
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
 }
 
 /*

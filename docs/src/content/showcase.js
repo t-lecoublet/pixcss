@@ -52,11 +52,11 @@ export const scenes = [
   </header>
   <div class="flex items-center gap-2">
     <span class="w-7 font-cube">HP</span>
-    <progress class="progress progress-red-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-3" value="80" max="100" aria-label="Health"></progress>
+    <progress class="progress progress-red-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="80" max="100" aria-label="Health"></progress>
   </div>
   <div class="flex items-center gap-2">
     <span class="w-7 font-cube">MP</span>
-    <progress class="progress progress-blue-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-3" value="35" max="100" aria-label="Mana"></progress>
+    <progress class="progress progress-blue-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="35" max="100" aria-label="Mana"></progress>
   </div>
 </article>`,
   },
@@ -149,7 +149,7 @@ export const scenes = [
   <span class="notif notif-shadow font-cube">i</span>
   <div class="flex-1 flex flex-col gap-2">
     <p><strong>Downloading.</strong> 3 of 5 files.</p>
-    <progress class="progress progress-sky-600 progress-flat corner-void h-3" value="3" max="5" aria-label="Download"></progress>
+    <progress class="progress progress-sky-600 progress-flat corner-void h-4" value="3" max="5" aria-label="Download"></progress>
   </div>
 </div>`,
   },

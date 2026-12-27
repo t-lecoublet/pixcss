@@ -227,6 +227,8 @@ export default {
             ['--pix-color-bottom', 'set by components', 'color of the bottom border line'],
             ['--pix-color-left', 'set by components', 'color of the left border line'],
             ['--pix-background-color', 'set by components', 'fill of the element, used by <code>corner-round</code>'],
+            ['--pix-corner-fill', 'none', 'with <code>corner-void</code>: a background image drawn under the lines'],
+            ['--pix-void-fill', 'set by components', 'with <code>corner-void</code>: the fill color, carried on under the lines; see the <a href="/docs/corners#limits">limits of corners</a>'],
             ['--pix-frame-scale', '2', 'screen pixels for one pixel of a pixel-art <a href="/docs/frames#pixel">frame</a>'],
             ['--pix-focus-color', 'the color of the component', 'keyboard focus ring of buttons, fields, checkboxes, radios and toggles'],
             ['--font-cube', 'system monospace', 'pixel font of <code>font-cube</code>: name yours here, see <a href="/docs/fonts">Fonts</a>'],

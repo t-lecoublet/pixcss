@@ -31,8 +31,8 @@
     --pix-color-left: var(--pix-checkbox-value);
 
     /* internal: the tick color (hidden until checked) and where the grid
-       starts: after the border, which is inside the box except with
-       corner-void */
+       starts: after the lines of corner-full, which are drawn over the box
+       (the border of corner-void is a real one: the grid starts after it) */
     --pix-checkbox-mark: transparent;
     --pix-checkbox-inset: calc(var(--pix-border-size) * (1 - var(--pix-corner-void)));
 
@@ -41,6 +41,11 @@
     --pix-corner-full: 0;
     --pix-corner-void: 0;
     --pix-corner-round: 0;
+    /* and no lines of corner-void among the background layers */
+    --pix-void-image: none;
+    --pix-void-position: 0 0;
+    --pix-void-size: auto;
+    --pix-void-box: padding-box;
 
     /* automatic tick color, white or black: same rule as .btn */
     @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
@@ -58,13 +63,18 @@
   flex: none;
   vertical-align: middle;
   cursor: pointer;
-  /* nine pixels and the border; the void border is outside the box, so the
-     overall size is the same with every corner style */
-  width: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-checkbox-inset));
-  height: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-checkbox-inset));
+  /* nine pixels and the border, with every corner style */
+  width: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-border-size));
+  height: calc(9 * var(--pix-checkbox-pixel) + 2 * var(--pix-border-size));
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
   background-repeat: no-repeat;
+  /* the tick comes after the lines of corner-void, which are in the border */
+  background-origin: var(--pix-void-box), padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, padding-box;
+  background-clip: var(--pix-void-box), padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, padding-box;
   background-image:
+    var(--pix-void-image),
     linear-gradient(var(--pix-checkbox-mark), var(--pix-checkbox-mark)),
     linear-gradient(var(--pix-checkbox-mark), var(--pix-checkbox-mark)),
     linear-gradient(var(--pix-checkbox-mark), var(--pix-checkbox-mark)),
@@ -73,6 +83,7 @@
     linear-gradient(var(--pix-checkbox-mark), var(--pix-checkbox-mark)),
     linear-gradient(var(--pix-checkbox-mark), var(--pix-checkbox-mark));
   background-size:
+    var(--pix-void-size),
     var(--pix-checkbox-pixel) var(--pix-checkbox-pixel),
     var(--pix-checkbox-pixel) var(--pix-checkbox-pixel),
     calc(2 * var(--pix-checkbox-pixel)) var(--pix-checkbox-pixel),
@@ -82,6 +93,7 @@
     calc(2 * var(--pix-checkbox-pixel)) var(--pix-checkbox-pixel);
   /* column and row of each layer in the grid above */
   background-position:
+    var(--pix-void-position),
     calc(var(--pix-checkbox-inset) + 7 * var(--pix-checkbox-pixel))
       calc(var(--pix-checkbox-inset) + 2 * var(--pix-checkbox-pixel)),
     calc(var(--pix-checkbox-inset) + 1 * var(--pix-checkbox-pixel))
@@ -99,22 +111,25 @@
 
   &:where(:checked) {
     --pix-checkbox-mark: var(--pix-checkbox-fg);
+    --pix-void-fill: var(--pix-checkbox-value);
     background-color: var(--pix-checkbox-value);
   }
 
   /* neither checked nor unchecked (set from script): a dash */
   &:where(:indeterminate) {
+    --pix-void-fill: var(--pix-checkbox-value);
     background-color: var(--pix-checkbox-value);
-    background-image: linear-gradient(var(--pix-checkbox-fg), var(--pix-checkbox-fg));
-    background-size: calc(5 * var(--pix-checkbox-pixel)) var(--pix-checkbox-pixel);
-    background-position: calc(var(--pix-checkbox-inset) + 2 * var(--pix-checkbox-pixel))
-      calc(var(--pix-checkbox-inset) + 4 * var(--pix-checkbox-pixel));
+    background-image: var(--pix-void-image), linear-gradient(var(--pix-checkbox-fg), var(--pix-checkbox-fg));
+    background-size: var(--pix-void-size), calc(5 * var(--pix-checkbox-pixel)) var(--pix-checkbox-pixel);
+    background-position:
+      var(--pix-void-position),
+      calc(var(--pix-checkbox-inset) + 2 * var(--pix-checkbox-pixel))
+        calc(var(--pix-checkbox-inset) + 4 * var(--pix-checkbox-pixel));
   }
 
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-checkbox-value));
-    /* around the void border, which is outside the box */
-    outline-offset: calc(2px + var(--pix-border-size) * var(--pix-corner-void));
+    outline-offset: 2px;
   }
 
   &:where(:disabled) {

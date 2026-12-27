@@ -70,7 +70,7 @@ item.addEventListener('click', (event) => {
         list([
           `<code>showModal()</code> blocks the rest of the page and closes on Escape. <code>show()</code> opens the same element without a backdrop and without blocking.`,
           `Tailwind resets the margins of every element, which removes the default centering of a dialog: that is what <code>m-auto</code> restores.`,
-          `<code>corner-void</code> draws outside the box, so the border stays visible on any background. With <code>corner-full</code>, keep some padding.`,
+          `<code>corner-void</code> draws its lines in a border of their own, so nothing inside the dialog covers them. With <code>corner-full</code>, keep some padding.`,
         ]),
         note(`For a panel that slides from the side instead, the <a href="/docs/sidebar">Sidebar</a> component needs no script at all.`),
       ],

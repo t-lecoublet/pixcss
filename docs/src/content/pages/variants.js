@@ -106,13 +106,13 @@ export default {
           ['Class', 'Draws', 'Effect on the size'],
           [
             ['corner-full', 'four lines inside the box', 'none: the border eats into the padding'],
-            ['corner-void', 'four lines outside the box, corners left empty', 'adds a margin of one border'],
+            ['corner-void', 'four lines in a border of their own, corners left empty', 'none on a written size; the content has one border less room on each side'],
             ['corner-x', 'top and bottom lines only', 'none'],
             ['corner-y', 'left and right lines only', 'none'],
-            ['corner-round', 'four lines with the corners cut in steps; <code>corner-round-3</code> to <code>-5</code> for wider corners', 'sticks out above and below by the width of the corner (two borders by default)'],
+            ['corner-round', 'four lines with the corners cut in steps; <code>corner-round-3</code> to <code>-5</code> for wider corners', 'none on a written size; the content has less room above and below, by the width of the corner (two borders by default)'],
           ],
         ),
-        note(`Components compensate for you: a <code>btn</code> is 48px tall on screen whether it is <code>corner-full</code>, <code>corner-void</code> or <code>corner-round</code>, so mixed borders still line up. See <a href="/docs/corners">Corners</a> for the full reference.`),
+        note(`The lines are always inside the box, so mixed borders line up: a <code>btn</code> is 48px tall on screen whether it is <code>corner-full</code>, <code>corner-void</code> or <code>corner-round</code>. See <a href="/docs/corners">Corners</a> for the full reference, and its <a href="/docs/corners#limits">limits</a>.`),
       ],
     },
     {
@@ -171,11 +171,11 @@ export default {
           ],
           { plain: true },
         ),
-        p(`A corner style takes variants too, on a plain element and on a component. A button is shorter with <code>corner-void</code> and a switch wider with <code>corner-full</code>: they follow the style that applies, because each corner style sets a few variables that the component reads.`),
-        ex(`<button class="btn btn-slate-600 max-md:corner-round md:corner-full">round, then full from md</button>
-<button class="btn btn-slate-600 max-md:corner-full md:corner-void">full, then void from md</button>
-<input type="checkbox" class="toggle-switch max-md:corner-void md:corner-full" />`),
-        note(`To go from one style to another, give each its own variant, as in <code>max-md:corner-round md:corner-full</code>. With <code>corner-round md:corner-full</code> both apply from <code>md</code> up, and <code>corner-round</code> keeps its margins and side borders.`),
+        p(`A corner style takes variants too, on a plain element and on a component. A button has less padding with <code>corner-void</code> and a switch is wider with a border than without: they follow the style that applies, because each corner style sets a few variables that the component reads.`),
+        ex(`<button class="btn btn-slate-600 corner-round md:corner-full">round, then full from md</button>
+<button class="btn btn-slate-600 corner-full md:corner-void">full, then void from md</button>
+<input type="checkbox" class="toggle-switch corner-void md:corner-full" />`),
+        note(`The style of the variant takes over entirely: with <code>corner-round md:corner-full</code>, nothing of <code>corner-round</code> is left from <code>md</code> up, neither its border nor its layer.`),
       ],
     },
     {

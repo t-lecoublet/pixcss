@@ -33,24 +33,40 @@
     --pix-corner-void: 0;
     --pix-corner-round: 0;
     --pix-corner-reverse: 0;
+    /* and no lines of corner-void among the background layers */
+    --pix-void-image: none;
+    --pix-void-position: 0 0;
+    --pix-void-size: auto;
+    --pix-void-box: padding-box;
 
     /* internal: the border of corner-full, which is inside the box */
     --pix-switch-inset: calc(var(--pix-border-size) * var(--pix-corner-full));
+    /* internal: what the box counts on each side besides the switch: the
+       lines of corner-full, drawn over it, or the border of corner-void and
+       corner-round */
+    --pix-switch-box: calc(var(--pix-border-size) * (var(--pix-corner-full) + var(--pix-corner-void) + var(--pix-corner-round)));
+    /* internal: the border of corner-round is thicker above and below than
+       on the sides. The marks are placed from inside that border: bring
+       them back to where they are with the other corners. */
+    --pix-switch-inset-y: calc(var(--pix-switch-inset) - var(--pix-border-size) * var(--pix-corner-round) * (var(--pix-round, 1) - 1));
   }
 
   position: relative;
   cursor: pointer;
   appearance: none;
-  /* corner-full draws inside the box: the box grows by the border and takes
-     the place of the margin, so a switch is as big with any corner style */
-  width: calc(24px + 2 * var(--pix-switch-inset));
-  height: calc(48px + 2 * var(--pix-switch-inset));
-  margin: calc(var(--pix-border-size) - var(--pix-switch-inset));
-  /* corner-round on a switch: without its two side borders */
-  border: none;
+  /* every corner draws inside the box: the box grows by the border and
+     takes the place of the margin, so a switch is as big with any corner
+     style */
+  width: calc(24px + 2 * var(--pix-switch-box));
+  height: calc(48px + 2 * var(--pix-switch-box));
+  margin: calc(var(--pix-border-size) - var(--pix-switch-box));
   /* corner-full with corner-reverse: a switch without its lines */
   --pix-corner-line: calc(var(--pix-border-size) * (1 - var(--pix-corner-reverse)));
-  background: linear-gradient(
+  /*
+   * The face of the switch: a gradient, the same in both states with the
+   * colors swapped. --pix-switch-end is the color of its two ends.
+   */
+  --pix-switch-face: linear-gradient(
     var(--pix-deg),
     var(--pix-gradient-dark) 0%,
     var(--pix-gradient-dark) 50%,
@@ -61,10 +77,44 @@
     var(--pix-gradient-dark) 83%,
     var(--pix-gradient-dark) 100%
   );
+  --pix-switch-end: var(--pix-gradient-dark);
+  /*
+   * With corner-void the lines are background layers in the border, and the
+   * face comes after them. Under each line, a strip half a pixel wider
+   * carries on the face (see --pix-void-fill in corner.css, which is one
+   * color and cannot do it for a gradient): the gradient itself along the
+   * two sides it runs along, the color of its ends along the two others.
+   */
+  --pix-switch-line: calc(var(--pix-border-size) * var(--pix-corner-void));
+  --pix-switch-under: calc(var(--pix-switch-line) + 0.5px * var(--pix-corner-void));
+  --pix-switch-cap: linear-gradient(var(--pix-switch-end), var(--pix-switch-end));
+  --pix-switch-under-y: var(--pix-switch-cap);
+  --pix-switch-under-x: var(--pix-switch-face);
+  background-repeat: no-repeat;
+  background-image:
+    var(--pix-void-image),
+    var(--pix-switch-under-y), var(--pix-switch-under-y), var(--pix-switch-under-x), var(--pix-switch-under-x),
+    var(--pix-switch-face);
+  background-position:
+    var(--pix-void-position),
+    left var(--pix-switch-line) top 0px,
+    left var(--pix-switch-line) bottom 0px,
+    left 0px top var(--pix-switch-line),
+    right 0px top var(--pix-switch-line),
+    0 0;
+  background-size:
+    var(--pix-void-size),
+    calc(100% - 2 * var(--pix-switch-line)) var(--pix-switch-under),
+    calc(100% - 2 * var(--pix-switch-line)) var(--pix-switch-under),
+    var(--pix-switch-under) calc(100% - 2 * var(--pix-switch-line)),
+    var(--pix-switch-under) calc(100% - 2 * var(--pix-switch-line)),
+    auto;
+  background-origin: var(--pix-void-box), border-box, border-box, border-box, border-box, padding-box;
+  background-clip: var(--pix-void-box), border-box, border-box, border-box, border-box, padding-box;
 
   &:where(:checked) {
     --pix-deg: 0deg;
-    background: linear-gradient(
+    --pix-switch-face: linear-gradient(
       var(--pix-deg),
       var(--pix-background-color) 0%,
       var(--pix-background-color) 50%,
@@ -75,6 +125,7 @@
       var(--pix-background-color) 83%,
       var(--pix-background-color) 100%
     );
+    --pix-switch-end: var(--pix-background-color);
   }
 
   /* the "O" (off) mark, which becomes the "I" (on) mark when checked */
@@ -83,7 +134,7 @@
     position: absolute;
     height: 16px;
     aspect-ratio: 1;
-    bottom: calc(100% - 20px - var(--pix-switch-inset));
+    bottom: calc(100% - 20px - var(--pix-switch-inset-y));
     left: calc(100% - 20px - var(--pix-switch-inset));
     width: auto;
     opacity: 0.85;
@@ -104,18 +155,16 @@
   }
 
   &:where(:checked)::before {
-    bottom: calc(4px + var(--pix-switch-inset));
+    bottom: calc(4px + var(--pix-switch-inset-y));
     width: 2px;
     left: calc(50% - 1px);
     background-image: none;
     background-color: var(--pix-switch-color);
   }
 
-  /* the ring goes around what sticks out of the box: the void border, or
-     the height of a round corner */
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
-    outline-offset: calc(2px + var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
+    outline-offset: 2px;
   }
 
   &:where(:disabled) {
@@ -125,8 +174,10 @@
 
   &:where(.toggle-horizontal) {
     --pix-deg: 90deg;
-    width: calc(48px + 2 * var(--pix-switch-inset));
-    height: calc(24px + 2 * var(--pix-switch-inset));
+    --pix-switch-under-y: var(--pix-switch-face);
+    --pix-switch-under-x: var(--pix-switch-cap);
+    width: calc(48px + 2 * var(--pix-switch-box));
+    height: calc(24px + 2 * var(--pix-switch-box));
   }
 
   &:where(.toggle-horizontal:checked) {
@@ -164,25 +215,30 @@
     --pix-corner-void: 0;
     --pix-corner-round: 0;
 
-    /* internal: 3px with corner-full, 0px without. The border of
-       corner-full is inside the box: the track is that much bigger on each
-       side and the knob that much further in. */
+    /* internal: 3px with corner-full, 0px without. The lines of corner-full
+       are drawn over the box: the track is that much bigger on each side and
+       the knob that much further in. */
     --pix-toggle-inset: calc(3px * var(--pix-corner-full));
+    /* internal: what the box counts on each side besides the track: those
+       lines, or the border of corner-void (the knob is placed from inside a
+       border, so it does not move) */
+    --pix-toggle-box: calc(var(--pix-toggle-inset) + var(--pix-border-size) * var(--pix-corner-void));
   }
 
   position: relative;
   cursor: pointer;
   appearance: none;
-  width: calc(48px + 2 * var(--pix-toggle-inset));
-  height: calc(18px + 2 * var(--pix-toggle-inset));
-  margin: calc(6px - var(--pix-toggle-inset)) calc(3px - var(--pix-toggle-inset));
-  background: var(--pix-gradient-dark);
+  width: calc(48px + 2 * var(--pix-toggle-box));
+  height: calc(18px + 2 * var(--pix-toggle-box));
+  margin: calc(6px - var(--pix-toggle-box)) calc(3px - var(--pix-toggle-box));
+  /* the color only: the lines of corner-void are background images */
+  background-color: var(--pix-gradient-dark);
 
   /* the color only: "all" would also animate the focus ring */
   transition: background-color 0.3s;
 
   &:where(:checked) {
-    background: var(--pix-background-color);
+    background-color: var(--pix-background-color);
   }
 
   /* knob outline */
@@ -230,7 +286,7 @@
   /* the knob sticks out of the track by 6px, the ring goes around it */
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
-    outline-offset: calc(8px - var(--pix-toggle-inset));
+    outline-offset: calc(8px - var(--pix-toggle-box));
   }
 
   &:where(:disabled) {
@@ -239,9 +295,9 @@
   }
 
   &:where(.toggle-sm) {
-    height: calc(12px + 2 * var(--pix-toggle-inset));
-    margin: calc(9px - var(--pix-toggle-inset));
-    width: calc(36px + 2 * var(--pix-toggle-inset));
+    height: calc(12px + 2 * var(--pix-toggle-box));
+    margin: calc(9px - var(--pix-toggle-box));
+    width: calc(36px + 2 * var(--pix-toggle-box));
   }
 
   &:where(.toggle-sm:checked)::before {

@@ -22,11 +22,27 @@
     --pix-color-right: var(--pix-card-value);
     --pix-color-bottom: var(--pix-card-value);
     --pix-color-left: var(--pix-card-value);
+
+    /* not round, until corner-round on the card says otherwise (the variable
+       is inherited: a round parent must not count) */
+    --pix-corner-round: 0;
+    /* and no lines of corner-void among the background layers */
+    --pix-void-image: none;
+    --pix-void-position: 0 0;
+    --pix-void-size: auto;
+    --pix-void-box: padding-box;
   }
 
-  border: var(--pix-border-size) solid;
+  /* The frame of a card is a real border. corner-void and corner-round have
+     their own, which they keep transparent whatever its color (an image) and
+     draw the frame themselves. The one of corner-round is thicker above and
+     below: the card takes that width. */
+  border-style: solid;
+  border-width: calc(var(--pix-border-size) * max(1, var(--pix-corner-round) * var(--pix-round, 1))) var(--pix-border-size);
   border-color: var(--pix-color-top) var(--pix-color-right) var(--pix-color-bottom) var(--pix-color-left);
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
 
   :where(.card-tag) {
     text-transform: uppercase;
@@ -61,8 +77,11 @@
     gap: 0.5rem;
     padding-top: 0.5rem;
     max-width: 100%;
-    background-position: center;
-    background-size: cover;
+    /* the image of the card is the first layer, whether it comes from
+       background-image or, with corner-void, from --pix-corner-fill (which
+       keeps the lines) */
+    background-position: center, var(--pix-void-position), 0 0;
+    background-size: cover, var(--pix-void-size), auto;
 
     :where(.card-content) {
       position: relative;

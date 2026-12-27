@@ -29,18 +29,25 @@
     --pix-corner-full: 0;
     --pix-corner-void: 0;
     --pix-corner-round: 0;
+    /* and no lines of corner-void among the background layers */
+    --pix-void-image: none;
+    --pix-void-position: 0 0;
+    --pix-void-size: auto;
+    --pix-void-box: padding-box;
   }
 
   appearance: none;
   display: block;
-  /* the void border is outside the box: stay inside the parent */
-  width: calc(100% - 2 * var(--pix-border-size) * var(--pix-corner-void));
+  width: 100%;
   height: 1.25rem;
   /* the inset border of corner-full is drawn over the content: keep the bar inside it */
   padding: calc(var(--pix-border-size) * var(--pix-corner-full));
-  border: none;
+  /* no border of the browser: only the one of corner-void */
+  border: calc(var(--pix-border-size) * var(--pix-corner-void)) solid transparent;
   overflow: hidden;
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
 
   /* Chromium and Safari */
   &::-webkit-progress-bar {
@@ -64,10 +71,14 @@
 
   /* no value attribute: a block walks along the track */
   &:where(:indeterminate) {
-    background-image: linear-gradient(var(--pix-progress-value), var(--pix-progress-value));
-    background-size: 25% 100%;
+    /* the block, then the lines of corner-void, which are in the border,
+       then an empty layer that gives its box to background-color */
+    background-image: linear-gradient(var(--pix-progress-value), var(--pix-progress-value)), var(--pix-void-image), none;
+    background-position: 0 0, var(--pix-void-position), 0 0;
+    background-size: 25% 100%, var(--pix-void-size), auto;
     background-repeat: no-repeat;
-    background-origin: content-box;
+    background-origin: content-box, var(--pix-void-box), padding-box;
+    background-clip: padding-box, var(--pix-void-box), padding-box;
     animation: pix-progress 1.2s steps(4, jump-none) infinite;
 
     &::-webkit-progress-value {
@@ -84,13 +95,20 @@
   @media (prefers-reduced-motion: reduce) {
     &:where(:indeterminate) {
       animation: none;
-      background-image: linear-gradient(
-        90deg,
-        var(--pix-progress-value) 50%,
-        transparent 50%
-      );
-      background-size: 12.5% 100%;
-      background-repeat: repeat-x;
+      /* eight dashes, written one by one: the layers share one
+         background-repeat, and a repeating gradient of an oklch color is
+         drawn as hairlines by Firefox */
+      background-image:
+        linear-gradient(
+          90deg,
+          var(--pix-progress-value) 6.25%, transparent 0 12.5%, var(--pix-progress-value) 0 18.75%, transparent 0 25%,
+          var(--pix-progress-value) 0 31.25%, transparent 0 37.5%, var(--pix-progress-value) 0 43.75%, transparent 0 50%,
+          var(--pix-progress-value) 0 56.25%, transparent 0 62.5%, var(--pix-progress-value) 0 68.75%, transparent 0 75%,
+          var(--pix-progress-value) 0 81.25%, transparent 0 87.5%, var(--pix-progress-value) 0 93.75%, transparent 0
+        ),
+        var(--pix-void-image),
+        none;
+      background-size: 100% 100%, var(--pix-void-size), auto;
     }
   }
 }
@@ -105,7 +123,7 @@
    inside a utility */
 @keyframes pix-progress {
   to {
-    background-position: 100% 0;
+    background-position: 100% 0, var(--pix-void-position), 0 0;
   }
 }
 

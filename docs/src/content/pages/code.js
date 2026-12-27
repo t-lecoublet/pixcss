@@ -29,7 +29,7 @@ export default {
       id: 'borders',
       title: 'Borders',
       items: [
-        p(`<code>corner-full</code> draws the frame inside the window, <code>corner-void</code> outside. The frame is a dark shade of the window color by default and follows <code>corner-{color}</code>.`),
+        p(`<code>corner-full</code> draws a closed frame, <code>corner-void</code> leaves its four corner pixels empty. The frame is a dark shade of the window color by default and follows <code>corner-{color}</code>.`),
         ex(
           `<article class="code corner-full w-64"><pre><code>corner-full</code></pre></article>
 <article class="code corner-void w-64"><pre><code>corner-void</code></pre></article>
@@ -89,7 +89,7 @@ export default {
           [
             ['code', 'base class, around a <code>pre</code>'],
             ['code-{color}', 'color of the window: title bar, pale background, dark frame'],
-            ['corner-full / corner-void', 'frame inside or outside'],
+            ['corner-full / corner-void', 'frame with or without its corner pixels'],
             ['corner-{color}', 'frame color, also the line under the title bar'],
           ],
         ),

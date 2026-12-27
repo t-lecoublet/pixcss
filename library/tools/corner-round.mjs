@@ -48,28 +48,34 @@ function check(size, profile) {
 }
 
 /**
- * The ::after of a corner-round element covers the padding box and sticks out
- * above and below by `rows` pixels. The left and right border columns are the
- * real borders of the element, outside the ::after: every x below is counted
- * from the padding box, one pixel further in than the profile.
+ * A corner-round element has a transparent border, `rows` pixels thick above
+ * and below and one pixel thick on the sides: that is the room the corner
+ * takes, inside the box. Its ::after covers the whole border box and draws
+ * everything, the two side lines included: every x below is counted from the
+ * border box, like the profile.
  */
 function build(profile) {
   const rows = profile.indexOf(0);
-  const inset = profile.slice(0, rows).map((v) => v - 1);
+  const inset = profile.slice(0, rows);
 
   // outline of the shape, clockwise from the top left
+  // (row `rows` is the first one that is not cut: the side of the box)
   const pts = [];
-  for (let r = 0; r < rows; r++) pts.push([rest(inset[r]), px(r)], [rest(inset[r]), px(r + 1)]); // top right, going down
-  for (let r = rows - 1; r >= 0; r--) pts.push([rest(inset[r]), rest(r + 1)], [rest(inset[r]), rest(r)]); // bottom right
-  for (let r = 0; r < rows; r++) pts.push([px(inset[r]), rest(r)], [px(inset[r]), rest(r + 1)]); // bottom left, going up
-  for (let r = rows - 1; r >= 0; r--) pts.push([px(inset[r]), px(r + 1)], [px(inset[r]), px(r)]); // top left
+  for (let r = 0; r <= rows; r++) pts.push([rest(profile[r]), px(r)], [rest(profile[r]), px(r + 1)]); // top right, going down
+  for (let r = rows; r >= 0; r--) pts.push([rest(profile[r]), rest(r + 1)], [rest(profile[r]), rest(r)]); // bottom right
+  for (let r = 0; r <= rows; r++) pts.push([px(profile[r]), rest(r)], [px(profile[r]), rest(r + 1)]); // bottom left, going up
+  for (let r = rows; r >= 0; r--) pts.push([px(profile[r]), px(r + 1)], [px(profile[r]), px(r)]); // top left
   // drop the points that sit on a straight line between their neighbors
   const corners = pts.filter((p, i) => {
     const a = pts[(i + pts.length - 1) % pts.length];
     const b = pts[(i + 1) % pts.length];
     return !(a[0] === p[0] && p[0] === b[0]) && !(a[1] === p[1] && p[1] === b[1]);
   });
-  const clip = `polygon(${corners.map((p) => p.join(' ')).join(', ')})`;
+  // The four straight sides are not cut by the shape but by the box itself, which the browser snaps to the
+  // pixels of the screen: the outline passes one pixel outside of them. On a box that is not a whole number
+  // of pixels wide (text rarely is), cutting exactly on the side would blur the last column of the line.
+  const out = (v) => (v === '0px' ? '-1px' : v === '100%' ? 'calc(100% + 1px)' : v);
+  const clip = `polygon(${corners.map((p) => p.map(out).join(' ')).join(', ')})`;
 
   // border pixels of one corner, as rectangles { x, y, w, h, line }.
   // Row 0 is the long top (or bottom) line. In the other rows a pixel takes the
@@ -78,7 +84,7 @@ function build(profile) {
   const cells = [];
   for (let r = 1; r < rows; r++) {
     const last = Math.max(profile[r], profile[r - 1] - 1);
-    for (let c = profile[r]; c <= last; c++) cells.push({ x: c - 1, y: r, w: 1, h: 1, line: c > r });
+    for (let c = profile[r]; c <= last; c++) cells.push({ x: c, y: r, w: 1, h: 1, line: c > r });
   }
   const merged = [];
   for (const cell of cells) {
@@ -106,9 +112,10 @@ function build(profile) {
   // where they run through it. Nothing shows while that height is 0.
   const baseColor = 'var(--pix-corner-base-color)';
   layers.push(layer(baseColor, 'left 0px bottom 0px', '100%', BASE));
-  for (let r = 1; r < rows; r++) {
-    if (inset[r - 1] === inset[r]) continue;
-    for (const side of ['left', 'right']) layers.push(layer(baseColor, `${side} 0px bottom 0px`, px(inset[r - 1]), lift(r)));
+  // r = rows is the base of the two side lines
+  for (let r = 1; r <= rows; r++) {
+    if (profile[r - 1] === profile[r]) continue;
+    for (const side of ['left', 'right']) layers.push(layer(baseColor, `${side} 0px bottom 0px`, px(profile[r - 1]), lift(r)));
   }
 
   layers.push(layer(edge('top'), 'left 0px top 0px', '100%', B));
@@ -122,6 +129,9 @@ function build(profile) {
       layers.push(layer(edge(q.line ? 'bottom' : side), `${side} ${px(x)} bottom 0px`, px(w), lift(q.y + q.h)));
     }
   }
+  // the two side lines, last: under everything above, and the clip-path cuts
+  // them where the corner starts
+  for (const side of ['left', 'right']) layers.push(layer(edge(side), `${side} 0px top 0px`, B, '100%'));
   return { rows, clip, layers };
 }
 

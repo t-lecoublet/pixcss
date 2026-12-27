@@ -29,11 +29,14 @@
     --pix-corner-void: 0;
     --pix-corner-round: 0;
 
-    /* internal: room for the border, which is inside the box except with corner-void */
-    --pix-code-inset: calc(var(--pix-border-size) * (1 - var(--pix-corner-void)));
+    /* internal: room for the lines of corner-full, drawn over the box.
+       corner-void and corner-round have a real border. */
+    --pix-code-inset: calc(var(--pix-border-size) * (1 - var(--pix-corner-void) - var(--pix-corner-round)));
   }
 
   background-color: var(--pix-code-accent);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-code-accent);
   position: relative;
   min-height: 100px;
   padding: var(--pix-code-inset);

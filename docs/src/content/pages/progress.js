@@ -26,7 +26,7 @@ export default {
       id: 'borders',
       title: 'Border styles',
       items: [
-        p(`<code>corner-void</code> draws the border outside the bar, <code>corner-full</code> inside it.`),
+        p(`<code>corner-void</code> leaves the four corner pixels empty, <code>corner-full</code> closes them. The bar is the same size with both.`),
         ex(
           `<div class="flex flex-col gap-4 w-full max-w-sm">
   <progress class="progress progress-[#E15F40] corner-void" value="70" max="100" aria-label="corner-void"></progress>
@@ -63,11 +63,11 @@ export default {
       id: 'sizes',
       title: 'Height and width',
       items: [
-        p(`Both are plain Tailwind: <code>h-3</code>, <code>h-8</code>, <code>w-48</code>. On a thin bar, <code>progress-flat</code> removes the highlight and the shadow.`),
+        p(`Both are plain Tailwind: <code>h-3</code>, <code>h-8</code>, <code>w-48</code>. The height is the whole bar, border included: 6px are left for the track of an <code>h-3</code> bar. On a thin bar, <code>progress-flat</code> removes the highlight and the shadow.`),
         ex(
           `<div class="flex flex-col gap-4 w-full max-w-sm">
-  <progress class="progress progress-lime-400 progress-flat corner-void h-2" value="90" max="100" aria-label="h-2"></progress>
   <progress class="progress progress-lime-400 progress-flat corner-void h-3" value="90" max="100" aria-label="h-3"></progress>
+  <progress class="progress progress-lime-400 progress-flat corner-void h-4" value="90" max="100" aria-label="h-4"></progress>
   <progress class="progress progress-red-500 corner-void" value="70" max="100" aria-label="Default"></progress>
   <progress class="progress progress-red-500 corner-void h-8" value="70" max="100" aria-label="h-8"></progress>
   <progress class="progress progress-blue-500 corner-void w-32" value="50" max="100" aria-label="w-32"></progress>
@@ -108,7 +108,7 @@ export default {
   </div>
   <div class="flex items-center gap-3">
     <span class="w-8 font-cube">XP</span>
-    <progress class="progress progress-lime-400 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-3" value="900" max="1000" aria-label="Experience"></progress>
+    <progress class="progress progress-lime-400 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="900" max="1000" aria-label="Experience"></progress>
     <span class="w-14 text-right font-cube">LV 7</span>
   </div>
 </div>`,

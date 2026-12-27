@@ -1,4 +1,4 @@
-import { p, ex, code, note, table } from '../helpers';
+import { p, ex, code, note, table, list } from '../helpers';
 
 export default {
   slug: 'corners',
@@ -22,13 +22,14 @@ export default {
         table(
           ['Class', 'Lines', 'Position'],
           [
-            ['corner-full', 'top, right, bottom, left', 'inside the box'],
-            ['corner-void', 'top, right, bottom, left', 'outside the box, the four corner pixels stay empty'],
-            ['corner-x', 'top and bottom', 'inside the box'],
-            ['corner-y', 'left and right', 'inside the box'],
-            ['corner-round', 'top, right, bottom, left', 'around the box, with one pixel cut in each corner'],
+            ['corner-full', 'top, right, bottom, left', 'over the edge of the padding'],
+            ['corner-void', 'top, right, bottom, left', 'in a border of their own, the four corner pixels stay empty'],
+            ['corner-x', 'top and bottom', 'over the edge of the padding'],
+            ['corner-y', 'left and right', 'over the edge of the padding'],
+            ['corner-round', 'top, right, bottom, left', 'in a border of their own, with the corners cut in steps'],
           ],
         ),
+        p(`With every style the lines are inside the box: an element is the size you give it. See <a href="/docs/corners#box-model">Size and space</a>, and <a href="/docs/corners#limits">Limits</a> for what each style does not do.`),
       ],
     },
     {
@@ -113,10 +114,10 @@ export default {
 <button class="btn btn-[#E15F40] corner-round corner-round-4">button</button>
 <button class="btn btn-[#E15F40] corner-round corner-round-4 corner-reverse">reversed</button>
 <button class="btn btn-[#3c8527] corner-round corner-round-5 btn-depth">on a base</button>`, { stage: 'gap-8 py-14' }),
-        p(`<code>corner-round</code> draws its top and bottom lines outside the element, as many pixels above and below as the corner is wide (two by default). The fill of that extra area follows the background of the element, so a <code>bg-*</code> class is enough. <code>--pix-background-color</code> does the same job, and it comes first when it is set.`),
+        p(`<code>corner-round</code> keeps a band above and below the content, as many pixels tall as the corner is wide (two by default). A layer behind the element fills the whole shape, bands included, with the background of the element, so a <code>bg-*</code> class is enough. <code>--pix-background-color</code> does the same job, and it comes first when it is set.`),
         ex(`<div class="corner-round corner-[#421220] bg-amber-200 px-6 py-2">bg-amber-200</div>
 <div class="corner-round corner-[#421220] [--pix-background-color:#fde68a] px-6 py-2">--pix-background-color</div>`),
-        note(`Components set <code>--pix-background-color</code> for themselves and for what they contain: on a <code>btn</code>, <code>corner-round</code> just works, and a plain rounded element inside a card or an alert takes the fill of that component unless you set the variable on it. Also use the variable for a see-through color: a <code>bg-*</code> class paints the element and the area behind it, so the middle would come out darker than the top and the bottom.`),
+        note(`Components set <code>--pix-background-color</code> for themselves and for what they contain: on a <code>btn</code>, <code>corner-round</code> just works, and a plain rounded element inside a card or an alert takes the fill of that component unless you set the variable on it. Also use the variable for a see-through color: a <code>bg-*</code> class paints the element and the layer behind it, so the middle would come out darker than the top and the bottom.`),
       ],
     },
     {
@@ -135,26 +136,78 @@ export default {
     },
     {
       id: 'box-model',
-      title: 'Space taken',
+      title: 'Size and space',
       items: [
-        p(`Borders are painted with shadows, not with the CSS <code>border</code> property, so they behave differently from one style to the next.`),
+        p(`The lines are inside the box, with every style. An element with a written size (<code>size-16</code>, <code>h-12</code>, <code>w-full</code>) is exactly that size on screen and nothing sticks out of it: no margin to add around it, no room to leave above a rounded corner.`),
+        ex(`<div class="corner-full corner-[#421220] bg-white size-16"></div>
+<div class="corner-void corner-[#421220] bg-white size-16"></div>
+<div class="corner-round corner-[#421220] bg-white size-16"></div>
+<div class="corner-round corner-round-5 corner-[#421220] bg-white size-16"></div>`,
+          { stage: 'gap-6' },
+        ),
+        p(`What changes from one style to the next is the room left for the content. One pixel is one <code>--pix-border-size</code>, 3px by default.`),
         table(
-          ['Class', 'Painted with', 'Space'],
+          ['Class', 'Painted with', 'Room taken inside the box'],
           [
-            ['corner-full', 'inset shadows', 'none added: the lines cover the edge of the padding'],
-            ['corner-void', 'outer shadows', 'a margin of one border on each side'],
-            ['corner-x / corner-y', 'inset shadows', 'none added'],
-            ['corner-round', 'side borders and a pseudo-element', 'side borders, plus a vertical margin as tall as the corner (two borders by default)'],
+            ['corner-full', 'inset shadows', 'none: the lines cover the edge of the padding'],
+            ['corner-x / corner-y', 'inset shadows', 'none'],
+            ['corner-void', 'a transparent border, and background layers for the lines', 'a border of one pixel on each side'],
+            ['corner-round', 'a transparent border, and a layer behind the content (<code>::after</code>) for the shape', 'a border as tall as the corner above and below (two pixels by default), one pixel on the left and the right'],
           ],
         ),
-        note(`Because <code>corner-full</code> is an inset shadow, a child with a background that touches the edge covers it. Add padding of at least one border, or use <code>corner-void</code>.`),
+        p(`So an element with no written size, sized by its padding, comes out bigger with <code>corner-void</code> and <code>corner-round</code>, as it would with any CSS border: the swatches at the top of this page carry the same padding. Components take the border off their own padding: a <code>btn</code> is 48px tall and as wide with any style.`),
+        note(`The sizes count the border because of <code>box-sizing: border-box</code>, which Tailwind sets on every element. With <code>box-content</code> the border is added to the size again.`),
+      ],
+    },
+    {
+      id: 'limits',
+      title: 'Limits',
+      items: [
+        p(`Each style is painted with a different part of CSS, and each has cases it does not handle. They are listed here so you do not have to find them.`),
+        p(`<strong>corner-full</strong>, <strong>corner-x</strong> and <strong>corner-y</strong> are inset shadows.`),
+        list([
+          `<strong>A child with a background that touches the edge</strong> covers the lines. Give the element a padding of at least one pixel (<code>p-[3px]</code>), or use <code>corner-void</code>.`,
+          `<strong><code>shadow-*</code>, <code>ring-*</code>, <code>inset-shadow-*</code> and <code>inset-ring-*</code></strong> are shadows too, and take the place of the lines. Use <code>drop-shadow-*</code> and <code>outline-*</code>, or <code>corner-void</code>, whose lines are not shadows.`,
+          `<strong>On an <code>&lt;img&gt;</code></strong> the picture is drawn over the lines. Use <code>corner-void</code>.`,
+        ]),
+        p(`<strong>corner-void</strong> is a transparent border, and the lines are background layers of the element.`),
+        list([
+          `<strong>A background image</strong> (<code>bg-linear-to-r</code>, <code>bg-[url(...)]</code>, <code>style="background: ..."</code>) takes the place of the lines: the image shows, without a border. Give it as <code>--pix-corner-fill</code> and it is drawn under the lines (first example below).`,
+          `<strong><code>bg-cover</code>, <code>bg-center</code>, <code>bg-clip-*</code> and <code>bg-origin-*</code></strong> apply to the lines too: the corners fill up or the lines move. Put the picture on a child element.`,
+          `<strong>On a screen scaled to 125% or 150%, in Chrome and Edge</strong>, the lines and the fill of a plain element are placed a fraction of a pixel apart. With lines and a fill of close colors (white lines on a white box, for the cut corners alone) a faint line of the page shows between them. Give the fill color as <code>--pix-void-fill</code>: it is carried on under the lines (second example below). Components do it themselves.`,
+          `<strong>A <code>bg-*</code> color on a component</strong> (<code>btn corner-void bg-amber-400</code>) leaves a thin edge of the color of the component along the lines. Use the color class of the component: <code>btn-amber-400</code>.`,
+          `<strong><code>border-2</code>, <code>border-x-4</code>, <code>border-0</code></strong> resize the border the lines sit in, and the lines move. <strong><code>border-red-500</code></strong> shows nothing. Use <code>--pix-border-size</code> for the thickness and <code>corner-{color}</code> for the color.`,
+        ]),
+        ex(`<div class="corner-void corner-[#421220] bg-linear-to-r from-sky-300 to-pink-300 px-6 py-3">bg-linear-to-r</div>
+<div class="corner-void corner-[#421220] [--pix-corner-fill:linear-gradient(to_right,#7dd3fc,#f9a8d4)] px-6 py-3">--pix-corner-fill</div>`),
+        ex(`<div class="corner-void corner-white bg-white [--pix-void-fill:white] px-6 py-3">bg-white [--pix-void-fill:white]</div>`),
+        p(`<strong>corner-round</strong> is a transparent border too, and the shape is drawn by a layer behind the content, the <code>::after</code> of the element.`),
+        list([
+          `<strong><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;img&gt;</code> and <code>&lt;progress&gt;</code></strong> have no <code>::after</code>: nothing is drawn. Put <code>corner-round</code> on an element around them.`,
+          `<strong><code>after:*</code> classes on the same element</strong> write to the layer of the corner. Use <code>before:*</code>, or a child element.`,
+          `<strong><code>overflow-hidden</code>, <code>overflow-auto</code> and <code>truncate</code></strong> cut the whole outline off. Put them on a child element.`,
+          `<strong><code>static</code></strong> detaches the layer from the element: <code>corner-round</code> sets <code>position: relative</code>. <code>absolute</code>, <code>fixed</code> and <code>sticky</code> are fine.`,
+          `<strong>With a written height</strong>, the content keeps what the two bands leave: 18px of an <code>h-12</code> with <code>corner-round-5</code>. Centered text overflows into the bands and reads well, but a child with <code>h-full</code> or <code>absolute inset-0</code> only covers the middle. Use a smaller corner or a taller box.`,
+          `<strong>A box shorter than its two corners</strong> grows to hold them: a <code>size-6</code> with <code>corner-round-5</code> is 30px tall.`,
+          `<strong>A background image</strong> (<code>bg-linear-to-r</code>, <code>bg-[url(...)]</code>) only fills the middle, between the two bands. Use a plain color, or <code>corner-void</code> with <code>--pix-corner-fill</code>.`,
+          `<strong>A see-through fill</strong> (<code>bg-white/50</code>) is painted twice in the middle, which comes out denser than the bands. Use <code>--pix-background-color</code>, see <a href="/docs/corners#round">Rounded corners</a>.`,
+          `<strong><code>shadow-*</code> and <code>ring-*</code></strong> follow the box, not the cut corners. <code>drop-shadow-*</code> follows the shape.`,
+          `<strong><code>border-2</code>, <code>border-x-4</code>, <code>border-0</code>, <code>border-red-500</code></strong>: as with <code>corner-void</code>, a width moves the drawing and a color shows nothing.`,
+          `<strong>A width that is not a whole number of pixels, in Chrome and Edge</strong> (text almost always gives one): the last step of the two right corners is smoothed by a fraction of a pixel. Give a width in whole pixels where it matters.`,
+        ]),
+        p(`With any style:`),
+        list([
+          `<strong>An inline element that wraps on two lines</strong> (a <code>&lt;span&gt;</code> or a link in a paragraph) gets a border around each piece of line. Use <code>inline-block</code>.`,
+          `<strong>A table cell</strong> with <code>corner-void</code> or <code>corner-round</code> overlaps its neighbours, because Tailwind collapses the borders of a table. Put <code>border-separate</code> on the table, or the corner on an element inside the cell.`,
+          `<strong><code>checkbox</code>, <code>radio</code> and <code>toggle-switch</code></strong> do not take every style: see <a href="/docs/checkbox">Checkbox</a>, <a href="/docs/radio">Radio</a> and <a href="/docs/toggle">Toggle</a>.`,
+        ]),
       ],
     },
     {
       id: 'own-component',
       title: 'In your own component',
       items: [
-        p(`A button is shorter with <code>corner-void</code>, whose lines are outside the box, and a switch is wider with <code>corner-full</code>. The components do not look for the class: each corner style sets a few variables, and they compute their size from them. So the style can come with a variant (<code>md:corner-void</code>), a prefix or an <code>@apply</code>, and your own component can do the same.`),
+        p(`A button has less padding with <code>corner-void</code> and <code>corner-round</code>, whose lines take room inside the box, and a switch is wider with a border than without. The components do not look for the class: each corner style sets a few variables, and they compute their size from them. So the style can come with a variant (<code>md:corner-void</code>), a prefix or an <code>@apply</code>, and your own component can do the same.`),
         table(
           ['Variable', 'Value'],
           [
@@ -170,10 +223,17 @@ export default {
      variables are inherited, and a parent may have a corner */
   :where(&) {
     --pix-corner-void: 0;
+    --pix-corner-round: 0;
+    --chip-color: #e5e7eb;
   }
 
-  /* 2rem in all, with the lines of corner-void (outside the box) or without */
-  height: calc(2rem - 2 * var(--pix-border-size) * var(--pix-corner-void));
+  /* 2rem tall with any style: the lines are inside the box */
+  height: 2rem;
+  /* and as wide: corner-void and corner-round take one pixel on each side */
+  padding-inline: calc(0.75rem - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+  /* the fill, carried on under the lines of corner-void */
+  background-color: var(--chip-color);
+  --pix-void-fill: var(--chip-color);
 }`),
         note(`The <code>:where(&)</code> block weighs nothing, so the value set by the corner style wins, whatever the order of the classes.`),
       ],
@@ -202,6 +262,8 @@ export default {
             ['--pix-border-size', '3px', 'thickness of the lines'],
             ['--pix-color-top / -right / -bottom / -left', 'none', 'color of each line'],
             ['--pix-background-color', 'none', 'fill used by <code>corner-round</code>; without it, the background of the element'],
+            ['--pix-corner-fill', 'none', 'with <code>corner-void</code>: an image drawn under the lines, a gradient or a <code>url()</code>'],
+            ['--pix-void-fill', 'transparent', 'with <code>corner-void</code>: the fill color, carried on under the lines; see <a href="/docs/corners#limits">Limits</a>'],
           ],
         ),
       ],

@@ -88,11 +88,11 @@ export default {
   </header>
   <div class="flex items-center gap-2">
     <span class="w-8 font-cube">HP</span>
-    <progress class="progress progress-red-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="80" max="100" aria-label="Health"></progress>
+    <progress class="progress progress-red-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1" value="80" max="100" aria-label="Health"></progress>
   </div>
   <div class="flex items-center gap-2">
     <span class="w-8 font-cube">MP</span>
-    <progress class="progress progress-blue-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1 h-4" value="35" max="100" aria-label="Mana"></progress>
+    <progress class="progress progress-blue-500 progress-flat corner-void bg-[#421220] corner-[#421220] flex-1" value="35" max="100" aria-label="Mana"></progress>
   </div>
   <div class="flex gap-2">
     <span class="notif notif-amber-400 text-sm font-cube">fire</span>

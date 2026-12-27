@@ -21,7 +21,7 @@ export default {
   <span class="notif notif-shadow font-cube">i</span>
   <div class="flex-1 flex flex-col gap-2">
     <p><strong>Downloading the update.</strong> 3 of 5 files.</p>
-    <progress class="progress progress-sky-600 progress-flat corner-void h-3" value="3" max="5" aria-label="Download"></progress>
+    <progress class="progress progress-sky-600 progress-flat corner-void h-4" value="3" max="5" aria-label="Download"></progress>
   </div>
 </div>`,
         ),

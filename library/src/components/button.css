@@ -36,6 +36,11 @@
     --pix-corner-full: 0;
     --pix-corner-void: 0;
     --pix-corner-round: 0;
+    /* and no lines of corner-void among the background layers */
+    --pix-void-image: none;
+    --pix-void-position: 0 0;
+    --pix-void-size: auto;
+    --pix-void-box: padding-box;
     --pix-corner-align: initial;
     --pix-corner-shadow-base: initial;
 
@@ -78,16 +83,15 @@
   letter-spacing: 0.05em;
 
   /*
-   * How far the corner sticks out above and below the box: one border with
-   * corner-void, the height of the corner with corner-round, nothing with the
-   * others. The box gives that height back, so a button is as tall with any
-   * corner style.
+   * Every corner is inside the box (corner-void and corner-round are real
+   * borders), so a button is as tall with any corner style. And as wide: the
+   * padding gives back the side borders of corner-void and corner-round.
    */
-  --pix-btn-out: calc(var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 0)));
-
-  padding: 0 calc(var(--pix-base-height) / 2);
-  height: calc(var(--pix-base-height) - 2 * var(--pix-btn-out));
+  padding: 0 calc(var(--pix-base-height) / 2 - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+  height: var(--pix-base-height);
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
   align-items: center;
   /* center with corner-round: a big corner leaves a box shorter than a line of text */
   align-content: var(--pix-corner-align, normal);
@@ -130,7 +134,7 @@
   /* keyboard focus: a ring outside the border, --pix-focus-color to change it */
   &:where(:focus-visible) {
     outline: 2px solid var(--pix-focus-color, var(--pix-btn-value));
-    outline-offset: calc(2px + var(--pix-btn-out));
+    outline-offset: 2px;
   }
 
   /*
@@ -139,18 +143,25 @@
    */
   &:where(.btn-outline) {
     background-color: transparent;
+    --pix-void-fill: transparent;
+    /* after the lines of corner-void, which are in the border */
+    background-origin: var(--pix-void-box), padding-box, padding-box, padding-box, padding-box;
+    background-clip: var(--pix-void-box), padding-box, padding-box, padding-box, padding-box;
     background-image:
+      var(--pix-void-image),
       linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
       linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
       linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
       linear-gradient(var(--pix-btn-value), var(--pix-btn-value));
     background-repeat: no-repeat;
     background-size:
+      var(--pix-void-size),
       100% var(--pix-border-size),
       100% var(--pix-border-size),
       var(--pix-border-size) 100%,
       var(--pix-border-size) 100%;
     background-position:
+      var(--pix-void-position),
       0 0,
       0 100%,
       0 0,
@@ -161,6 +172,7 @@
   /* hover fills the button itself: what is inside keeps its own background */
   &:where(.btn-outline:hover) {
     background-color: var(--pix-btn-value);
+    --pix-void-fill: var(--pix-btn-value);
   }
 
   &:where(.btn-outline:not(:hover)) {
@@ -189,7 +201,7 @@
     --pix-corner-base: var(--pix-btn-base);
     --pix-corner-base-color: var(--pix-btn-depth-color);
 
-    margin-bottom: calc(var(--pix-btn-out) + var(--pix-btn-depth));
+    margin-bottom: var(--pix-btn-depth);
     box-shadow: var(--pix-corner-shadow-base, 0 var(--pix-btn-base) var(--pix-btn-depth-color));
   }
 
@@ -197,8 +209,7 @@
     padding: 0;
     display: grid;
     place-items: center;
-    /* the void border is outside the box: shrink the width like the height */
-    width: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
+    width: var(--pix-base-height);
     aspect-ratio: 1 / 1;
   }
 

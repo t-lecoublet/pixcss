@@ -43,9 +43,9 @@
 
   flex-shrink: 1;
   appearance: none;
-  /* the void border is outside the box: the box is shorter and its left
-     padding smaller by as much, so the field and its text stay in place */
-  height: calc(var(--pix-base-height) - 2 * var(--pix-border-size) * var(--pix-corner-void));
+  /* the void border is a real border, inside the box: the left padding is
+     smaller by as much, so the text stays in place */
+  height: var(--pix-base-height);
   padding: 0 var(--pix-input-padding);
   padding-left: calc(var(--pix-input-padding) - var(--pix-border-size) * var(--pix-corner-void));
   font-size: var(--pix-input-font-size);
@@ -55,6 +55,8 @@
   flex-wrap: nowrap;
   align-items: center;
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
 
   /* Wrapper mode: the borders are on the wrapper, the field inside is bare.
      A textarea or a select carrying .input is a field, not a wrapper. */
@@ -82,8 +84,7 @@
   /* the ring takes the dark border shade: the light one is lost on a pale page */
   &:where(:focus, :focus-within) {
     outline: 2px solid var(--pix-focus-color, var(--pix-color-bottom));
-    /* around the void border, which is outside the box */
-    outline-offset: calc(2px + var(--pix-border-size) * var(--pix-corner-void));
+    outline-offset: 2px;
   }
 
   /*

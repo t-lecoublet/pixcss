@@ -68,6 +68,7 @@ export default {
     <p>The first child sits at the top: a notif, here.</p>
   </article>
 </section>`),
+        note(`With <code>corner-void</code> on the card, give the image as <code>--pix-corner-fill</code> instead: <code>style="--pix-corner-fill: url('/photo.png')"</code>. The lines of <code>corner-void</code> are background layers, and a <code>background-image</code> takes their place. See the <a href="/docs/corners#limits">limits of corners</a>.`),
         note(`The band is pushed to the bottom because the card spreads its children apart. With a single child, add an empty element before the <code>card-content</code>, as in the first card above. <code>tabindex="0"</code> on the content makes the reveal reachable from the keyboard.`),
       ],
     },

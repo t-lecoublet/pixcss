@@ -26,6 +26,15 @@
     --pix-color-left: var(--pix-alert-value);
     --pix-notif-default: var(--pix-alert-value);
 
+    /* not round, until corner-round on the alert says otherwise (the variable
+       is inherited: a round parent must not count) */
+    --pix-corner-round: 0;
+    --pix-corner-void: 0;
+    /* internal: the border of corner-void or corner-round, on the sides and
+       above / below */
+    --pix-alert-border-x: calc(var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+    --pix-alert-border-y: calc(var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round) * var(--pix-round, 1)));
+
     /* automatic text color of alert-fill, white or black: same rule as .btn */
     @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
       --pix-alert-content: oklch(
@@ -40,9 +49,15 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  /* corner-void and corner-round have a real border, inside the box: the
+     padding gives it its room back, so an alert is as tall and its text at
+     the same place with any corner style (as long as the corner is not
+     taller than the padding) */
+  padding: max(0px, 0.75rem - var(--pix-alert-border-y)) calc(1rem - var(--pix-alert-border-x));
   color: var(--pix-alert-fg);
   background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
 
   > :where(.notif, [class*=":notif"]) {
     flex: none;
