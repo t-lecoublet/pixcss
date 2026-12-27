@@ -25,6 +25,7 @@ import recipeForms from './pages/recipe-forms';
 import recipeFeedback from './pages/recipe-feedback';
 import recipeNavigation from './pages/recipe-navigation';
 import recipeGameUi from './pages/recipe-game-ui';
+import sitesPage from './pages/sites';
 import jsCarousel from './pages/js-carousel';
 import jsClipboard from './pages/js-clipboard';
 import jsDialog from './pages/js-dialog';
@@ -41,7 +42,7 @@ export const groups = [
     pages: [allComponents, button, input, checkbox, radio, toggle, card, notif, alert, progress, kbd, tooltip, codeWindow, details, sidebar],
   },
   { title: 'Utilities', pages: [corners, frames, frameMakerPage, fonts] },
-  { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi] },
+  { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi, sitesPage] },
   {
     title: 'Extra JS',
     pages: [jsCarousel, jsClipboard, jsDialog, jsToast, jsThemeSwitcher, jsStepper, jsTypewriter],

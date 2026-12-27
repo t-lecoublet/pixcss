@@ -5,6 +5,7 @@ import DocExample from './DocExample.vue';
 import DocCode from './DocCode.vue';
 import ComponentTile from '@/components/ComponentTile.vue';
 import FrameExplorer from './FrameExplorer.vue';
+import SiteExplorer from './SiteExplorer.vue';
 import { neighbours } from '@/content';
 
 // the tool of one page only: loaded when that page is opened
@@ -76,6 +77,8 @@ function onClick(event) {
           <FrameExplorer v-else-if="item.type === 'frames'" :frames="item.frames" />
 
           <FrameMaker v-else-if="item.type === 'frame-maker'" />
+
+          <SiteExplorer v-else-if="item.type === 'sites'" :sites="item.sites" />
 
           <div v-else-if="item.type === 'table'" class="doc-table-wrap">
             <table class="doc-table">

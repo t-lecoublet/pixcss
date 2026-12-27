@@ -48,3 +48,6 @@ export const frameMaker = () => ({ type: 'frame-maker' });
 
 /** A grid of component tiles (see content/components.js): live preview + link to the page. */
 export const gallery = (tiles) => ({ type: 'gallery', tiles });
+
+/** The explorer of the example sites of /docs/sites (see content/sites/). */
+export const siteExplorer = (sites) => ({ type: 'sites', sites });

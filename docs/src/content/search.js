@@ -28,6 +28,8 @@ function itemText(item) {
       return item.rows.flat().map(strip).join(' ');
     case 'frames':
       return item.frames.map((frame) => `${frame.frame} ${frame.about}`).join(' ');
+    case 'sites':
+      return item.sites.map((site) => `${site.name} ${site.kind} ${site.audience}`).join(' ');
     case 'gallery':
       return item.tiles.map((tile) => tile.title).join(' ');
     default:

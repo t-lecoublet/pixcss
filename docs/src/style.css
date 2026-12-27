@@ -27,6 +27,8 @@
 
 @theme {
   --font-sans: "Noto Sans", sans-serif;
+  /* titles of the example sites (/docs/sites): each site names its own */
+  --font-display: "Monomaniac One", sans-serif;
 
   --font-cube: "Minecraft", ui-monospace, monospace;
   --font-cube-bold: "Minecraft Bold", ui-monospace, monospace;
@@ -51,6 +53,12 @@
   --color-neutral-content: #fbeace;
   --color-surface: #fff8ea;
   --color-surface-content: #421220;
+  /* the page itself and its quieter text: used by the example sites
+     (/docs/sites), where each site gives every name its own value.
+     Not "base": --color-base would turn text-base, a font size, into a color. */
+  --color-page: #fbeace;
+  --color-page-content: #421220;
+  --color-muted: #7a5a4e;
   --color-info: #3b82c4;
   --color-success: #5aa02c;
   --color-warning: #f2b632;

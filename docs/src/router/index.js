@@ -14,6 +14,12 @@ const router = createRouter({
       redirect: '/docs/getting-started',
     },
     {
+      // an example site, alone in the page (the explorer is /docs/sites)
+      path: '/docs/sites/:site',
+      name: 'site',
+      component: () => import('../views/SiteView.vue'),
+    },
+    {
       path: '/docs/:slug',
       name: 'docs',
       component: () => import('../views/DocsView.vue'),
@@ -29,6 +35,8 @@ const router = createRouter({
     if (savedPosition) return savedPosition;
     // "#section" links: leave room for the sticky header
     if (to.hash) return { el: to.hash, top: 80 };
+    // same page, another query (the site picked in /docs/sites): stay in place
+    if (to.path === from.path) return false;
     return { top: 0 };
   },
 });

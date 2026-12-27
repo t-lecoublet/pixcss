@@ -139,11 +139,14 @@
 
   /*
    * The frame is four background lines and not an outline, which stays free
-   * for the focus ring.
+   * for the focus ring. Not with corner-round: its ::after draws the frame,
+   * with the steps of the corners, and the four lines here are gone.
    */
   &:where(.btn-outline) {
     background-color: transparent;
     --pix-void-fill: transparent;
+    /* and the fill of corner-round, which its ::after paints */
+    --pix-background-color: transparent;
     /* after the lines of corner-void, which are in the border */
     background-origin: var(--pix-void-box), padding-box, padding-box, padding-box, padding-box;
     background-clip: var(--pix-void-box), padding-box, padding-box, padding-box, padding-box;
@@ -154,12 +157,14 @@
       linear-gradient(var(--pix-btn-value), var(--pix-btn-value)),
       linear-gradient(var(--pix-btn-value), var(--pix-btn-value));
     background-repeat: no-repeat;
+    /* times the flag: no thickness with corner-round */
+    --pix-btn-outline-line: calc(var(--pix-border-size) * (1 - var(--pix-corner-round)));
     background-size:
       var(--pix-void-size),
-      100% var(--pix-border-size),
-      100% var(--pix-border-size),
-      var(--pix-border-size) 100%,
-      var(--pix-border-size) 100%;
+      100% var(--pix-btn-outline-line),
+      100% var(--pix-btn-outline-line),
+      var(--pix-btn-outline-line) 100%,
+      var(--pix-btn-outline-line) 100%;
     background-position:
       var(--pix-void-position),
       0 0,
@@ -169,10 +174,15 @@
     fill: currentColor;
   }
 
-  /* hover fills the button itself: what is inside keeps its own background */
+  /*
+   * hover fills the button itself: what is inside keeps its own background.
+   * With corner-round the ::after is the fill, and the button stays clear:
+   * one over the other, the middle would fill up faster than the corners.
+   */
   &:where(.btn-outline:hover) {
-    background-color: var(--pix-btn-value);
+    background-color: color-mix(in oklch, var(--pix-btn-value), transparent calc(100% * var(--pix-corner-round)));
     --pix-void-fill: var(--pix-btn-value);
+    --pix-background-color: var(--pix-btn-value);
   }
 
   &:where(.btn-outline:not(:hover)) {
@@ -230,6 +240,7 @@
   &:where(.btn-outline:disabled, .btn-outline[aria-disabled="true"]) {
     color: var(--pix-btn-value);
     background-color: transparent;
+    --pix-background-color: transparent;
   }
 }
 

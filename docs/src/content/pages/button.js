@@ -100,6 +100,11 @@ export default {
 <button class="btn btn-outline btn-[#3c8527]">#3c8527</button>
 <button class="btn btn-outline btn-blue-600 btn-sm">small</button>
 <button class="btn btn-outline btn-primary">primary</button>`),
+        p(`With <code>corner-full</code> or <code>corner-round</code>, the lines of the corner are the frame: they carry the four shades of the color, and <code>corner-round</code> gives its stepped outline, in any size. Hover fills the whole shape. <code>[--pix-border-contrast:0]</code> keeps the lines in the button color itself.`),
+        ex(`<button class="btn btn-outline btn-[#E15F40] corner-round">corner-round</button>
+<button class="btn btn-outline btn-[#E15F40] corner-round corner-round-4">corner-round-4</button>
+<button class="btn btn-outline btn-[#E15F40] corner-round [--pix-border-contrast:0]">one color</button>
+<button class="btn btn-outline btn-[#E15F40] corner-full">corner-full</button>`),
       ],
     },
     {
