@@ -124,14 +124,15 @@ Click a picture to open its page in the documentation.
   <tr>
     <td align="center"><a href="https://pixcss.com/docs/tooltip"><img src="docs/public/readme/tooltip.png" width="270" alt="Tooltips"><br><b>Tooltip</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/loading"><img src="docs/public/readme/loading.png" width="270" alt="A spinner, dots and a blinking cursor"><br><b>Loading</b></a></td>
-    <td align="center"><a href="https://pixcss.com/docs/toast"><img src="docs/public/readme/toast.png" width="270" alt="Two messages in the corner of a screen"><br><b>Toast</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/skeleton"><img src="docs/public/readme/skeleton.png" width="270" alt="The outline of a card that is loading"><br><b>Skeleton</b></a></td>
   </tr>
   <tr>
+    <td align="center"><a href="https://pixcss.com/docs/toast"><img src="docs/public/readme/toast.png" width="270" alt="Two messages in the corner of a screen"><br><b>Toast</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/indicator"><img src="docs/public/readme/indicator.png" width="270" alt="A count on the corner of a button"><br><b>Indicator</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/join"><img src="docs/public/readme/join.png" width="270" alt="Three buttons joined in one bar"><br><b>Join</b></a></td>
-    <td align="center"><a href="https://pixcss.com/docs/corners"><img src="docs/public/readme/corners.png" width="270" alt="The five border styles"><br><b>Corners</b></a></td>
   </tr>
   <tr>
+    <td align="center"><a href="https://pixcss.com/docs/corners"><img src="docs/public/readme/corners.png" width="270" alt="The five border styles"><br><b>Corners</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/frames"><img src="docs/public/readme/frames.png" width="270" alt="Three image frames"><br><b>Frames</b></a></td>
   </tr>
 </table>
@@ -141,8 +142,9 @@ The documentation also has:
 - a [sidebar](https://pixcss.com/docs/sidebar) that opens without JavaScript;
 - recipes that combine the components: [game UI](https://pixcss.com/docs/recipe-game-ui),
   [forms](https://pixcss.com/docs/recipe-forms),
-  [navigation](https://pixcss.com/docs/recipe-navigation) and
-  [feedback](https://pixcss.com/docs/recipe-feedback);
+  [navigation](https://pixcss.com/docs/recipe-navigation),
+  [feedback](https://pixcss.com/docs/recipe-feedback) and
+  [stats](https://pixcss.com/docs/recipe-stats);
 - optional JavaScript to copy and paste: [carousel](https://pixcss.com/docs/js-carousel),
   [toast](https://pixcss.com/docs/js-toast), [dialog](https://pixcss.com/docs/js-dialog),
   [typewriter](https://pixcss.com/docs/js-typewriter) and more.

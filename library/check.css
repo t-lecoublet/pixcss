@@ -28,6 +28,7 @@
 @source inline("dock dock-label dock-active dock-vertical dock-sm md:dock-md dock-lg dock-stone-400 dock-[#E15F40] md:dock chat chat-start chat-end chat-avatar chat-header chat-bubble chat-footer chat-sky-600 chat-[#E15F40] md:chat");
 @source inline("fieldset fieldset-legend fieldset-label fieldset-hint fieldset-blue-500 fieldset-[#E15F40] md:fieldset window window-bar window-title window-body window-close window-min window-max window-blue-800 window-[#E15F40] md:window input-hint md:input-hint");
 @source inline("steps step step-done steps-vertical steps-sm md:steps-md steps-lg steps-green-600 steps-[#E15F40] md:steps timeline timeline-time timeline-title timeline-active timeline-green-600 timeline-[#E15F40] md:timeline");
+@source inline("skeleton skeleton-red-500 skeleton-primary skeleton-[#E15F40] md:skeleton hover:skeleton-emerald-500 dark:skeleton-white");
 @source inline("loading loading-dots loading-cursor loading-sm md:loading-md loading-lg loading-red-500 loading-[#E15F40] md:loading motion-reduce:loading-dots divider divider-start divider-end divider-dotted divider-vertical divider-red-500 divider-[#E15F40] md:divider");
 @source inline("swap swap-on swap-off swap-active swap-flip md:swap indicator indicator-item indicator-start indicator-bottom md:indicator toast toast-top toast-bottom toast-start toast-center toast-end md:toast animate-pix-spin");
 
@@ -82,6 +83,10 @@
 
 .check-apply-loading-dots {
   @apply loading-dots loading-cursor;
+}
+
+.check-apply-skeleton {
+  @apply skeleton skeleton-red-500;
 }
 
 /* a component with its corner style: the component reads the variables the

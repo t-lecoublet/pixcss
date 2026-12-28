@@ -78,6 +78,7 @@ color from that single color.
 [steps](https://pixcss.com/docs/steps),
 [timeline](https://pixcss.com/docs/timeline),
 [loading](https://pixcss.com/docs/loading),
+[skeleton](https://pixcss.com/docs/skeleton),
 [divider](https://pixcss.com/docs/divider),
 [swap](https://pixcss.com/docs/swap),
 [indicator](https://pixcss.com/docs/indicator),

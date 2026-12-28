@@ -33,6 +33,7 @@ import windowPage from './pages/window';
 import timeline from './pages/timeline';
 import divider from './pages/divider';
 import loading from './pages/loading';
+import skeleton from './pages/skeleton';
 import toast from './pages/toast';
 import indicator from './pages/indicator';
 import join from './pages/join';
@@ -42,6 +43,7 @@ import frameMakerPage from './pages/frame-maker';
 import fonts from './pages/fonts';
 import recipeForms from './pages/recipe-forms';
 import recipeFeedback from './pages/recipe-feedback';
+import recipeStats from './pages/recipe-stats';
 import recipeNavigation from './pages/recipe-navigation';
 import recipeGameUi from './pages/recipe-game-ui';
 import sitesPage from './pages/sites';
@@ -69,13 +71,13 @@ export const groups = [
       // display
       card, notif, kbd, codeWindow, details, chat, table, windowPage, timeline, divider,
       // feedback
-      alert, progress, tooltip, loading, toast, indicator,
+      alert, progress, tooltip, loading, skeleton, toast, indicator,
       // layout
       sidebar, join,
     ],
   },
   { title: 'Utilities', pages: [corners, frames, frameMakerPage, fonts] },
-  { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi, sitesPage] },
+  { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeStats, recipeNavigation, recipeGameUi, sitesPage] },
   {
     title: 'Extra JS',
     pages: [jsCarousel, jsClipboard, jsDialog, jsToast, jsThemeSwitcher, jsStepper, jsTypewriter],

@@ -18,7 +18,7 @@ export default {
       items: [
         p(`The components are meant to be combined. Two more parts of the documentation show how:`),
         list([
-          `<a href="/docs/recipe-forms">Recipes</a>: forms, feedback, navigation and game screens built from the components above.`,
+          `<a href="/docs/recipe-forms">Recipes</a>: forms, feedback, stats, navigation and game screens built from the components above.`,
           `<a href="/docs/js-carousel">Extra JS</a>: a carousel, toasts, a dialog, a typewriter... to copy and paste when CSS is not enough.`,
         ]),
       ],

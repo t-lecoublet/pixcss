@@ -289,6 +289,17 @@ export const categories = [
 <span class="font-cube text-xl">Wait<span class="loading-cursor" aria-hidden="true"></span></span>`,
       },
       {
+        slug: 'skeleton',
+        title: 'Skeleton',
+        html: `<div class="flex items-center gap-3 w-48" role="img" aria-label="The outline of a card that is loading">
+  <div class="skeleton size-10 shrink-0"></div>
+  <div class="flex-1 flex flex-col gap-2">
+    <div class="skeleton h-3 w-20"></div>
+    <div class="skeleton h-3"></div>
+  </div>
+</div>`,
+      },
+      {
         slug: 'toast',
         title: 'Toast',
         // absolute: in a small frame, the real one is pinned to the window

@@ -1,0 +1,91 @@
+/*
+ * <div class="skeleton h-4 w-40"></div>
+ * <h2 class="skeleton">Player name</h2>
+ *
+ * A dithered block that stands for something still loading: one pixel out
+ * of two is drawn, and a full band crosses it in steps. Give it a size
+ * (h-4 w-40), or leave something inside: what it holds is hidden and gives
+ * the block its size, so the same markup serves before and after loading.
+ *
+ * It takes the color of the text (text-red-500), or skeleton-{color}.
+ * --pix-skeleton-opacity (0.25) is its strength and --pix-skeleton-pixel
+ * the size of one pixel of the dither. A corner style goes around it. When
+ * the visitor asked for less motion there is no band: the block stands
+ * still.
+ *
+ * skeleton is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and that includes its animation, which lives in the theme
+ * (--animate-pix-skeleton).
+ */
+@theme {
+  --animate-pix-skeleton: pix-skeleton 1.6s steps(8, jump-none) infinite;
+
+  /* the band goes from just before the block to just after it: its place is
+     a percentage of the room left around it, three times its width */
+  @keyframes pix-skeleton {
+    to {
+      background-position: 133.34% 0, 0 0;
+    }
+  }
+}
+
+@utility skeleton {
+  /* defaults, at zero specificity: a color or variable class always wins
+     over them, even when skeleton itself comes with a variant */
+  :where(&) {
+    --pix-skeleton-value: currentColor;
+    --pix-skeleton-opacity: 0.25;
+    --pix-skeleton-pixel: var(--pix-border-size);
+
+    /* no corner, until a corner style on the element says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-round: 0;
+  }
+
+  position: relative;
+  /* what it holds keeps its room and is not seen; the color of the text is
+     left alone, the drawing takes it */
+  -webkit-text-fill-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+
+  > :where(*) {
+    visibility: hidden;
+  }
+
+  /* the drawing: a band over a dither, both in one flat color, and the
+     strength is the opacity of the whole. No mix of colors, so the color of
+     the text works in every browser. */
+  &::before {
+    content: "";
+    position: absolute;
+    /* the inset lines of corner-full are drawn under it: stay inside them.
+       corner-round keeps the drawing away from its top and bottom lines, by
+       the height of its steps: keep the same distance from the sides. */
+    inset:
+      calc(var(--pix-border-size) * var(--pix-corner-full))
+      calc(var(--pix-border-size) * (var(--pix-corner-full) + (var(--pix-round, 1) - 1) * var(--pix-corner-round)));
+    opacity: var(--pix-skeleton-opacity);
+    background-image:
+      linear-gradient(var(--pix-skeleton-value), var(--pix-skeleton-value)),
+      repeating-conic-gradient(var(--pix-skeleton-value) 0 25%, transparent 0 50%);
+    background-repeat: no-repeat, repeat;
+    background-size:
+      25% 100%,
+      calc(2 * var(--pix-skeleton-pixel)) calc(2 * var(--pix-skeleton-pixel));
+    background-position: -33.34% 0, 0 0;
+    pointer-events: none;
+    animation: --theme(--animate-pix-skeleton);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+@utility skeleton-* {
+  --pix-skeleton-value: --value(--color, [color]);
+}

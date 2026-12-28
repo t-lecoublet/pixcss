@@ -47,6 +47,7 @@
 @import "./src/components/steps.css";
 @import "./src/components/timeline.css";
 @import "./src/components/loading.css";
+@import "./src/components/skeleton.css";
 @import "./src/components/divider.css";
 @import "./src/components/swap.css";
 @import "./src/components/indicator.css";
