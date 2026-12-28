@@ -22,10 +22,10 @@
      * they go: 1 by default, 0 for a border of the button color, more than 1
      * for a stronger relief.
      */
-    --pix-color-top: color-mix(in oklch, var(--pix-btn-value), white clamp(0%, 80% * var(--pix-border-contrast, 1), 100%));
-    --pix-color-right: color-mix(in oklch, var(--pix-btn-value), white clamp(0%, 50% * var(--pix-border-contrast, 1), 100%));
-    --pix-color-bottom: color-mix(in oklch, var(--pix-btn-value), black clamp(0%, 45% * var(--pix-border-contrast, 1), 100%));
-    --pix-color-left: color-mix(in oklch, var(--pix-btn-value), black clamp(0%, 25% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-top: color-mix(in oklab, var(--pix-btn-value), white clamp(0%, 80% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-right: color-mix(in oklab, var(--pix-btn-value), white clamp(0%, 50% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-bottom: color-mix(in oklab, var(--pix-btn-value), black clamp(0%, 45% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-left: color-mix(in oklab, var(--pix-btn-value), black clamp(0%, 25% * var(--pix-border-contrast, 1), 100%));
     --pix-background-color: var(--pix-btn-value);
     --pix-base-height: 3rem;
     --pix-btn-font-size: --theme(--text-base);
@@ -102,7 +102,7 @@
 
   /* hover changes the variable, so corner-round's ::after follows */
   &:where(:hover) {
-    --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 8%);
+    --pix-background-color: color-mix(in oklab, var(--pix-btn-value), black 8%);
   }
 
   /*
@@ -114,7 +114,7 @@
    * transform and not translate, so it adds up with Tailwind's translate-*.
    */
   &:where(:active) {
-    --pix-background-color: color-mix(in oklch, var(--pix-btn-value), black 16%);
+    --pix-background-color: color-mix(in oklab, var(--pix-btn-value), black 16%);
     --pix-btn-sink: var(--pix-btn-press, var(--pix-border-size));
     transform: translateY(var(--pix-btn-sink));
   }
@@ -180,7 +180,7 @@
    * one over the other, the middle would fill up faster than the corners.
    */
   &:where(.btn-outline:hover) {
-    background-color: color-mix(in oklch, var(--pix-btn-value), transparent calc(100% * var(--pix-corner-round)));
+    background-color: color-mix(in oklab, var(--pix-btn-value), transparent calc(100% * var(--pix-corner-round)));
     --pix-void-fill: var(--pix-btn-value);
     --pix-background-color: var(--pix-btn-value);
   }
@@ -205,7 +205,7 @@
    */
   &:where(.btn-depth:not(.btn-outline)) {
     --pix-btn-depth: calc(2 * var(--pix-border-size));
-    --pix-btn-depth-color: color-mix(in oklch, var(--pix-btn-value), black 65%);
+    --pix-btn-depth-color: color-mix(in oklab, var(--pix-btn-value), black 65%);
     /* what is left of the base once the button has sunk */
     --pix-btn-base: max(0px, var(--pix-btn-depth) - var(--pix-btn-sink, 0px));
     --pix-corner-base: var(--pix-btn-base);

@@ -5,7 +5,9 @@ export default {
   title: 'Dialog',
   lead: `<p>A modal window with the native <code>&lt;dialog&gt;</code> element. The
     browser handles the backdrop, the focus and the Escape key; the script is
-    one line to open it.</p>`,
+    one line to open it. The <a href="/docs/modal">Modal</a> component does the
+    layout of this recipe with classes (<code>modal</code>, <code>modal-box</code>),
+    and can also open without any script.</p>`,
   sections: [
     {
       id: 'demo',

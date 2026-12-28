@@ -16,8 +16,8 @@
   :where(&) {
     --pix-code-value: --theme(--color-gray-600);
     --pix-code-header: var(--pix-code-value);
-    --pix-code-accent: color-mix(in oklch, var(--pix-code-value), white 88%);
-    --pix-code-frame: color-mix(in oklch, var(--pix-code-value), black 55%);
+    --pix-code-accent: color-mix(in oklab, var(--pix-code-value), white 88%);
+    --pix-code-frame: color-mix(in oklab, var(--pix-code-value), black 55%);
     --pix-color-top: var(--pix-code-frame);
     --pix-color-bottom: var(--pix-code-frame);
     --pix-color-left: var(--pix-code-frame);

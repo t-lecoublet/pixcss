@@ -1,0 +1,217 @@
+/*
+ * <div class="tabs">
+ *   <input type="radio" name="bag" class="tab" aria-label="Items" checked />
+ *   <div class="tab-content">The first panel</div>
+ *   <input type="radio" name="bag" class="tab" aria-label="Spells" />
+ *   <div class="tab-content">The second panel</div>
+ * </div>
+ *
+ * Tabs standing on a panel. The open tab is taller and has no line under it:
+ * it is one piece with the panel. No JavaScript: a tab is a radio button, its
+ * text is its aria-label, and the panel that follows it shows when it is
+ * checked.
+ *
+ * A tab can also be:
+ *   <label class="tab"><input type="radio" name="bag" /> Items</label>
+ *                                       for an icon or any HTML in the tab
+ *   <a class="tab tab-active" href="...">Items</a>
+ *                                       a link, the page does the rest
+ *   <button class="tab" role="tab" aria-selected="true">Items</button>
+ *                                       with a script of your own
+ *
+ * The tabs draw their own lines (no corner-full on a tab): three lines with
+ * the two top corners missing, in the corner colors. tabs-{color} or
+ * corner-{color} on .tabs colors the lines of the tabs and of the panels.
+ * The fill of the open tab and of the panels is --pix-background-color, and
+ * their text is black or white, whichever reads on it (--pix-tabs-fg).
+ *
+ * tabs is a Tailwind utility: nothing is written to the CSS until it is used,
+ * and it takes variants (md:tabs). tab, tab-content and tab-active are names
+ * it reads. The tabs and the panels are reached through :where(), so that
+ * every rule weighs one class and a Tailwind class put on them (px-6,
+ * normal-case, p-8) still wins; with equal weights the order of the rules
+ * below decides. One rule is stronger on purpose: the one that hides the
+ * closed panels.
+ */
+@utility tabs {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when tabs itself comes with a variant (md:tabs) */
+  :where(&) {
+    --pix-tabs-value: --theme(--color-gray-600);
+    --pix-background-color: white;
+    /* black or white, whichever reads on the fill (see @supports below) */
+    --pix-tabs-fg: black;
+    /* a closed tab: the fill, a little darker */
+    --pix-tabs-idle: color-mix(in oklab, var(--pix-background-color), black 12%);
+    --pix-color-top: var(--pix-tabs-value);
+    --pix-color-right: var(--pix-tabs-value);
+    --pix-color-bottom: var(--pix-tabs-value);
+    --pix-color-left: var(--pix-tabs-value);
+    --pix-base-height: 2.5rem;
+    --pix-tabs-font-size: --theme(--text-sm);
+
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-tabs-fg: oklch(
+        from var(--pix-background-color)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+
+  /* the line goes on to the end of the row, after the last tab */
+  &::after {
+    content: "";
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--pix-border-size);
+    background-color: var(--pix-color-top);
+  }
+
+  > :where(.tab) {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    /* closed: two pixels lower than the open one */
+    height: calc(var(--pix-base-height) - 2 * var(--pix-border-size));
+    margin: 0;
+    padding: 0 1rem;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    white-space: nowrap;
+    text-decoration-line: none;
+    text-transform: uppercase;
+    font-size: var(--pix-tabs-font-size);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    /* a closed tab: its text is fainter. Mixed with the fill, and not
+       currentColor made transparent: Safari 16.4 crashes on a color that is
+       a color-mix() of currentColor. */
+    color: color-mix(in oklab, var(--pix-tabs-fg) 65%, var(--pix-tabs-idle));
+    background-color: var(--pix-tabs-idle);
+    /* its three lines, and under it the top line of the panel */
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-color-top),
+      inset var(--pix-border-size) 0 var(--pix-color-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-color-top);
+    /* the two top corners are cut: one pixel each */
+    clip-path: polygon(
+      var(--pix-border-size) 0,
+      calc(100% - var(--pix-border-size)) 0,
+      calc(100% - var(--pix-border-size)) var(--pix-border-size),
+      100% var(--pix-border-size),
+      100% 100%,
+      0 100%,
+      0 var(--pix-border-size),
+      var(--pix-border-size) var(--pix-border-size)
+    );
+  }
+
+  /* one line between two tabs, not two */
+  > :where(.tab:not(:first-child)) {
+    margin-inline-start: calc(var(--pix-border-size) * -1);
+  }
+
+  /* a radio button has no text of its own: it shows its aria-label */
+  > :where(input.tab)::after {
+    content: attr(aria-label);
+  }
+
+  /* a radio button in a <label class="tab">: over the whole tab, not seen */
+  > :where(label.tab) > :where(input) {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  > :where(.tab:hover) {
+    color: var(--pix-tabs-fg);
+  }
+
+  /* the open tab */
+  > :where(.tab:checked, .tab-active, .tab[aria-selected="true"], .tab:has(:checked)) {
+    z-index: 1;
+    height: var(--pix-base-height);
+    color: var(--pix-tabs-fg);
+    background-color: var(--pix-background-color);
+    box-shadow:
+      inset 0 var(--pix-border-size) var(--pix-color-top),
+      inset var(--pix-border-size) 0 var(--pix-color-left),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-color-right);
+  }
+
+  /* inside the tab: its corners are cut, a ring around it would be too */
+  > :where(.tab:focus-visible, .tab:has(:focus-visible)) {
+    outline: 2px solid var(--pix-focus-color, currentColor);
+    outline-offset: calc(var(--pix-border-size) * -2 - 2px);
+  }
+
+  > :where(.tab:disabled, .tab[aria-disabled="true"], .tab:has(:disabled)) {
+    cursor: not-allowed;
+    color: color-mix(in oklab, var(--pix-tabs-fg) 35%, var(--pix-tabs-idle));
+  }
+
+  /* a panel: the top line is the one under the tabs */
+  > :where(.tab-content) {
+    order: 1;
+    width: 100%;
+    padding: 1rem;
+    border-style: solid;
+    border-width: 0 var(--pix-border-size) var(--pix-border-size);
+    border-color: var(--pix-color-right) var(--pix-color-right) var(--pix-color-bottom) var(--pix-color-left);
+    color: var(--pix-tabs-fg);
+    background-color: var(--pix-background-color);
+  }
+
+  /*
+   * Only the panel after the open tab shows. Stronger than one class: a
+   * display class on a panel (grid, flex) must not bring a closed panel back.
+   */
+  > .tab-content:not(:is(.tab:checked, .tab-active, .tab[aria-selected="true"], .tab:has(:checked)) + .tab-content) {
+    display: none;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: tabs-sm md:tabs-md
+ */
+@utility tabs-xs {
+  --pix-base-height: 1.75rem;
+  --pix-tabs-font-size: --theme(--text-xs);
+}
+
+@utility tabs-sm {
+  --pix-base-height: 2rem;
+  --pix-tabs-font-size: --theme(--text-xs);
+}
+
+@utility tabs-md {
+  --pix-base-height: 2.5rem;
+  --pix-tabs-font-size: --theme(--text-sm);
+}
+
+@utility tabs-lg {
+  --pix-base-height: 3rem;
+  --pix-tabs-font-size: --theme(--text-base);
+}
+
+@utility tabs-* {
+  --pix-tabs-value: --value(--color, [color]);
+}

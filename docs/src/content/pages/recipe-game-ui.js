@@ -12,7 +12,10 @@ export default {
   slug: 'recipe-game-ui',
   title: 'Game UI',
   lead: `<p>The library is made for this: dialog boxes, inventories, control hints and
-    score tables, composed from borders, notifs and pixel fonts.</p>`,
+    score tables, composed from borders, notifs and pixel fonts. See also the
+    <a href="/docs/window">Window</a>, <a href="/docs/dock">Dock</a>,
+    <a href="/docs/chat">Chat bubble</a>, <a href="/docs/table">Table</a> and
+    <a href="/docs/modal">Modal</a> components.</p>`,
   sections: [
     {
       id: 'dialog',

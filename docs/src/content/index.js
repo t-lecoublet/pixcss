@@ -17,6 +17,25 @@ import tooltip from './pages/tooltip';
 import codeWindow from './pages/code';
 import details from './pages/details';
 import sidebar from './pages/sidebar';
+import dropdown from './pages/dropdown';
+import modal from './pages/modal';
+import swap from './pages/swap';
+import range from './pages/range';
+import rating from './pages/rating';
+import fieldset from './pages/fieldset';
+import menu from './pages/menu';
+import tabs from './pages/tabs';
+import dock from './pages/dock';
+import steps from './pages/steps';
+import chat from './pages/chat';
+import table from './pages/table';
+import windowPage from './pages/window';
+import timeline from './pages/timeline';
+import divider from './pages/divider';
+import loading from './pages/loading';
+import toast from './pages/toast';
+import indicator from './pages/indicator';
+import join from './pages/join';
 import corners from './pages/corners';
 import frames from './pages/frames';
 import frameMakerPage from './pages/frame-maker';
@@ -39,7 +58,21 @@ export const groups = [
   { title: 'Start', pages: [gettingStarted, variants, customization, theming] },
   {
     title: 'Components',
-    pages: [allComponents, button, input, checkbox, radio, toggle, card, notif, alert, progress, kbd, tooltip, codeWindow, details, sidebar],
+    pages: [
+      allComponents,
+      // actions
+      button, dropdown, modal, swap,
+      // forms
+      input, checkbox, radio, toggle, range, rating, fieldset,
+      // navigation
+      menu, tabs, dock, steps,
+      // display
+      card, notif, kbd, codeWindow, details, chat, table, windowPage, timeline, divider,
+      // feedback
+      alert, progress, tooltip, loading, toast, indicator,
+      // layout
+      sidebar, join,
+    ],
   },
   { title: 'Utilities', pages: [corners, frames, frameMakerPage, fonts] },
   { title: 'Recipes', pages: [recipeForms, recipeFeedback, recipeNavigation, recipeGameUi, sitesPage] },

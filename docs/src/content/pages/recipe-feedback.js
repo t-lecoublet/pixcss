@@ -6,8 +6,9 @@ const heart = (classes) =>
 export default {
   slug: 'recipe-feedback',
   title: 'Feedback',
-  lead: `<p>Alerts and progress bars are components: see <a href="/docs/alert">Alert</a>
-    and <a href="/docs/progress">Progress</a>. These recipes go around them:
+  lead: `<p>Alerts and progress bars are components: see <a href="/docs/alert">Alert</a>,
+    <a href="/docs/progress">Progress</a>, <a href="/docs/loading">Loading</a>
+    and <a href="/docs/toast">Toast</a>. These recipes go around them:
     gauges made of blocks, lives, loaders and empty states, built from borders,
     notifs and a few Tailwind utilities.</p>`,
   sections: [

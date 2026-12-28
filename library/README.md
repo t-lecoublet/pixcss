@@ -63,6 +63,25 @@ color from that single color.
 [code window](https://pixcss.com/docs/code),
 [details](https://pixcss.com/docs/details),
 [sidebar](https://pixcss.com/docs/sidebar),
+[menu](https://pixcss.com/docs/menu),
+[dropdown](https://pixcss.com/docs/dropdown),
+[tabs](https://pixcss.com/docs/tabs),
+[modal](https://pixcss.com/docs/modal),
+[join](https://pixcss.com/docs/join),
+[table](https://pixcss.com/docs/table),
+[rating](https://pixcss.com/docs/rating),
+[range](https://pixcss.com/docs/range),
+[dock](https://pixcss.com/docs/dock),
+[chat bubble](https://pixcss.com/docs/chat),
+[fieldset](https://pixcss.com/docs/fieldset),
+[window](https://pixcss.com/docs/window),
+[steps](https://pixcss.com/docs/steps),
+[timeline](https://pixcss.com/docs/timeline),
+[loading](https://pixcss.com/docs/loading),
+[divider](https://pixcss.com/docs/divider),
+[swap](https://pixcss.com/docs/swap),
+[indicator](https://pixcss.com/docs/indicator),
+[toast](https://pixcss.com/docs/toast),
 the [`corner-*` borders](https://pixcss.com/docs/corners) and a few
 [image frames](https://pixcss.com/docs/frames).
 
@@ -76,6 +95,11 @@ the [`corner-*` borders](https://pixcss.com/docs/corners) and a few
   `--color-primary-content` in `@theme`, write `btn-primary`.
 - Buttons, fields and toggles have their disabled, invalid and keyboard-focus
   styles built in.
+- Menus, dropdowns, tabs, modals, ratings and swaps open, close and keep their
+  state without a line of script: they rely on `<details>`, radio inputs,
+  checkboxes, `<dialog>` and `:focus-within`.
+- Tested in the oldest browsers Tailwind CSS v4 supports (Chrome 111,
+  Safari 16.4, Firefox 128) and in the current ones.
 
 ## Only what you use
 
@@ -86,13 +110,13 @@ use, the import adds about 240 bytes; a button with one corner style adds about
 6 KB before compression (1.2 KB gzipped).
 
 Tailwind looks for class names as plain words, so `input`, `code`, `details`,
-`card`, `alert`, `progress` and `sidebar` are usually found in a project even
-when the component is not used. Their rules cost 1 to 3 KB each and do nothing
-as long as no element carries the class.
+`card`, `table`, `menu`, `window`, `loading`, `range` or `steps` are usually
+found in a project even when the component is not used. Their rules cost 0.5
+to 5 KB each and do nothing as long as no element carries the class.
 To leave them out, name the ones you do not use (Tailwind 4.1 or later):
 
 ```css
-@source not inline("input code details card alert progress sidebar");
+@source not inline("input code details card alert progress sidebar menu table window range loading modal steps tabs");
 ```
 
 Tailwind classes next to a component still win (`btn h-20`, `input w-64`). Your

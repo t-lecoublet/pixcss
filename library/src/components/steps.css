@@ -1,0 +1,160 @@
+/*
+ * <ol class="steps">
+ *   <li class="step">Cart</li>
+ *   <li class="step" aria-current="step">Address</li>
+ *   <li class="step">Payment</li>
+ * </ol>
+ *
+ * The steps of a process: a numbered square for each, joined by a line. The
+ * numbers are counted by the browser. The steps before the current one
+ * (aria-current="step") are done by themselves: their square takes the
+ * color, and so does the line up to the current step. Without a current
+ * step, mark the done ones with step-done. data-step="!" replaces the number of a step.
+ *
+ * steps-vertical stacks them, the text beside the square. Sizes: steps-sm,
+ * steps-md, steps-lg. Color: steps-green-600, steps-[#D95C40].
+ *
+ * steps is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants (md:steps). step, step-done and steps-vertical
+ * are names it reads. Every rule weighs one class and one
+ * pseudo-element (the names and the states are written with :where()); with
+ * equal weights the order of the rules below decides.
+ */
+@utility steps {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when steps itself comes with a variant */
+  :where(&) {
+    --pix-steps-value: --theme(--color-gray-600);
+    /* the number of a done step: black or white (see @supports below) */
+    --pix-steps-fg: white;
+    /* a step still to come: its square and its line */
+    --pix-steps-idle: color-mix(in oklab, var(--pix-steps-value) 30%, transparent);
+    /* the side of a square */
+    --pix-steps-size: 2rem;
+    --pix-steps-font-size: --theme(--text-sm);
+
+    /* automatic text color of a done step, white or black: same rule as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-steps-fg: oklch(
+        from var(--pix-steps-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  display: flex;
+  counter-reset: pix-step;
+  font-size: var(--pix-steps-font-size);
+
+  > :where(.step) {
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    counter-increment: pix-step;
+    text-align: center;
+  }
+
+  /* the square and its number */
+  > :where(.step)::before {
+    content: counter(pix-step);
+    display: grid;
+    place-items: center;
+    width: var(--pix-steps-size);
+    height: var(--pix-steps-size);
+    font-weight: 500;
+    line-height: 1;
+    background-color: var(--pix-steps-idle);
+  }
+
+  > :where(.step[data-step])::before {
+    content: attr(data-step);
+  }
+
+  /* the line that leaves a step, up to the square of the next one */
+  > :where(.step:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    top: calc((var(--pix-steps-size) - var(--pix-border-size)) / 2);
+    left: calc(50% + var(--pix-steps-size) / 2);
+    width: calc(100% - var(--pix-steps-size));
+    height: var(--pix-border-size);
+    background-color: var(--pix-steps-idle);
+  }
+
+  /* done: the steps before the current one, or step-done */
+  > :where(.step-done, .step:has(~ .step[aria-current]:not([aria-current="false"])))::before,
+  > :where(.step[aria-current]:not([aria-current="false"]))::before {
+    color: var(--pix-steps-fg);
+    background-color: var(--pix-steps-value);
+  }
+
+  /* and the line between two steps that are reached */
+  > :where(.step-done:has(+ .step-done), .step:has(~ .step[aria-current]:not([aria-current="false"])))::after {
+    background-color: var(--pix-steps-value);
+  }
+
+  /* the current one: a frame around its square */
+  > :where(.step[aria-current]:not([aria-current="false"]))::before {
+    outline: var(--pix-border-size) solid var(--pix-steps-value);
+    outline-offset: var(--pix-border-size);
+  }
+
+  > :where(.step[aria-current]:not([aria-current="false"])) {
+    font-weight: 700;
+  }
+
+  /* stacked: the square at the left, the line under it */
+  &:where(.steps-vertical) {
+    flex-direction: column;
+  }
+
+  &:where(.steps-vertical) > :where(.step) {
+    flex: none;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    gap: 0.75rem;
+    min-height: calc(var(--pix-steps-size) * 2);
+    padding-bottom: 0.75rem;
+    /* the text on the same line as the number */
+    line-height: var(--pix-steps-size);
+    text-align: start;
+  }
+
+  &:where(.steps-vertical) > :where(.step:not(:last-child))::after {
+    top: var(--pix-steps-size);
+    bottom: 0;
+    left: calc((var(--pix-steps-size) - var(--pix-border-size)) / 2);
+    width: var(--pix-border-size);
+    height: auto;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: steps-sm md:steps-md
+ */
+@utility steps-sm {
+  --pix-steps-size: 1.5rem;
+  --pix-steps-font-size: --theme(--text-xs);
+}
+
+@utility steps-md {
+  --pix-steps-size: 2rem;
+  --pix-steps-font-size: --theme(--text-sm);
+}
+
+@utility steps-lg {
+  --pix-steps-size: 2.5rem;
+  --pix-steps-font-size: --theme(--text-base);
+}
+
+@utility steps-* {
+  --pix-steps-value: --value(--color, [color]);
+  --pix-steps-fg: --value(--color-*-content);
+}

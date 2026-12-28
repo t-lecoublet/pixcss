@@ -161,6 +161,19 @@ export default {
 <input type="text" value="Your own color" aria-invalid="true" class="input corner-full w-64 [--pix-input-invalid:#b45309]" />`,
           { stage: 'flex-col' },
         ),
+        p(`<code>input-hint</code> is the message of a field. It keeps its place under the field and shows only when the field just before it is invalid, in the same color. Type a wrong address below, then leave the field.`),
+        ex(
+          `<div class="grid gap-1 w-64">
+  <input type="email" required placeholder="you@example.com" aria-label="E-mail" class="input corner-full" />
+  <p class="input-hint">Enter a valid e-mail address.</p>
+</div>
+<div class="grid gap-1 w-64">
+  <input type="text" value="ab" aria-invalid="true" aria-describedby="input-hint-name" aria-label="Name" class="input corner-full" />
+  <p id="input-hint-name" class="input-hint">3 characters at least.</p>
+</div>`,
+          { stage: 'items-start' },
+        ),
+        note(`There is no "valid" color by default: a field that turns green as soon as it is filled is rarely wanted. When you want one, Tailwind's variant does it: <code>user-valid:corner-green-600</code>. The browser's own check needs Chrome 119, Safari 16.5 or Firefox 88; before that only <code>aria-invalid</code> is seen.`),
       ],
     },
     {
@@ -195,6 +208,7 @@ export default {
             ['corner-{color}', 'border color, also per side'],
             ['disabled', 'attribute: faded, "not allowed" cursor'],
             ['aria-invalid="true"', 'attribute: border in the invalid color'],
+            ['input-hint', 'on the element after a field: its message, shown when the field is invalid'],
           ],
         ),
         table(

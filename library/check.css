@@ -21,6 +21,15 @@
 @source inline("progress progress-flat md:progress-flat progress-lime-400 alert alert-fill hover:alert-fill alert-sky-600 kbd md:kbd kbd-xs sm:kbd-lg kbd-amber-300");
 @source inline("hover:corner-round md:corner-void md:corner-full corner-x corner-y");
 @source inline("md:notif md:alert md:progress md:card md:code md:details md:input md:checkbox md:radio md:btn md:toggle-switch md:toggle-classic md:tooltip md:sidebar");
+@source inline("menu menu-xs menu-sm md:menu-md menu-lg menu-red-500 menu-[#E15F40] menu-title menu-active menu-plain menu-horizontal dropdown dropdown-content dropdown-open dropdown-hover dropdown-end dropdown-top dropdown-left dropdown-right md:dropdown");
+@source inline("join join-vertical join-active md:join tabs tab tab-content tab-active tabs-xs tabs-sm md:tabs-md tabs-lg tabs-red-500 tabs-[#E15F40] md:tabs");
+@source inline("modal modal-box modal-action modal-backdrop modal-toggle modal-open modal-top modal-bottom md:modal table table-zebra table-hover table-active table-xs table-sm md:table-md table-lg table-red-500 table-[#E15F40] table-auto table-fixed md:table");
+@source inline("rating rating-on rating-hidden rating-star rating-sm md:rating-md rating-lg rating-yellow-400 rating-[#E15F40] range range-xs range-sm md:range-md range-lg range-green-600 range-[#E15F40] md:range");
+@source inline("dock dock-label dock-active dock-vertical dock-sm md:dock-md dock-lg dock-stone-400 dock-[#E15F40] md:dock chat chat-start chat-end chat-avatar chat-header chat-bubble chat-footer chat-sky-600 chat-[#E15F40] md:chat");
+@source inline("fieldset fieldset-legend fieldset-label fieldset-hint fieldset-blue-500 fieldset-[#E15F40] md:fieldset window window-bar window-title window-body window-close window-min window-max window-blue-800 window-[#E15F40] md:window input-hint md:input-hint");
+@source inline("steps step step-done steps-vertical steps-sm md:steps-md steps-lg steps-green-600 steps-[#E15F40] md:steps timeline timeline-time timeline-title timeline-active timeline-green-600 timeline-[#E15F40] md:timeline");
+@source inline("loading loading-dots loading-cursor loading-sm md:loading-md loading-lg loading-red-500 loading-[#E15F40] md:loading motion-reduce:loading-dots divider divider-start divider-end divider-dotted divider-vertical divider-red-500 divider-[#E15F40] md:divider");
+@source inline("swap swap-on swap-off swap-active swap-flip md:swap indicator indicator-item indicator-start indicator-bottom md:indicator toast toast-top toast-bottom toast-start toast-center toast-end md:toast animate-pix-spin");
 
 /* a structure class that is a utility can be applied */
 .check-apply-kbd {
@@ -49,6 +58,30 @@
 
 .check-apply-round {
   @apply corner-round corner-round-3;
+}
+
+.check-apply-nav {
+  @apply menu menu-sm menu-red-500 dropdown join tabs tabs-lg tabs-red-500 dock dock-sm;
+}
+
+.check-apply-overlays {
+  @apply modal toast indicator swap;
+}
+
+.check-apply-data {
+  @apply table table-sm table-red-500 rating rating-star rating-lg range range-sm range-red-500 steps steps-lg timeline timeline-red-500;
+}
+
+.check-apply-panels {
+  @apply chat chat-red-500 fieldset fieldset-red-500 window window-red-500 divider divider-red-500 input-hint;
+}
+
+.check-apply-loading {
+  @apply loading loading-lg loading-red-500;
+}
+
+.check-apply-loading-dots {
+  @apply loading-dots loading-cursor;
 }
 
 /* a component with its corner style: the component reads the variables the

@@ -1,0 +1,92 @@
+/*
+ * <label class="swap">
+ *   <input type="checkbox" aria-label="Sound" />
+ *   <span class="swap-on">ON</span>
+ *   <span class="swap-off">OFF</span>
+ * </label>
+ *
+ * Two things in one place: a click shows the other one. No JavaScript: the
+ * checkbox holds the state (swap-on is shown when it is checked), and it
+ * stays reachable with the keyboard. Icons, images or text: the swap is as
+ * big as the bigger of the two. swap-active forces the "on" side without a
+ * checkbox. swap-flip turns from one to the other, in steps.
+ *
+ * swap is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. swap-on, swap-off, swap-active and swap-flip
+ * are names it reads. Every rule weighs one class (the names and the states
+ * are written with :where()); with equal weights the order of the rules
+ * below decides.
+ */
+@utility swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+
+  /* the checkbox: over the whole swap, not seen */
+  > :where(input) {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  /* both in the same cell: the swap takes the size of the bigger one */
+  > :where(.swap-on, .swap-off) {
+    grid-area: 1 / 1;
+  }
+
+  /* the side that is not shown */
+  > :where(.swap-on),
+  &:where(.swap-active, :has(> input:checked)) > :where(.swap-off) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  &:where(.swap-active, :has(> input:checked)) > :where(.swap-on) {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* turning: one side closes, then the other opens */
+  &:where(.swap-flip) > :where(.swap-on, .swap-off) {
+    transition:
+      transform 0.12s steps(3),
+      visibility 0s 0.12s,
+      opacity 0s 0.12s;
+  }
+
+  &:where(.swap-flip) > :where(.swap-on),
+  &:where(.swap-flip):where(.swap-active, :has(> input:checked)) > :where(.swap-off) {
+    transform: scaleX(0);
+  }
+
+  &:where(.swap-flip):where(.swap-active, :has(> input:checked)) > :where(.swap-on),
+  &:where(.swap-flip:not(.swap-active, :has(> input:checked))) > :where(.swap-off) {
+    transform: scaleX(1);
+    transition-delay: 0.12s;
+  }
+
+  &:where(:has(> input:focus-visible)) {
+    outline: 2px solid var(--pix-focus-color, currentColor);
+    outline-offset: 2px;
+  }
+
+  &:where(:has(> input:disabled)) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:where(.swap-flip) > :where(.swap-on, .swap-off) {
+      transition: none;
+    }
+  }
+}

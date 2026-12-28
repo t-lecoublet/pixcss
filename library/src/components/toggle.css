@@ -315,6 +315,6 @@
  */
 @utility toggle-* {
   --pix-background-color: --value(--color, [color]);
-  --pix-gradient-light: color-mix(in oklch, --value(--color, [color]), white 50%);
+  --pix-gradient-light: color-mix(in oklab, --value(--color, [color]), white 50%);
   --pix-gradient-dark: color-mix(in srgb, --value(--color, [color]), black 40%);
 }

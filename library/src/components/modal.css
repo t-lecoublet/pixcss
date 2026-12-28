@@ -1,0 +1,168 @@
+/*
+ * A box over the page, on a dithered backdrop. Three ways to open it:
+ *
+ * <dialog id="quit" class="modal">                the native element
+ *   <div class="modal-box corner-full">
+ *     <p>Quit without saving?</p>
+ *     <form method="dialog" class="modal-action">
+ *       <button class="btn corner-full">Stay</button>
+ *     </form>
+ *   </div>
+ *   <form method="dialog" class="modal-backdrop"><button>Close</button></form>
+ * </dialog>
+ * Opened with quit.showModal(): the focus is kept inside, Escape closes it.
+ * Closing needs no script: a <form method="dialog"> does it.
+ *
+ * <input type="checkbox" id="quit" class="modal-toggle" />      no script at all
+ * <div class="modal" role="dialog" aria-modal="true">
+ *   <div class="modal-box corner-full">...</div>
+ *   <label class="modal-backdrop" for="quit">Close</label>
+ * </div>
+ * Opened and closed by any <label for="quit">.
+ *
+ * <div id="quit" class="modal">...</div>          a link: <a href="#quit">
+ * Open while the address ends with #quit; a link to "#" closes it.
+ *
+ * The modal-open class forces it open. With modal-inline it covers its
+ * nearest positioned ancestor (relative) and not the window, and the page
+ * keeps scrolling: a dialog inside a game screen, a preview.
+ *
+ * modal-box is the box: give it a corner style, a width (max-w-*), a color.
+ * modal-backdrop, when it is there, makes a click outside the box close the
+ * modal. modal-action is a row of buttons at the end of the box.
+ * modal-top and modal-bottom place the box against an edge of the window.
+ *
+ * modal is a Tailwind utility: nothing is written to the CSS until it is
+ * used. The other names are read by it, through :where(): every rule weighs
+ * one class, so a Tailwind class on the box (max-w-3xl, p-0, bg-black) still
+ * wins.
+ */
+@utility modal {
+  /* defaults, at zero specificity: a variable class always wins over them */
+  :where(&) {
+    /* the backdrop: a color, and one pixel out of two a little darker */
+    --pix-modal-backdrop: rgb(0 0 0 / 0.4);
+    --pix-modal-dither: rgb(0 0 0 / 0.3);
+    --pix-modal-pixel: var(--pix-border-size);
+    --pix-modal-z-index: 999;
+    /* the fill of the box */
+    --pix-background-color: white;
+  }
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--pix-modal-z-index);
+  display: grid;
+  /* a box taller than the window scrolls with the modal */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* a <dialog> comes with a size, a margin, a border and a color */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  color: inherit;
+  background-color: var(--pix-modal-backdrop);
+  background-image: repeating-conic-gradient(var(--pix-modal-dither) 0 25%, transparent 0 50%);
+  background-size: calc(2 * var(--pix-modal-pixel)) calc(2 * var(--pix-modal-pixel));
+  /* closed. Not display: none, which a <dialog> would get back from the
+     browser as soon as it opens, and which no class on the modal could undo */
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  /* the backdrop of the browser: the modal already covers the window */
+  &::backdrop {
+    background-color: transparent;
+  }
+
+  &:where([open], .modal-open, :target),
+  :where(.modal-toggle:checked) + & {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /*
+   * The box. Its margins center it, and not the grid: when the box is taller
+   * than the window they stop at zero, so its top is never out of reach.
+   */
+  :where(.modal-box) {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 32rem;
+    margin: auto;
+    padding: 1.5rem;
+    background-color: var(--pix-background-color);
+    /* under the lines of corner-void, see corner.css */
+    --pix-void-fill: var(--pix-background-color);
+  }
+
+  &:where(.modal-top) :where(.modal-box) {
+    margin-top: 0;
+  }
+
+  &:where(.modal-bottom) :where(.modal-box) {
+    margin-bottom: 0;
+  }
+
+  :where(.modal-action) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  /* all the window behind the box: a click on it closes the modal. Its
+     text is for screen readers only. */
+  :where(.modal-backdrop) {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    color: transparent;
+    font-size: 0;
+    cursor: default;
+  }
+
+  :where(.modal-backdrop) > :where(button) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: default;
+  }
+
+  /* inside a frame: over its nearest positioned ancestor, not the window */
+  &:where(.modal-inline),
+  &:where(.modal-inline) :where(.modal-backdrop) {
+    position: absolute;
+  }
+
+  /* the checkbox that opens it, just before the modal: not seen, but still
+     there for the keyboard */
+  :where(.modal-toggle):has(+ &) {
+    appearance: none;
+    position: fixed;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* the page behind does not scroll while a modal is open; the gutter keeps
+     the room of the scrollbar, so nothing moves. Not for modal-inline. */
+  :root:has(
+      &:where([open], .modal-open, :target):not(.modal-inline),
+      .modal-toggle:checked + &:not(.modal-inline)
+    ) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+}

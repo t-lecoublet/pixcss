@@ -4,7 +4,9 @@ export default {
   slug: 'js-toast',
   title: 'Toast',
   lead: `<p>Short messages that stack in a corner of the screen and leave by
-    themselves. Each one is a <code>notif</code> created by the script.</p>`,
+    themselves. Each one is a <code>notif</code> created by the script. The
+    <a href="/docs/toast">Toast</a> component places and animates the stack with
+    classes: this recipe shows the script side.</p>`,
   sections: [
     {
       id: 'demo',

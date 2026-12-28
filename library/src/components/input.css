@@ -185,3 +185,24 @@
   --pix-input-font-size: 1.25rem;
   --pix-input-leading: 2.25;
 }
+
+/*
+ * <input class="input corner-full" type="email" required />
+ * <p class="input-hint">Enter a valid e-mail address.</p>
+ *
+ * The message of a field. It keeps its place under the field and shows only
+ * when the field just before it is invalid: the same two conditions as the
+ * border above (aria-invalid="true", or a field the browser found invalid
+ * after the user touched it). It does not look for the input class, so it
+ * also follows a bare field, a textarea or a select.
+ */
+@utility input-hint {
+  visibility: hidden;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--pix-input-invalid, --theme(--color-error, --theme(--color-red-600)));
+
+  :where(:is(input, textarea, select):is([aria-invalid="true"], :user-invalid), :has(> input:is([aria-invalid="true"], :user-invalid))) + & {
+    visibility: visible;
+  }
+}

@@ -1,0 +1,183 @@
+/*
+ * <div class="chat chat-start">
+ *   <img class="chat-avatar" src="..." alt="" />
+ *   <div class="chat-header">Ada <time>12:45</time></div>
+ *   <div class="chat-bubble">Anyone seen my pickaxe?</div>
+ *   <div class="chat-footer">Seen</div>
+ * </div>
+ * <div class="chat chat-end chat-sky-600">
+ *   <div class="chat-bubble">In the chest, as always.</div>
+ * </div>
+ *
+ * A speech bubble with a pixel outline and a tail. chat-start puts the tail
+ * (and the avatar) at the left, chat-end at the right. Only chat-bubble is
+ * needed; the avatar, the header and the footer are optional. Color:
+ * chat-blue-500, chat-[#D95C40], on the chat (not on the bubble); the text
+ * becomes black or white and the outline stays black, or white on a very
+ * dark bubble.
+ *
+ * chat is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. The other names are read by it, through
+ * :where(): every rule weighs one class, so a Tailwind class on the bubble
+ * (max-w-xs, px-6, text-sm) still wins. The bubble and its tail are drawn in
+ * CSS only (gradient layers and clip-path) in the two pseudo-elements of the
+ * bubble: every color is a plain custom property.
+ */
+@utility chat {
+  /* defaults, at zero specificity: a color or variable class always wins
+     over them, even when chat itself comes with a variant */
+  :where(&) {
+    --pix-chat-value: white;
+    /* black or white, whichever reads on --pix-chat-value (see @supports below) */
+    --pix-chat-fg: black;
+    /* black outline, turned white on a near-black bubble (see @supports below) */
+    --pix-chat-border: black;
+    /* one pixel of the outline and of the tail */
+    --pix-chat-pixel: var(--pix-border-size);
+
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-chat-fg: oklch(
+        from var(--pix-chat-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+      --pix-chat-border: oklch(
+        from var(--pix-chat-value)
+        clamp(0, (0.3 - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  /* the tail is three pixels long: it sits in this gap */
+  column-gap: calc(var(--pix-chat-pixel) * 5);
+  /* the avatar stands at the foot of the bubble */
+  align-items: end;
+
+  :where(.chat-avatar) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+  }
+
+  :where(.chat-header, .chat-footer) {
+    grid-column: 2;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  :where(.chat-header) {
+    grid-row: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  :where(.chat-footer) {
+    grid-row: 3;
+    margin-top: 0.25rem;
+    opacity: 0.7;
+  }
+
+  :where(.chat-bubble) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    position: relative;
+    /* its two pseudo-elements go under its text, not under the page */
+    isolation: isolate;
+    width: fit-content;
+    max-width: min(100%, 36rem);
+    min-width: calc(var(--pix-chat-pixel) * 10);
+    min-height: calc(var(--pix-chat-pixel) * 8);
+    padding: 0.5rem 0.875rem;
+    overflow-wrap: anywhere;
+    color: var(--pix-chat-fg);
+  }
+
+  /* the body: an outline one pixel wide, with one step in each corner */
+  :where(.chat-bubble)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border: var(--pix-chat-pixel) solid transparent;
+    background:
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) top left / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat padding-box,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) top right / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat padding-box,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) bottom left / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat padding-box,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) bottom right / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat padding-box,
+      linear-gradient(var(--pix-chat-value), var(--pix-chat-value)) padding-box,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) border-box;
+    clip-path: polygon(
+      var(--pix-chat-pixel) 0,
+      calc(100% - var(--pix-chat-pixel)) 0,
+      calc(100% - var(--pix-chat-pixel)) var(--pix-chat-pixel),
+      100% var(--pix-chat-pixel),
+      100% calc(100% - var(--pix-chat-pixel)),
+      calc(100% - var(--pix-chat-pixel)) calc(100% - var(--pix-chat-pixel)),
+      calc(100% - var(--pix-chat-pixel)) 100%,
+      var(--pix-chat-pixel) 100%,
+      var(--pix-chat-pixel) calc(100% - var(--pix-chat-pixel)),
+      0 calc(100% - var(--pix-chat-pixel)),
+      0 var(--pix-chat-pixel),
+      var(--pix-chat-pixel) var(--pix-chat-pixel)
+    );
+  }
+
+  /*
+   * The tail, at the foot of the bubble: stairs of three steps. It is five
+   * pixels wide and four high, and covers the corner of the body: three
+   * pixels stick out. Outline pixels on a fill, the empty steps cut out.
+   */
+  :where(.chat-bubble)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: calc(var(--pix-chat-pixel) * -3);
+    width: calc(var(--pix-chat-pixel) * 5);
+    height: calc(var(--pix-chat-pixel) * 4);
+    background:
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) 0 100% / 100% var(--pix-chat-pixel) no-repeat,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) calc(var(--pix-chat-pixel) * 2) 0 / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) var(--pix-chat-pixel) var(--pix-chat-pixel) / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat,
+      linear-gradient(var(--pix-chat-border), var(--pix-chat-border)) 0 calc(var(--pix-chat-pixel) * 2) / var(--pix-chat-pixel) var(--pix-chat-pixel) no-repeat,
+      linear-gradient(var(--pix-chat-value), var(--pix-chat-value));
+    clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%, 0 50%, 20% 50%, 20% 25%, 40% 25%);
+  }
+
+  /* at the right: the same, mirrored */
+  &:where(.chat-end) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  &:where(.chat-end) :where(.chat-avatar) {
+    grid-column: 2;
+  }
+
+  &:where(.chat-end) :where(.chat-header, .chat-footer) {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  &:where(.chat-end) :where(.chat-bubble) {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  &:where(.chat-end) :where(.chat-bubble)::after {
+    left: auto;
+    right: calc(var(--pix-chat-pixel) * -3);
+    transform: scaleX(-1);
+  }
+}
+
+@utility chat-* {
+  --pix-chat-value: --value(--color, [color]);
+  --pix-chat-fg: --value(--color-*-content);
+}

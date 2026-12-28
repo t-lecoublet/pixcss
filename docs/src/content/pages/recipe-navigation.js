@@ -4,7 +4,11 @@ export default {
   slug: 'recipe-navigation',
   title: 'Navigation',
   lead: `<p>Menus, tabs and pagination made of buttons. Tabs work without script,
-    thanks to radio inputs.</p>`,
+    thanks to radio inputs. Ready-made versions are components:
+    <a href="/docs/menu">Menu</a>, <a href="/docs/tabs">Tabs</a>,
+    <a href="/docs/dropdown">Dropdown</a>, <a href="/docs/dock">Dock</a> and
+    <a href="/docs/steps">Steps</a>. These recipes show how to build your own
+    from buttons.</p>`,
   sections: [
     {
       id: 'navbar',

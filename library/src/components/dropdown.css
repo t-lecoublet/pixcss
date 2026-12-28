@@ -1,0 +1,120 @@
+/*
+ * Something that opens next to a button: a menu most of the time. Two ways
+ * to open it, both without JavaScript:
+ *
+ * <details class="dropdown">                      a click opens, a click closes
+ *   <summary class="btn corner-full">Open</summary>
+ *   <ul class="dropdown-content menu corner-full bg-white">...</ul>
+ * </details>
+ *
+ * <div class="dropdown">                          open while the focus is inside:
+ *   <div tabindex="0" role="button" class="btn corner-full">Open</div>
+ *   <ul tabindex="-1" class="dropdown-content menu corner-full bg-white">...</ul>
+ * </div>                                          a click elsewhere closes it
+ *
+ * In the second one the button is a <div tabindex="0" role="button"> and not
+ * a <button>: Safari does not give the focus to a button on a click. The
+ * tabindex="-1" on the content keeps the focus inside when a click lands
+ * between two links.
+ *
+ * Place:  under the button, at its start (default) | dropdown-end |
+ *         dropdown-top | dropdown-left | dropdown-right
+ * State:  dropdown-hover opens under the pointer too, dropdown-open forces it
+ *
+ * dropdown is a Tailwind utility: nothing is written to the CSS until it is
+ * used. dropdown-content, the places and the states are names it reads,
+ * through :where(): every rule weighs one class, so a Tailwind class on the
+ * content (w-64, mt-2, z-10) still wins.
+ */
+@utility dropdown {
+  /* defaults, at zero specificity: a variable class always wins over them */
+  :where(&) {
+    /* between the button and what opens */
+    --pix-dropdown-gap: var(--pix-border-size);
+    --pix-dropdown-z-index: 50;
+  }
+
+  position: relative;
+  display: inline-block;
+
+  > :where(summary) {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+  }
+
+  > :where(.dropdown-content) {
+    position: absolute;
+    z-index: var(--pix-dropdown-z-index);
+    top: 100%;
+    bottom: auto;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    width: max-content;
+    min-width: 100%;
+    max-width: 90vw;
+    margin: var(--pix-dropdown-gap) 0 0;
+  }
+
+  /*
+   * Closed. A <details> hides its content by itself. Elsewhere it is hidden
+   * with visibility, not display: a class that sets display on the content
+   * (menu, flex, grid) cannot bring it back, and what is inside cannot take
+   * the focus.
+   */
+  &:where(:not(details, .dropdown-open, :focus-within, .dropdown-hover:hover)) > :where(.dropdown-content) {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* dropdown-hover: the pointer crosses the gap without leaving the dropdown */
+  &:where(.dropdown-hover) > :where(.dropdown-content)::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--pix-dropdown-gap) * -1 - var(--pix-border-size));
+    z-index: -1;
+  }
+
+  &:where(.dropdown-end) > :where(.dropdown-content) {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  &:where(.dropdown-top) > :where(.dropdown-content) {
+    top: auto;
+    bottom: 100%;
+    margin: 0 0 var(--pix-dropdown-gap);
+  }
+
+  &:where(.dropdown-left) > :where(.dropdown-content) {
+    top: 0;
+    bottom: auto;
+    inset-inline-start: auto;
+    inset-inline-end: 100%;
+    min-width: 0;
+    margin: 0;
+    margin-inline-end: var(--pix-dropdown-gap);
+  }
+
+  &:where(.dropdown-right) > :where(.dropdown-content) {
+    top: 0;
+    bottom: auto;
+    inset-inline-start: 100%;
+    inset-inline-end: auto;
+    min-width: 0;
+    margin: 0;
+    margin-inline-start: var(--pix-dropdown-gap);
+  }
+
+  /* on a side, dropdown-end is the bottom of the button */
+  &:where(.dropdown-left.dropdown-end, .dropdown-right.dropdown-end) > :where(.dropdown-content) {
+    top: auto;
+    bottom: 0;
+  }
+}

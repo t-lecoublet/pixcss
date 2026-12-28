@@ -1,0 +1,81 @@
+/*
+ * <div class="toast toast-top toast-end" role="status" aria-live="polite">
+ *   <div class="alert alert-green-600 corner-full">World saved.</div>
+ * </div>
+ *
+ * A stack of messages pinned to a side of the window, over the page. The
+ * toast is only the place: what it holds is an alert, a card, anything. It
+ * is at the bottom right by default: toast-top or toast-bottom, toast-start,
+ * toast-center or toast-end. Each message comes in from the edge, in steps.
+ * Adding and removing the messages is the page's job (see the toast recipe
+ * of the documentation). With Tailwind's absolute class, the stack is pinned
+ * to its nearest positioned ancestor and not to the window.
+ *
+ * toast is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and that includes its animation, which lives in the theme
+ * (--animate-pix-toast). The positions are names it reads; every rule
+ * weighs one class.
+ */
+@theme {
+  --animate-pix-toast: pix-toast 0.2s steps(4, jump-none) both;
+
+  @keyframes pix-toast {
+    from {
+      opacity: 0;
+      transform: translateY(var(--pix-toast-from, 1rem));
+    }
+  }
+}
+
+@utility toast {
+  /* defaults, at zero specificity: a variable class always wins over them,
+     even when toast itself comes with a variant */
+  :where(&) {
+    --pix-toast-z-index: 60;
+    /* how far from the edges of the window */
+    --pix-toast-margin: 1rem;
+    /* where a message comes from: below */
+    --pix-toast-from: 1rem;
+  }
+
+  position: fixed;
+  z-index: var(--pix-toast-z-index);
+  bottom: var(--pix-toast-margin);
+  inset-inline-end: var(--pix-toast-margin);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--pix-toast-margin));
+  /* the place lets the clicks through, the messages take them */
+  pointer-events: none;
+
+  > :where(*) {
+    pointer-events: auto;
+    animation: --theme(--animate-pix-toast);
+  }
+
+  &:where(.toast-top) {
+    --pix-toast-from: -1rem;
+    top: var(--pix-toast-margin);
+    bottom: auto;
+  }
+
+  &:where(.toast-start) {
+    inset-inline-start: var(--pix-toast-margin);
+    inset-inline-end: auto;
+  }
+
+  /* centered by its margins, not by a transform: half a pixel would blur it */
+  &:where(.toast-center) {
+    inset-inline: var(--pix-toast-margin);
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > :where(*) {
+      animation: none;
+    }
+  }
+}

@@ -26,10 +26,10 @@
   :where(&) {
     --pix-kbd-value: --theme(--color-gray-200);
     --pix-kbd-fg: black;
-    --pix-color-top: color-mix(in oklch, var(--pix-kbd-value), white clamp(0%, 80% * var(--pix-border-contrast, 1), 100%));
-    --pix-color-right: color-mix(in oklch, var(--pix-kbd-value), white clamp(0%, 50% * var(--pix-border-contrast, 1), 100%));
-    --pix-color-bottom: color-mix(in oklch, var(--pix-kbd-value), black clamp(0%, 45% * var(--pix-border-contrast, 1), 100%));
-    --pix-color-left: color-mix(in oklch, var(--pix-kbd-value), black clamp(0%, 25% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-top: color-mix(in oklab, var(--pix-kbd-value), white clamp(0%, 80% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-right: color-mix(in oklab, var(--pix-kbd-value), white clamp(0%, 50% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-bottom: color-mix(in oklab, var(--pix-kbd-value), black clamp(0%, 45% * var(--pix-border-contrast, 1), 100%));
+    --pix-color-left: color-mix(in oklab, var(--pix-kbd-value), black clamp(0%, 25% * var(--pix-border-contrast, 1), 100%));
     --pix-background-color: var(--pix-kbd-value);
     --pix-base-height: 2.5rem;
     --pix-kbd-font-size: --theme(--text-base);

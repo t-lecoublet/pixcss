@@ -1,0 +1,145 @@
+/*
+ * <input type="range" class="range corner-full" min="0" max="100" value="40" />
+ * <input type="range" class="range range-green-600 range-sm corner-void w-64" step="25" />
+ *
+ * The native slider: a dark track, filled in the range color up to a block
+ * that slides. The value, the steps and the keyboard are the browser's.
+ * Sizes: range-xs, range-sm, range-md, range-lg. Color: range-blue-500,
+ * range-[#D95C40]. Width is plain Tailwind (w-64); it is 100% by default.
+ *
+ * The frame is corner-full or corner-void on the field. corner-round is not
+ * drawn: it needs a pseudo-element, and a field has none.
+ *
+ * range is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. The track and the block are parts of the
+ * browser, written once for Chromium and Safari and once for Firefox.
+ */
+@utility range {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when range itself comes with a variant */
+  :where(&) {
+    --pix-range-value: --theme(--color-gray-600);
+    /* the track */
+    --pix-background-color: color-mix(in oklab, var(--pix-range-value), black 70%);
+    /* the block that slides, and its two shades */
+    --pix-range-thumb: white;
+    --pix-range-thumb-light: color-mix(in oklab, var(--pix-range-thumb), white 60%);
+    --pix-range-thumb-dark: color-mix(in oklab, var(--pix-range-thumb), black 30%);
+    --pix-range-thumb-width: calc(var(--pix-border-size) * 5);
+    --pix-range-height: 1.5rem;
+    --pix-color-top: var(--pix-background-color);
+    --pix-color-right: var(--pix-background-color);
+    --pix-color-bottom: var(--pix-background-color);
+    --pix-color-left: var(--pix-background-color);
+
+    /* no corner, until a corner style on the field says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+  }
+
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--pix-range-height);
+  margin: 0;
+  /* the inset lines of corner-full are drawn under the track: keep it inside */
+  padding: calc(var(--pix-border-size) * var(--pix-corner-full));
+  /* no border of the browser: only the one of corner-void */
+  border: calc(var(--pix-border-size) * var(--pix-corner-void)) solid transparent;
+  cursor: pointer;
+  color: var(--pix-range-value);
+  background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
+
+  /* Chromium and Safari */
+  &::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 100%;
+    /* cuts the fill, which is a shadow of the block (see below) */
+    overflow: hidden;
+    background-color: transparent;
+  }
+
+  /*
+   * They have no part for the filled side of the track. It is a shadow of
+   * the block, as wide as the screen, that starts at its left edge; the
+   * track cuts what goes out, so the fill stays inside the lines of the
+   * corner.
+   */
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--pix-range-thumb-width);
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--pix-range-thumb);
+    box-shadow:
+      inset var(--pix-border-size) 0 var(--pix-background-color),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-background-color),
+      inset 0 var(--pix-border-size) var(--pix-range-thumb-light),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-range-thumb-dark),
+      calc(-100vw - var(--pix-range-thumb-width)) 0 0 100vw var(--pix-range-value);
+  }
+
+  /* Firefox */
+  &::-moz-range-track {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+  }
+
+  &::-moz-range-progress {
+    height: 100%;
+    background-color: var(--pix-range-value);
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--pix-range-thumb-width);
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--pix-range-thumb);
+    box-shadow:
+      inset var(--pix-border-size) 0 var(--pix-background-color),
+      inset calc(var(--pix-border-size) * -1) 0 var(--pix-background-color),
+      inset 0 var(--pix-border-size) var(--pix-range-thumb-light),
+      inset 0 calc(var(--pix-border-size) * -1) var(--pix-range-thumb-dark);
+  }
+
+  &:where(:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-range-value));
+    outline-offset: 2px;
+  }
+
+  &:where(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: range-sm md:range-md
+ */
+@utility range-xs {
+  --pix-range-height: 0.75rem;
+}
+
+@utility range-sm {
+  --pix-range-height: 1rem;
+}
+
+@utility range-md {
+  --pix-range-height: 1.5rem;
+}
+
+@utility range-lg {
+  --pix-range-height: 2rem;
+}
+
+@utility range-* {
+  --pix-range-value: --value(--color, [color]);
+}

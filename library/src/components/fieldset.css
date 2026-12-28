@@ -1,0 +1,117 @@
+/*
+ * <fieldset class="fieldset corner-full bg-white">
+ *   <legend>Player</legend>
+ *   <label class="fieldset-label" for="name">Name</label>
+ *   <input id="name" class="input corner-full" />
+ *   <p class="fieldset-hint">Shown to the other players.</p>
+ * </fieldset>
+ *
+ * A titled panel for a group of fields. The legend is a name plate that sits
+ * across the top line of the panel. Inside, the fields are stacked and take
+ * the whole width. fieldset-label is the small text over a field,
+ * fieldset-hint the small text under it. The frame is any corner style, the
+ * background any bg-* class. Color of the plate: fieldset-blue-500,
+ * fieldset-[#D95C40].
+ *
+ * It does not have to be a <fieldset>: on any element, the plate is the
+ * child with the class fieldset-legend.
+ *
+ * fieldset is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. The other names are read by it, through
+ * :where(): every rule weighs one class, so a Tailwind class on the legend
+ * (left-1/2, normal-case) or on the panel (gap-4, p-8) still wins. The
+ * corner style is read from the variables it sets (--pix-corner-void, see
+ * corner.css), not from its class.
+ */
+@utility fieldset {
+  /* defaults, at zero specificity: a color or variable class always wins
+     over them, even when fieldset itself comes with a variant */
+  :where(&) {
+    --pix-fieldset-value: --theme(--color-gray-600);
+    /* the text of the plate: black or white (see @supports below) */
+    --pix-fieldset-fg: white;
+    --pix-fieldset-padding: 1rem;
+
+    /* no corner, until a corner style on the panel says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* half the plate sticks out above the panel: leave it that room */
+    margin-top: 0.75rem;
+
+    /* automatic text color of the plate, white or black: same rule as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-fieldset-fg: oklch(
+        from var(--pix-fieldset-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  /* a <fieldset> is as wide as its content at least: let it shrink */
+  min-width: 0;
+  /* corner-void and corner-round have a real border, the lines of
+     corner-full are inside the box: the content stays in place */
+  padding: calc(var(--pix-fieldset-padding) - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+  padding-top: calc(var(--pix-fieldset-padding) + 0.75rem - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+
+  /*
+   * The plate. Taken out of the flow, so that the browser does not lay it
+   * out as the legend of a <fieldset> (cut into the border, which the
+   * corners do not use), and centered on the top edge of the panel.
+   */
+  > :where(legend, .fieldset-legend) {
+    position: absolute;
+    top: calc(-0.75rem - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+    left: calc(var(--pix-fieldset-padding) - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+    max-width: calc(100% - 2 * var(--pix-fieldset-padding));
+    height: 1.5rem;
+    padding: 0 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--pix-fieldset-fg);
+    background-color: var(--pix-fieldset-value);
+  }
+
+  :where(.fieldset-label) {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* a label follows the hint of the field before it: a little more room */
+  :where(.fieldset-hint) + :where(.fieldset-label) {
+    margin-top: 0.5rem;
+  }
+
+  :where(.fieldset-hint) {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    opacity: 0.7;
+  }
+
+  &:where(:disabled) > :where(legend, .fieldset-legend) {
+    opacity: 0.6;
+  }
+}
+
+@utility fieldset-* {
+  --pix-fieldset-value: --value(--color, [color]);
+  --pix-fieldset-fg: --value(--color-*-content);
+}

@@ -1,0 +1,157 @@
+/*
+ * <div class="window corner-full">
+ *   <div class="window-bar">
+ *     <span class="window-title">Inventory</span>
+ *     <button type="button" class="window-min" aria-label="Minimize"></button>
+ *     <button type="button" class="window-max" aria-label="Maximize"></button>
+ *     <button type="button" class="window-close" aria-label="Close"></button>
+ *   </div>
+ *   <div class="window-body">...</div>
+ * </div>
+ *
+ * A window: a title bar in the window color, a body under it. The three
+ * buttons are optional and drawn in CSS; they do nothing by themselves (in a
+ * modal, put the close button in a <form method="dialog">). One color,
+ * window-{color}, gives the bar and the dark frame; the text of the bar
+ * becomes black or white. The fill of the body is --pix-background-color.
+ *
+ * window is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. The other names are read by it, through
+ * :where(): every rule weighs one class, so a Tailwind class on a part (p-0
+ * on the body, h-12 on the bar) still wins. The corner style is read from
+ * the variables it sets (--pix-corner-void, see corner.css), not from its
+ * class.
+ */
+@utility window {
+  /* defaults, at zero specificity: a color or variable class always wins
+     over them, even when window itself comes with a variant */
+  :where(&) {
+    --pix-window-value: --theme(--color-gray-600);
+    /* the text of the bar: black or white (see @supports below) */
+    --pix-window-fg: white;
+    --pix-window-frame: color-mix(in oklab, var(--pix-window-value), black 55%);
+    --pix-background-color: white;
+    --pix-color-top: var(--pix-window-frame);
+    --pix-color-right: var(--pix-window-frame);
+    --pix-color-bottom: var(--pix-window-frame);
+    --pix-color-left: var(--pix-window-frame);
+
+    /* no corner, until a corner style on the window says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* automatic text color of the bar, white or black: same rule as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-window-fg: oklch(
+        from var(--pix-window-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* the lines of corner-full are drawn inside the box, under the bar and
+     the body: keep them off the lines. corner-void and corner-round have a
+     real border. */
+  padding: calc(var(--pix-border-size) * var(--pix-corner-full));
+  background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
+
+  > :where(.window-bar) {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--pix-border-size) * 2);
+    min-height: 2.25rem;
+    padding: calc(var(--pix-border-size) * 2) calc(var(--pix-border-size) * 2) calc(var(--pix-border-size) * 2) 0.75rem;
+    border-bottom: var(--pix-border-size) solid var(--pix-color-bottom);
+    color: var(--pix-window-fg);
+    background-color: var(--pix-window-value);
+  }
+
+  :where(.window-title) {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    letter-spacing: 0.05em;
+  }
+
+  > :where(.window-body) {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  /* a button of the bar: a plate in the color of the text, seven pixels
+     wide, with a sign of five pixels in the color of the bar */
+  :where(.window-close, .window-min, .window-max) {
+    appearance: none;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(var(--pix-border-size) * 7);
+    height: calc(var(--pix-border-size) * 7);
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    color: var(--pix-window-value);
+    background-color: var(--pix-window-fg);
+  }
+
+  :where(.window-close, .window-min, .window-max)::before {
+    content: "";
+    width: calc(var(--pix-border-size) * 5);
+    height: calc(var(--pix-border-size) * 5);
+    background-color: currentColor;
+  }
+
+  /* a cross */
+  :where(.window-close)::before {
+    clip-path: polygon(
+      0 0, 20% 0, 20% 20%, 40% 20%, 40% 40%, 60% 40%, 60% 20%, 80% 20%, 80% 0, 100% 0,
+      100% 20%, 80% 20%, 80% 40%, 60% 40%, 60% 60%, 80% 60%, 80% 80%, 100% 80%, 100% 100%,
+      80% 100%, 80% 80%, 60% 80%, 60% 60%, 40% 60%, 40% 80%, 20% 80%, 20% 100%, 0 100%,
+      0 80%, 20% 80%, 20% 60%, 40% 60%, 40% 40%, 20% 40%, 20% 20%, 0 20%
+    );
+  }
+
+  /* a line at the bottom */
+  :where(.window-min)::before {
+    clip-path: polygon(0 80%, 100% 80%, 100% 100%, 0 100%);
+  }
+
+  /* a frame, thicker at the top */
+  :where(.window-max)::before {
+    border: var(--pix-border-size) solid currentColor;
+    border-top-width: calc(var(--pix-border-size) * 2);
+    background-color: transparent;
+  }
+
+  :where(.window-close, .window-min, .window-max):where(:hover) {
+    opacity: 0.8;
+  }
+
+  :where(.window-close, .window-min, .window-max):where(:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, var(--pix-window-fg));
+    outline-offset: 1px;
+  }
+}
+
+@utility window-* {
+  --pix-window-value: --value(--color, [color]);
+  --pix-window-fg: --value(--color-*-content);
+}

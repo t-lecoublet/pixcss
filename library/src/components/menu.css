@@ -1,0 +1,264 @@
+/*
+ * <ul class="menu corner-full bg-white w-56">
+ *   <li><a href="/play" aria-current="page">Play</a></li>
+ *   <li><a href="/options">Options</a></li>
+ *   <li></li>                                   an empty item is a separator
+ *   <li class="menu-title">Extras</li>
+ *   <li><button type="button" disabled>Credits</button></li>
+ * </ul>
+ *
+ * A list of links, buttons or labels, with the cursor of a game menu: a pixel
+ * arrow in front of the item under the pointer, the keyboard focus or the
+ * current page. The current item is aria-current (any value but "false"),
+ * the menu-active class, or a label whose radio is checked.
+ *
+ * menu-horizontal lays the items in a row, menu-plain drops the arrow.
+ * A list inside an item is a sub-menu; with <details><summary> around it,
+ * it opens and closes.
+ *
+ * menu is a Tailwind utility: nothing is written to the CSS until it is used,
+ * and it takes variants (md:menu). menu-horizontal, menu-plain, menu-title
+ * and menu-active are names it reads. The items are reached through :where(),
+ * so that every rule weighs one class and a Tailwind class put on an item
+ * (px-6, normal-case, rounded-none) still wins; with equal weights the order
+ * of the rules below decides. The corner style is read from the variables it
+ * sets (--pix-corner-void..., see corner.css), not from its class.
+ */
+@utility menu {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when menu itself comes with a variant (md:menu) */
+  :where(&) {
+    --pix-menu-value: --theme(--color-gray-600);
+    --pix-menu-fg: white;
+    /* the tint under the pointer and the line of a sub-menu: a little of
+       the menu color... */
+    --pix-menu-hover: color-mix(in oklab, var(--pix-menu-value) 20%, transparent);
+    --pix-menu-line: color-mix(in oklab, var(--pix-menu-value) 45%, transparent);
+    /* one cell of the arrow */
+    --pix-menu-pixel: var(--pix-border-size);
+    --pix-menu-padding: 0.375rem;
+    --pix-base-height: 2.5rem;
+    --pix-menu-font-size: --theme(--text-base);
+
+    /* no corner, until a corner style on the menu says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* ...or better, a little of the text color, which reads on any
+       background. Safari before 17 crashes on a color-mix() of currentColor:
+       this test keeps it away (it is the one Tailwind uses for the same
+       reason). */
+    @supports (contain-intrinsic-size: 1px) {
+      --pix-menu-hover: color-mix(in oklab, currentColor 12%, transparent);
+      --pix-menu-line: color-mix(in oklab, currentColor 25%, transparent);
+    }
+
+    /* automatic text color of the current item, white or black: same rule
+       as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-menu-fg: oklch(
+        from var(--pix-menu-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  /* corner-void and corner-round have a real border, inside the box: the
+     padding gives it back, so a menu is as big with any corner style. With
+     corner-full the lines are drawn in this padding. */
+  padding: calc(var(--pix-menu-padding) - var(--pix-border-size) * (var(--pix-corner-void) + var(--pix-corner-round)));
+  font-size: var(--pix-menu-font-size);
+
+  :where(ul, ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* an item: what is in a <li>, but a sub-menu and its <details> */
+  :where(li) > :where(:not(ul, ol, details)),
+  :where(li > details) > :where(summary) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: var(--pix-base-height);
+    padding: 0.25rem 0.75rem;
+    text-align: start;
+    text-decoration-line: none;
+    line-height: 1.25;
+  }
+
+  /* the arrow: 3 cells wide, 5 high. It keeps its room when it is hidden,
+     so the texts stay in line. */
+  :where(li) > :where(:not(ul, ol, details))::before,
+  :where(li > details) > :where(summary)::before {
+    content: "";
+    flex: none;
+    width: calc(3 * var(--pix-menu-pixel));
+    height: calc(5 * var(--pix-menu-pixel));
+    clip-path: polygon(
+      0 0, calc(100% / 3) 0, calc(100% / 3) 20%, calc(200% / 3) 20%, calc(200% / 3) 40%, 100% 40%,
+      100% 60%, calc(200% / 3) 60%, calc(200% / 3) 80%, calc(100% / 3) 80%, calc(100% / 3) 100%, 0 100%
+    );
+  }
+
+  &:where(.menu-plain) :where(li) > :where(:not(ul, ol, details))::before,
+  &:where(.menu-plain) :where(li > details) > :where(summary)::before {
+    content: none;
+  }
+
+  :where(li) > :where(a, button, label, summary, [role="menuitem"], [tabindex]),
+  :where(li > details) > :where(summary) {
+    cursor: pointer;
+  }
+
+  /* under the pointer or the keyboard focus: the arrow, and a tint */
+  :where(li) > :where(a, button, label, [role="menuitem"], [tabindex]):where(:hover, :focus-visible),
+  :where(li > details) > :where(summary):where(:hover, :focus-visible) {
+    background-color: var(--pix-menu-hover);
+  }
+
+  :where(li) > :where(a, button, label, [role="menuitem"], [tabindex]):where(:hover, :focus-visible)::before,
+  :where(li > details) > :where(summary):where(:hover, :focus-visible)::before {
+    background-color: currentColor;
+  }
+
+  :where(li) > :where(:focus-visible),
+  :where(li > details) > :where(summary:focus-visible) {
+    outline: 2px solid var(--pix-focus-color, currentColor);
+    outline-offset: -2px;
+  }
+
+  /* the current item */
+  :where(li) > :where([aria-current]:not([aria-current="false"]), .menu-active, label:has(> input[type="radio"]:checked)) {
+    color: var(--pix-menu-fg);
+    background-color: var(--pix-menu-value);
+  }
+
+  :where(li) > :where([aria-current]:not([aria-current="false"]), .menu-active, label:has(> input[type="radio"]:checked))::before {
+    background-color: currentColor;
+  }
+
+  /* no feedback on an item that does nothing */
+  :where(li) > :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: 0.5;
+    background-color: transparent;
+  }
+
+  :where(li) > :where(:disabled, [aria-disabled="true"])::before {
+    background-color: transparent;
+  }
+
+  :where(li.menu-title) {
+    padding: 0.5rem 0.75rem 0.25rem;
+    text-transform: uppercase;
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+
+  /* <li></li>: a line between two groups */
+  :where(li:empty) {
+    height: var(--pix-border-size);
+    margin: 0.375rem 0.75rem;
+    background-color: var(--pix-menu-line);
+  }
+
+  /* a sub-menu, with a line down its side */
+  :where(li) > :where(ul, ol),
+  :where(li > details) > :where(ul, ol) {
+    margin-inline-start: calc(0.75rem + var(--pix-menu-pixel));
+    padding-inline-start: 0.25rem;
+    box-shadow: inset var(--pix-border-size) 0 var(--pix-menu-line);
+  }
+
+  /* <details>: its summary is the item, with a chevron (the one of .details) */
+  :where(li > details) > :where(summary) {
+    list-style: none;
+    -webkit-user-select: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    &::after {
+      content: "";
+      flex: none;
+      margin-inline-start: auto;
+      height: 0.5rem;
+      aspect-ratio: 14 / 8;
+      background-color: currentColor;
+      clip-path: polygon(0% 0%, 0% 25%, 14.286% 25%, 14.286% 50%, 28.572% 50%, 28.572% 75%, 42.858% 75%, 42.858% 100%, 57.142% 100%, 57.142% 75%, 71.428% 75%, 71.428% 50%, 85.714% 50%, 85.714% 25%, 100% 25%, 100% 0%, 85.714% 0%, 85.714% 25%, 71.428% 25%, 71.428% 50%, 57.142% 50%, 57.142% 75%, 42.858% 75%, 42.858% 50%, 28.572% 50%, 28.572% 25%, 14.286% 25%, 14.286% 0%);
+    }
+  }
+
+  :where(li > details[open]) > :where(summary)::after {
+    rotate: 180deg;
+  }
+
+  &:where(.menu-horizontal) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &:where(.menu-horizontal) :where(li) > :where(:not(ul, ol, details)) {
+    width: auto;
+  }
+
+  /* upright in a row */
+  &:where(.menu-horizontal) > :where(li:empty) {
+    align-self: stretch;
+    width: var(--pix-border-size);
+    height: auto;
+    margin: 0.5rem 0.375rem;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: menu-sm md:menu-md
+ */
+@utility menu-xs {
+  --pix-base-height: 1.5rem;
+  --pix-menu-font-size: --theme(--text-xs);
+  --pix-menu-pixel: 2px;
+}
+
+@utility menu-sm {
+  --pix-base-height: 2rem;
+  --pix-menu-font-size: --theme(--text-sm);
+  --pix-menu-pixel: 2px;
+}
+
+@utility menu-md {
+  --pix-base-height: 2.5rem;
+  --pix-menu-font-size: --theme(--text-base);
+  --pix-menu-pixel: var(--pix-border-size);
+}
+
+@utility menu-lg {
+  --pix-base-height: 3rem;
+  --pix-menu-font-size: --theme(--text-lg);
+  --pix-menu-pixel: var(--pix-border-size);
+}
+
+@utility menu-* {
+  --pix-menu-value: --value(--color, [color]);
+  --pix-menu-fg: --value(--color-*-content);
+}

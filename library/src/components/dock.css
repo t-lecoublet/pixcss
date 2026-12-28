@@ -1,0 +1,166 @@
+/*
+ * <nav class="dock corner-full" aria-label="Main">
+ *   <a href="/" aria-current="page"><svg>...</svg><span class="dock-label">Home</span></a>
+ *   <a href="/map"><svg>...</svg><span class="dock-label">Map</span></a>
+ *   <button type="button"><svg>...</svg><span class="dock-label">Bag</span></button>
+ * </nav>
+ *
+ * A hotbar: a plate with a row of sunken slots. Each child of the dock is a
+ * slot (a link, a button, or a label around a radio button). The current one
+ * gets a selection frame: aria-current, dock-active, or a checked radio
+ * button inside. dock-label is the small text under the icon.
+ *
+ * The dock is not placed: it sits where it is written. For a bar at the
+ * bottom of the screen: fixed bottom-4 left-1/2 -translate-x-1/2 z-40.
+ * dock-vertical stacks the slots. Sizes: dock-sm, dock-md, dock-lg (the side
+ * of a slot: --pix-dock-size). Color: dock-stone-400, dock-[#D95C40].
+ *
+ * dock is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants (md:dock). The slots are reached through
+ * :where(): every rule weighs one class, so a Tailwind class on a slot
+ * (w-20, bg-amber-200) still wins. The corner style is read from the
+ * variables it sets (--pix-corner-full, see corner.css), not from its class.
+ */
+@utility dock {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when dock itself comes with a variant (md:dock) */
+  :where(&) {
+    /* the plate */
+    --pix-dock-value: --theme(--color-gray-300);
+    /* a slot, and the two shades that sink it into the plate */
+    --pix-dock-slot: color-mix(in oklab, var(--pix-dock-value), black 30%);
+    --pix-dock-slot-dark: color-mix(in oklab, var(--pix-dock-value), black 65%);
+    --pix-dock-slot-light: color-mix(in oklab, var(--pix-dock-value), white 70%);
+    --pix-dock-hover: color-mix(in oklab, var(--pix-dock-value), black 12%);
+    /* the frame around the current slot */
+    --pix-dock-select: white;
+    /* the text and the icons: black or white (see @supports below) */
+    --pix-dock-fg: black;
+    --pix-dock-size: 3.5rem;
+    --pix-dock-font-size: 0.625rem;
+    --pix-background-color: var(--pix-dock-value);
+
+    /* no corner, until a corner style on the dock says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-dock-fg: oklch(
+        from var(--pix-dock-slot)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  /* one pixel of plate around the slots, where the selection frame goes;
+     the lines of corner-full are drawn inside the box and take one more */
+  padding: calc(var(--pix-border-size) * (1 + var(--pix-corner-full)));
+  background-color: var(--pix-background-color);
+  /* under the lines of corner-void, see corner.css */
+  --pix-void-fill: var(--pix-background-color);
+
+  > :where(*) {
+    appearance: none;
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    width: var(--pix-dock-size);
+    height: var(--pix-dock-size);
+    margin: 0;
+    padding: var(--pix-border-size);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    text-decoration-line: none;
+    font-size: var(--pix-dock-font-size);
+    line-height: 1;
+    color: var(--pix-dock-fg);
+    background-color: var(--pix-dock-slot);
+    /* sunken: dark above and at the left, light below and at the right */
+    box-shadow:
+      inset var(--pix-border-size) var(--pix-border-size) var(--pix-dock-slot-dark),
+      inset calc(var(--pix-border-size) * -1) calc(var(--pix-border-size) * -1) var(--pix-dock-slot-light);
+  }
+
+  /* a radio button in a <label>: over the whole slot, not seen */
+  > :where(label) > :where(input) {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  :where(.dock-label) {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  > :where(:hover) {
+    background-color: var(--pix-dock-hover);
+  }
+
+  /* the current slot: a frame around it, on the plate */
+  > :where([aria-current]:not([aria-current="false"]), .dock-active, :has(:checked)) {
+    z-index: 1;
+    box-shadow:
+      inset var(--pix-border-size) var(--pix-border-size) var(--pix-dock-slot-dark),
+      inset calc(var(--pix-border-size) * -1) calc(var(--pix-border-size) * -1) var(--pix-dock-slot-light),
+      0 0 0 var(--pix-border-size) var(--pix-dock-select);
+  }
+
+  > :where(:focus-visible, :has(:focus-visible)) {
+    z-index: 2;
+    outline: 2px solid var(--pix-focus-color, var(--pix-dock-fg));
+    outline-offset: 2px;
+  }
+
+  > :where(:disabled, [aria-disabled="true"], :has(:disabled)) {
+    cursor: not-allowed;
+    color: color-mix(in oklab, var(--pix-dock-fg) 40%, var(--pix-dock-slot));
+  }
+
+  &:where(.dock-vertical) {
+    flex-direction: column;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: dock-sm md:dock-md
+ */
+@utility dock-sm {
+  --pix-dock-size: 2.75rem;
+  --pix-dock-font-size: 0.5rem;
+}
+
+@utility dock-md {
+  --pix-dock-size: 3.5rem;
+  --pix-dock-font-size: 0.625rem;
+}
+
+@utility dock-lg {
+  --pix-dock-size: 4.5rem;
+  --pix-dock-font-size: 0.75rem;
+}
+
+@utility dock-* {
+  --pix-dock-value: --value(--color, [color]);
+}

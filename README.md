@@ -78,27 +78,60 @@ Click a picture to open its page in the documentation.
 <table>
   <tr>
     <td align="center"><a href="https://pixcss.com/docs/button"><img src="docs/public/readme/button.png" width="270" alt="Buttons"><br><b>Button</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/dropdown"><img src="docs/public/readme/dropdown.png" width="270" alt="A menu open under a button"><br><b>Dropdown</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/modal"><img src="docs/public/readme/modal.png" width="270" alt="A dialog box over a dithered backdrop"><br><b>Modal</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://pixcss.com/docs/swap"><img src="docs/public/readme/swap.png" width="270" alt="Two labels that swap on a click"><br><b>Swap</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/input"><img src="docs/public/readme/input.png" width="270" alt="Text fields"><br><b>Input</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/checkbox"><img src="docs/public/readme/checkbox.png" width="270" alt="Checkboxes"><br><b>Checkbox</b></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://pixcss.com/docs/radio"><img src="docs/public/readme/radio.png" width="270" alt="Radio buttons"><br><b>Radio</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/toggle"><img src="docs/public/readme/toggle.png" width="270" alt="Toggle switches"><br><b>Toggle</b></a></td>
-    <td align="center"><a href="https://pixcss.com/docs/card"><img src="docs/public/readme/card.png" width="270" alt="A card"><br><b>Card</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/range"><img src="docs/public/readme/range.png" width="270" alt="Three sliders"><br><b>Range</b></a></td>
   </tr>
   <tr>
+    <td align="center"><a href="https://pixcss.com/docs/rating"><img src="docs/public/readme/rating.png" width="270" alt="Hearts and stars"><br><b>Rating</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/fieldset"><img src="docs/public/readme/fieldset.png" width="270" alt="A group of fields with its legend"><br><b>Fieldset</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/menu"><img src="docs/public/readme/menu.png" width="270" alt="A vertical menu"><br><b>Menu</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://pixcss.com/docs/tabs"><img src="docs/public/readme/tabs.png" width="270" alt="Three tabs and a panel"><br><b>Tabs</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/dock"><img src="docs/public/readme/dock.png" width="270" alt="A bar of five slots"><br><b>Dock</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/steps"><img src="docs/public/readme/steps.png" width="270" alt="Four numbered steps"><br><b>Steps</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://pixcss.com/docs/card"><img src="docs/public/readme/card.png" width="270" alt="A card"><br><b>Card</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/notif"><img src="docs/public/readme/notif.png" width="270" alt="Notifs in seven colors"><br><b>Notif</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/kbd"><img src="docs/public/readme/kbd.png" width="270" alt="Key caps"><br><b>Key cap</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://pixcss.com/docs/code"><img src="docs/public/readme/code.png" width="270" alt="A code window"><br><b>Code window</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/details"><img src="docs/public/readme/details.png" width="270" alt="A list of questions that open and close"><br><b>Details</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/chat"><img src="docs/public/readme/chat.png" width="270" alt="Three chat bubbles"><br><b>Chat bubble</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://pixcss.com/docs/table"><img src="docs/public/readme/table.png" width="270" alt="A table of items"><br><b>Table</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/window"><img src="docs/public/readme/window.png" width="270" alt="A window with a title bar"><br><b>Window</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/timeline"><img src="docs/public/readme/timeline.png" width="270" alt="A timeline of three events"><br><b>Timeline</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://pixcss.com/docs/divider"><img src="docs/public/readme/divider.png" width="270" alt="Lines between two buttons"><br><b>Divider</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/alert"><img src="docs/public/readme/alert.png" width="270" alt="Three alerts"><br><b>Alert</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/progress"><img src="docs/public/readme/progress.png" width="270" alt="Progress bars"><br><b>Progress</b></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://pixcss.com/docs/kbd"><img src="docs/public/readme/kbd.png" width="270" alt="Key caps"><br><b>Key cap</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/tooltip"><img src="docs/public/readme/tooltip.png" width="270" alt="Tooltips"><br><b>Tooltip</b></a></td>
-    <td align="center"><a href="https://pixcss.com/docs/code"><img src="docs/public/readme/code.png" width="270" alt="A code window"><br><b>Code window</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/loading"><img src="docs/public/readme/loading.png" width="270" alt="A spinner, dots and a blinking cursor"><br><b>Loading</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/toast"><img src="docs/public/readme/toast.png" width="270" alt="Two messages in the corner of a screen"><br><b>Toast</b></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://pixcss.com/docs/details"><img src="docs/public/readme/details.png" width="270" alt="A list of questions that open and close"><br><b>Details</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/indicator"><img src="docs/public/readme/indicator.png" width="270" alt="A count on the corner of a button"><br><b>Indicator</b></a></td>
+    <td align="center"><a href="https://pixcss.com/docs/join"><img src="docs/public/readme/join.png" width="270" alt="Three buttons joined in one bar"><br><b>Join</b></a></td>
     <td align="center"><a href="https://pixcss.com/docs/corners"><img src="docs/public/readme/corners.png" width="270" alt="The five border styles"><br><b>Corners</b></a></td>
+  </tr>
+  <tr>
     <td align="center"><a href="https://pixcss.com/docs/frames"><img src="docs/public/readme/frames.png" width="270" alt="Three image frames"><br><b>Frames</b></a></td>
   </tr>
 </table>

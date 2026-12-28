@@ -1,0 +1,47 @@
+/*
+ * <div class="join">
+ *   <button class="btn corner-full">Easy</button>
+ *   <button class="btn corner-full">Normal</button>
+ *   <button class="btn corner-full">Hard</button>
+ * </div>
+ *
+ * Buttons, fields or any framed elements side by side, with one line between
+ * two of them and not two: each item is moved over the border of the one
+ * before it. The item under the pointer, with the focus or holding a checked
+ * radio comes to the front, so its own four lines are whole.
+ *
+ * join-vertical stacks them.
+ *
+ * Made for corner-full and corner-void, whose lines are straight. An item
+ * with corner-round keeps its rounded corners on both sides.
+ *
+ * join is a Tailwind utility: nothing is written to the CSS until it is used,
+ * and it takes variants (md:join). The items are its direct children, reached
+ * through :where(): every rule weighs one class, so a Tailwind class on an
+ * item (ml-0, z-10, static) still wins.
+ */
+@utility join {
+  display: inline-flex;
+  align-items: stretch;
+
+  > :where(*) {
+    position: relative;
+  }
+
+  > :where(:not(:first-child)) {
+    margin-inline-start: calc(var(--pix-border-size) * -1);
+  }
+
+  > :where(:hover, :focus-visible, :focus-within, :has(:checked), .join-active) {
+    z-index: 1;
+  }
+
+  &:where(.join-vertical) {
+    flex-direction: column;
+  }
+
+  &:where(.join-vertical) > :where(:not(:first-child)) {
+    margin-inline-start: 0;
+    margin-top: calc(var(--pix-border-size) * -1);
+  }
+}

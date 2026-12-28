@@ -1,0 +1,149 @@
+/*
+ * <table class="table corner-full bg-white">
+ *   <thead><tr><th>Item</th><th>Price</th></tr></thead>
+ *   <tbody>
+ *     <tr><td>Iron sword</td><td>12</td></tr>
+ *     <tr class="table-active"><td>Oak shield</td><td>8</td></tr>
+ *   </tbody>
+ * </table>
+ *
+ * The header row is a solid band in the table color, with a text that reads
+ * on it; a line separates the rows. table-zebra tints one row out of two,
+ * table-hover the row under the pointer. table-active, or
+ * aria-selected="true", marks a row. Sizes: table-xs, table-sm, table-md,
+ * table-lg. Color: table-blue-500, table-[#D95C40].
+ *
+ * The frame is a corner style on the table (corner-full, corner-void). On a
+ * small screen, put the table in a <div class="overflow-x-auto"> and the
+ * corner style on that div.
+ *
+ * table is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. It is also the name of a utility of Tailwind
+ * (display: table), which stays true here. The rows and the cells are
+ * reached through :where(): every rule weighs one class, so a Tailwind class
+ * on a cell or on a row (text-right, bg-amber-100, px-2) still wins.
+ */
+@utility table {
+  /* defaults, at zero specificity: a color, size or variable class always
+     wins over them, even when table itself comes with a variant */
+  :where(&) {
+    --pix-table-value: --theme(--color-gray-600);
+    /* the text of the header: black or white (see @supports below) */
+    --pix-table-fg: white;
+    --pix-table-line: color-mix(in oklab, var(--pix-table-value) 35%, transparent);
+    --pix-table-stripe: color-mix(in oklab, var(--pix-table-value) 10%, transparent);
+    --pix-table-hover: color-mix(in oklab, var(--pix-table-value) 22%, transparent);
+    --pix-table-padding-x: 1rem;
+    --pix-table-padding-y: 0.75rem;
+    --pix-table-font-size: --theme(--text-sm);
+
+    /* no corner, until a corner style on the table says otherwise (the
+       variables are inherited: a parent with a corner must not count) */
+    --pix-corner-full: 0;
+    --pix-corner-void: 0;
+    --pix-corner-round: 0;
+
+    /* automatic text color of the header, white or black: same rule as .btn */
+    @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
+      --pix-table-fg: oklch(
+        from var(--pix-table-value)
+        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        0
+        h
+      );
+    }
+  }
+
+  width: 100%;
+  /* each cell keeps its own lines: nothing is merged by the browser */
+  border-collapse: separate;
+  border-spacing: 0;
+  /* the lines of corner-full are drawn inside the box, under the cells: keep
+     the cells off them */
+  padding: calc(var(--pix-border-size) * var(--pix-corner-full));
+  font-size: var(--pix-table-font-size);
+  text-align: start;
+
+  :where(th, td) {
+    padding: var(--pix-table-padding-y) var(--pix-table-padding-x);
+    text-align: inherit;
+    vertical-align: middle;
+  }
+
+  :where(thead) :where(th, td) {
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--pix-table-fg);
+    background-color: var(--pix-table-value);
+  }
+
+  /* a line under every row but the last one */
+  :where(tbody) > :where(tr:not(:last-child)) > :where(th, td) {
+    border-bottom: var(--pix-border-size) solid var(--pix-table-line);
+  }
+
+  /* the first column, when it is made of headers */
+  :where(tbody) :where(th) {
+    font-weight: 500;
+  }
+
+  :where(tfoot) :where(th, td) {
+    font-weight: 500;
+    border-top: var(--pix-border-size) solid var(--pix-table-value);
+  }
+
+  :where(caption) {
+    padding: var(--pix-table-padding-y) var(--pix-table-padding-x);
+    caption-side: bottom;
+    font-size: 0.875em;
+    opacity: 0.7;
+  }
+
+  &:where(.table-zebra) :where(tbody) > :where(tr:nth-child(even)) > :where(th, td) {
+    background-color: var(--pix-table-stripe);
+  }
+
+  &:where(.table-hover) :where(tbody) > :where(tr:hover) > :where(th, td) {
+    background-color: var(--pix-table-hover);
+  }
+
+  :where(tbody) > :where(tr.table-active, tr[aria-selected="true"]) > :where(th, td) {
+    background-color: var(--pix-table-hover);
+    box-shadow: inset 0 var(--pix-border-size) var(--pix-table-value), inset 0 calc(var(--pix-border-size) * -1) var(--pix-table-value);
+    border-bottom-color: transparent;
+  }
+}
+
+/*
+ * Sizes are utilities (not nested classes) so variants work: table-sm md:table-md
+ */
+@utility table-xs {
+  --pix-table-padding-x: 0.5rem;
+  --pix-table-padding-y: 0.25rem;
+  --pix-table-font-size: --theme(--text-xs);
+}
+
+@utility table-sm {
+  --pix-table-padding-x: 0.75rem;
+  --pix-table-padding-y: 0.5rem;
+  --pix-table-font-size: --theme(--text-xs);
+}
+
+@utility table-md {
+  --pix-table-padding-x: 1rem;
+  --pix-table-padding-y: 0.75rem;
+  --pix-table-font-size: --theme(--text-sm);
+}
+
+@utility table-lg {
+  --pix-table-padding-x: 1.5rem;
+  --pix-table-padding-y: 1rem;
+  --pix-table-font-size: --theme(--text-base);
+}
+
+@utility table-* {
+  --pix-table-value: --value(--color, [color]);
+  --pix-table-fg: --value(--color-*-content);
+}

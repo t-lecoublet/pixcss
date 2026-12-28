@@ -1,0 +1,46 @@
+/*
+ * <div class="indicator">
+ *   <span class="indicator-item notif notif-red-500">3</span>
+ *   <button class="btn corner-full">Inbox</button>
+ * </div>
+ *
+ * Pins something (a notif, a dot, a kbd) on a corner of something else. The
+ * indicator wraps the two; indicator-item is the one that is pinned. It goes
+ * on the top right corner: indicator-start for the left, indicator-bottom
+ * for the bottom. It sticks out of the corner by --pix-indicator-offset, a
+ * whole number of pixels, so it stays sharp.
+ *
+ * indicator is a Tailwind utility: nothing is written to the CSS until it
+ * is used, and it takes variants. The item is reached through :where(): every
+ * rule weighs one class, so a Tailwind class on it (z-20, top-0) still wins.
+ */
+@utility indicator {
+  /* defaults, at zero specificity: a variable class always wins over them,
+     even when indicator itself comes with a variant */
+  :where(&) {
+    --pix-indicator-offset: calc(var(--pix-border-size) * 3);
+  }
+
+  position: relative;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+
+  > :where(.indicator-item) {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--pix-indicator-offset) * -1);
+    inset-inline-end: calc(var(--pix-indicator-offset) * -1);
+    white-space: nowrap;
+  }
+
+  > :where(.indicator-item.indicator-start) {
+    inset-inline-start: calc(var(--pix-indicator-offset) * -1);
+    inset-inline-end: auto;
+  }
+
+  > :where(.indicator-item.indicator-bottom) {
+    top: auto;
+    bottom: calc(var(--pix-indicator-offset) * -1);
+  }
+}

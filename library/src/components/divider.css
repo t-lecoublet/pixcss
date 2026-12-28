@@ -1,0 +1,91 @@
+/*
+ * <div class="divider">or</div>
+ * <hr class="divider" />
+ * <div class="flex h-10"><span>A</span><div class="divider divider-vertical"></div><span>B</span></div>
+ *
+ * A line one pixel thick, with or without a word in the middle.
+ * divider-start and divider-end put the word at one end. divider-dotted
+ * draws one pixel out of two. divider-vertical makes it stand between two
+ * things that are side by side. The line takes the color of the text,
+ * fainter, or divider-{color} (divider-red-500, divider-[#D95C40]).
+ *
+ * divider is a Tailwind utility: nothing is written to the CSS until it is
+ * used, and it takes variants. The other names are read by it. Every rule
+ * weighs one class and one pseudo-element (the names are written with
+ * :where()); with equal weights the order of the rules below decides.
+ */
+@utility divider {
+  /* defaults, at zero specificity: a color or variable class always wins
+     over them, even when divider itself comes with a variant */
+  :where(&) {
+    --pix-divider-value: currentColor;
+    --pix-divider-opacity: 0.35;
+    --pix-divider-pixel: var(--pix-border-size);
+    /* room around it, along the direction things are laid out in */
+    --pix-divider-margin: 1rem;
+  }
+
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.75rem;
+  /* an <hr> has a border and a height of its own */
+  height: auto;
+  margin: var(--pix-divider-margin) 0;
+  border: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 0;
+    height: var(--pix-divider-pixel);
+    opacity: var(--pix-divider-opacity);
+    background-color: var(--pix-divider-value);
+  }
+
+  /* no word: one line, without a hole in the middle */
+  &:where(:empty) {
+    gap: 0;
+  }
+
+  &:where(.divider-start)::before,
+  &:where(.divider-end)::after {
+    display: none;
+  }
+
+  /* one pixel out of two */
+  &:where(.divider-dotted)::before,
+  &:where(.divider-dotted)::after {
+    background-color: transparent;
+    background-image: linear-gradient(90deg, var(--pix-divider-value) 50%, transparent 0);
+    background-size: calc(var(--pix-divider-pixel) * 2) 100%;
+  }
+
+  &:where(.divider-vertical) {
+    flex-direction: column;
+    margin: 0 var(--pix-divider-margin);
+  }
+
+  &:where(.divider-vertical)::before,
+  &:where(.divider-vertical)::after {
+    width: var(--pix-divider-pixel);
+    height: auto;
+  }
+
+  &:where(.divider-vertical.divider-dotted)::before,
+  &:where(.divider-vertical.divider-dotted)::after {
+    background-image: linear-gradient(var(--pix-divider-value) 50%, transparent 0);
+    background-size: 100% calc(var(--pix-divider-pixel) * 2);
+  }
+}
+
+@utility divider-* {
+  --pix-divider-value: --value(--color, [color]);
+  --pix-divider-opacity: 1;
+}

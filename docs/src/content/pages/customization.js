@@ -215,6 +215,7 @@ export default {
       id: 'reference',
       title: 'Variable reference',
       items: [
+        p(`Each component page ends with a Reference section that lists its own variables (<code>--pix-menu-value</code>, <code>--pix-modal-backdrop</code>, <code>--pix-rating-shape</code>...). The tables below hold the global ones and those of the first components.`),
         p(`Global variables, read by every component:`),
         table(
           ['Variable', 'Default', 'Role'],

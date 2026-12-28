@@ -5,7 +5,9 @@ const chevron = `<svg class="w-3 h-2 absolute right-4 pointer-events-none" viewB
 export default {
   slug: 'recipe-forms',
   title: 'Form controls',
-  lead: `<p>The library ships buttons, inputs, toggles, checkboxes and radios.
+  lead: `<p>The library ships buttons, inputs, toggles, checkboxes, radios,
+    <a href="/docs/range">ranges</a>, <a href="/docs/rating">ratings</a>,
+    <a href="/docs/fieldset">fieldsets</a> and <a href="/docs/join">joined groups</a>.
     Selects, text areas and whole forms are a few classes away: these recipes
     build them from the components, <code>corner-*</code> borders and plain
     Tailwind. Copy them as they are.</p>`,
