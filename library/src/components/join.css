@@ -23,9 +23,20 @@
 @utility join {
   display: inline-flex;
   align-items: stretch;
+  /* never wider than the place it is in: see the fields below. (Next to
+     something else in a flex row it keeps its full width, like any flex
+     item: min-w-0 on the join lets it give way there too.) */
+  max-width: 100%;
 
   > :where(*) {
     position: relative;
+  }
+
+  /* when the row is too wide, a field gives way and a button keeps its text:
+     a flex item is as wide as its content at least, and the content of a
+     field is its full default width */
+  > :where(.input, [class*=":input"]) {
+    min-width: 0;
   }
 
   > :where(:not(:first-child)) {

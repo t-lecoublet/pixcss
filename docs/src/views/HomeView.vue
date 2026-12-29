@@ -3,9 +3,9 @@ import MainComponent from '@/components/home/MainComponent.vue'
 import HeaderComponent from '@/components/home/HeaderComponent.vue'
 import FooterComponent from '@/components/home/FooterComponent.vue'
 import { onMounted } from 'vue'
-import { setHead, siteDescription } from '@/head'
+import { setHead, homeHead } from '@/head'
 
-onMounted(() => setHead('PIX CSS - Pixelart CSS library for Tailwind 4', siteDescription))
+onMounted(() => setHead(homeHead()))
 </script>
 
 <template>

@@ -1,0 +1,31 @@
+# PIX CSS site on Apache (the file is copied to the root of the built site).
+#
+# The build writes one HTML file per page in pages/: pages/docs/button.html
+# for /docs/button (see tools/seo.mjs). These rules make Apache answer the
+# address with that file, so that a search engine gets the title, the
+# description and the text of each page without running a script, and an
+# address with nothing behind it gets a real 404.
+#
+# Only mod_rewrite and ErrorDocument are used. Before replacing a .htaccess
+# already on the server, copy over what it holds besides its own rewrite
+# rules (a redirect to https, for instance).
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # /docs is the first page of the documentation
+  RewriteRule ^docs/?$ /docs/getting-started [R=301,L]
+
+  # one address per page: no "index.html", no file name, no slash at the end
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+pages/(.+)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+  RewriteRule ^(docs/[^.]+)/$ /$1 [R=301,L]
+
+  # /docs/button is answered with the file pages/docs/button.html
+  # (no such file: the 404 page above)
+  RewriteRule ^(docs/[^.]+)$ /pages/$1.html [L]
+</IfModule>

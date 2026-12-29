@@ -34,7 +34,8 @@
     --pix-dock-hover: color-mix(in oklab, var(--pix-dock-value), black 12%);
     /* the frame around the current slot */
     --pix-dock-select: white;
-    /* the text and the icons: black or white (see @supports below) */
+    /* the text and the icons: black or white, the one that reads best on a
+       slot (see @supports below) */
     --pix-dock-fg: black;
     --pix-dock-size: 3.5rem;
     --pix-dock-font-size: 0.625rem;
@@ -46,10 +47,15 @@
     --pix-corner-void: 0;
     --pix-corner-round: 0;
 
+    /* Not --pix-contrast-threshold: 0.72 is made for the color of a button.
+       A slot is the plate with 30% black, so its lightness stops at 0.70 and
+       the text stayed white on every plate, white included. 0.57 is where
+       black starts to have more contrast than white, and the labels are
+       small: they need the better of the two. */
     @supports (color: oklch(from white clamp(0, (0.5 - l) * 1000, 1) 0 h)) {
       --pix-dock-fg: oklch(
         from var(--pix-dock-slot)
-        clamp(0, (var(--pix-contrast-threshold, 0.72) - l) * 1000, 1)
+        clamp(0, (0.57 - l) * 1000, 1)
         0
         h
       );

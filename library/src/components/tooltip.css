@@ -2,6 +2,8 @@
  * <div data-tip="Hello" class="tooltip tooltip-top">...</div>
  * (the former tooltip-content="Hello" attribute is still read)
  * Position: tooltip-top (default) | tooltip-right | tooltip-bottom | tooltip-left
+ * Align:    tooltip-start | tooltip-end, above and below: the bubble begins or ends
+ *           at the edge of the element (centered by default)
  * State:    hover or keyboard focus inside, or force with tooltip-open / tooltip-hide
  * Font:     tooltip-font-cube | tooltip-font-cube-bold | tooltip-font-cube-mono
  * Colors:   tooltip-{color} (= tooltip-bg-{color}), tooltip-text-{color}, tooltip-border-{color}
@@ -52,9 +54,20 @@
     position: absolute;
     visibility: hidden;
     opacity: 0;
+    /* closed, the bubble is a point on the edge of the element (see
+       transform-origin below): a hidden box still counts in the width of the
+       page, and a bubble near the right edge made the page scroll sideways.
+       It is shrunk once the fade is over, and comes back at once.
+       min-height changes at the same time and shows nothing: Chrome 111
+       measures the page one change late when only a transform changes on a
+       box in a line of text, and a size makes it lay the bubble out again. */
+    scale: 0;
+    min-height: 0;
     transition:
       opacity 0.2s ease,
-      visibility 0.2s ease;
+      visibility 0.2s ease,
+      scale 0s 0.2s,
+      min-height 0s 0.2s;
     pointer-events: none;
     z-index: var(--pix-tlp-z-index);
   }
@@ -117,12 +130,16 @@
     bottom: calc(100% + 2 * var(--pix-border-size));
     left: 50%;
     transform: translateX(-50%);
+    /* where the closed bubble shrinks to: the middle of the edge it is on
+       (--pix-tlp-origin-x is set by tooltip-start and tooltip-end below) */
+    transform-origin: var(--pix-tlp-origin-x, 0) calc(100% + 2 * var(--pix-border-size));
   }
 
   &::after {
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
+    transform-origin: 0 100%;
     width: calc(3 * var(--pix-border-size));
     height: calc(2 * var(--pix-border-size));
     clip-path: polygon(0 0, 100% 0, 100% 50%, calc(200% / 3) 50%, calc(200% / 3) 100%, calc(100% / 3) 100%, calc(100% / 3) 50%, 0 50%);
@@ -131,12 +148,48 @@
   &:where(.tooltip-bottom)::before {
     top: calc(100% + 2 * var(--pix-border-size));
     bottom: auto;
+    transform-origin: var(--pix-tlp-origin-x, 0) calc(-2 * var(--pix-border-size));
   }
 
   &:where(.tooltip-bottom)::after {
     top: 100%;
     bottom: auto;
+    transform-origin: 0 0;
     clip-path: polygon(calc(100% / 3) 0, calc(200% / 3) 0, calc(200% / 3) 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, calc(100% / 3) 50%);
+  }
+
+  /*
+   * Above or below, the bubble is centered on the element. tooltip-start
+   * makes it begin at the left edge of the element and grow to the right,
+   * tooltip-end makes it end at the right edge and grow to the left (the
+   * other way round in a right-to-left page): for an element near an edge of
+   * the screen, where a centered bubble would be cut. The arrow stays on the
+   * middle of the element; under a very small element the bubble starts four
+   * pixels before the middle, so that the arrow is on its flat edge.
+   * The closed bubble shrinks to a point four pixels in, still on the element.
+   */
+  &:where(.tooltip-start:not(.tooltip-left, .tooltip-right))::before {
+    left: auto;
+    inset-inline-start: min(0px, 50% - 4 * var(--pix-border-size));
+    transform: none;
+    --pix-tlp-origin-x: calc(4 * var(--pix-border-size));
+  }
+
+  &:where(.tooltip-end:not(.tooltip-left, .tooltip-right))::before {
+    left: auto;
+    inset-inline-end: min(0px, 50% - 4 * var(--pix-border-size));
+    transform: none;
+    --pix-tlp-origin-x: calc(100% - 4 * var(--pix-border-size));
+  }
+
+  /* right to left: the bubble is on the other side, its closed point too.
+     (Chrome before 120 does not read :dir() and keeps the point above.) */
+  &:where(.tooltip-start:not(.tooltip-left, .tooltip-right):dir(rtl))::before {
+    --pix-tlp-origin-x: calc(100% - 4 * var(--pix-border-size));
+  }
+
+  &:where(.tooltip-end:not(.tooltip-left, .tooltip-right):dir(rtl))::before {
+    --pix-tlp-origin-x: calc(4 * var(--pix-border-size));
   }
 
   &:where(.tooltip-left)::before {
@@ -145,6 +198,7 @@
     left: auto;
     right: calc(100% + 2 * var(--pix-border-size));
     transform: translateY(-50%);
+    transform-origin: calc(100% + 2 * var(--pix-border-size)) 0;
   }
 
   &:where(.tooltip-left)::after {
@@ -153,6 +207,7 @@
     left: auto;
     right: 100%;
     transform: translateY(-50%);
+    transform-origin: 100% 0;
     width: calc(2 * var(--pix-border-size));
     height: calc(3 * var(--pix-border-size));
     clip-path: polygon(0 0, 50% 0, 50% calc(100% / 3), 100% calc(100% / 3), 100% calc(200% / 3), 50% calc(200% / 3), 50% 100%, 0 100%);
@@ -164,6 +219,7 @@
     left: calc(100% + 2 * var(--pix-border-size));
     right: auto;
     transform: translateY(-50%);
+    transform-origin: calc(-2 * var(--pix-border-size)) 0;
   }
 
   &:where(.tooltip-right)::after {
@@ -172,6 +228,7 @@
     left: 100%;
     right: auto;
     transform: translateY(-50%);
+    transform-origin: 0 0;
     width: calc(2 * var(--pix-border-size));
     height: calc(3 * var(--pix-border-size));
     clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%, 50% calc(200% / 3), 0 calc(200% / 3), 0 calc(100% / 3), 50% calc(100% / 3));
@@ -187,12 +244,17 @@
   &:where(:hover, :focus-visible, :has(:focus-visible), .tooltip-open)::after {
     visibility: visible;
     opacity: 1;
+    scale: 1;
+    min-height: 1px;
+    transition-delay: 0s;
   }
 
   &:where(.tooltip-hide)::before,
   &:where(.tooltip-hide)::after {
     visibility: hidden;
     opacity: 0;
+    scale: 0;
+    min-height: 0;
   }
 
   /* without relative color support the outline stays black: fix the black

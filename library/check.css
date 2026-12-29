@@ -9,7 +9,7 @@
 @source inline("btn btn-red-500 btn-[#ff00ff] btn-outline btn-square corner-full corner-void corner-round corner-round-2 corner-round-3 corner-round-4 corner-round-5 md:corner-round-4 corner-reverse active:corner-reverse md:hover:corner-reverse corner-reverse-x corner-reverse-y hover:corner-reverse-x corner-[#421220] corner-top-blue-500 corner-tl-white corner-tr-[#fff] corner-br-zinc-600 corner-bl-primary corner-tl-transparent corner-br-current hover:corner-tl-red-500");
 @source inline("toggle-switch toggle-horizontal toggle-classic toggle-sm toggle-blue-500 notif notif-shadow notif-lime-500 input input-lg");
 @source inline("btn-xs btn-sm md:btn-md btn-lg input-xs input-sm sm:input-md");
-@source inline("tooltip tooltip-left tooltip-open tooltip-hide tooltip-bg-orange-500 tooltip-text-white tooltip-border-purple-600 tooltip-font-cube tooltip-cube-font");
+@source inline("tooltip tooltip-left tooltip-start tooltip-end tooltip-open tooltip-hide tooltip-bg-orange-500 tooltip-text-white tooltip-border-purple-600 tooltip-font-cube tooltip-cube-font");
 @source inline("card card-expo card-image card-content card-title card-tag card-red-500 hover:card-[#421220] code code-[#e15f40] md:code-sky-600");
 @source inline("sidebar sidebar-side sidebar-right sidebar-open sidebar-static details");
 @source inline("border-custom border-custom-golden border-custom-diamonds border-custom-planks border-custom-wood border-custom-blue before:border-image-width-[30px]");

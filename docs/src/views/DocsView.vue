@@ -6,16 +6,13 @@ import DocsNav from '@/components/docs/DocsNav.vue';
 import DocPage from '@/components/docs/DocPage.vue';
 import PixelIcon from '@/components/icons/PixelIcon.vue';
 import { findPage } from '@/content';
-import { setHead, siteDescription } from '@/head';
+import { setHead, pageHead, missingHead } from '@/head';
 
 const route = useRoute();
 const page = computed(() => findPage(route.params.slug));
 
-// tab title and description follow the page
-watchEffect(() => {
-  const text = page.value?.lead?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  setHead(page.value ? `${page.value.title} - PIX CSS` : 'Page not found - PIX CSS', text || siteDescription);
-});
+// the tab title, the description and the other tags of the <head> follow the page
+watchEffect(() => setHead(page.value ? pageHead(page.value) : missingHead()));
 
 // the mobile menu is the library's own sidebar: a checkbox, closed on navigation
 const menuOpen = ref(false);

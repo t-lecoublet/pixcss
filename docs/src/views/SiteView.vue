@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, watchEffect } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import { findSite, siteNeighbours } from '@/content/sites';
-import { setHead, siteDescription } from '@/head';
+import { setHead, siteHead, missingHead } from '@/head';
 
 /*
  * One example site, alone in the page: /docs/sites/<slug>. The site is the
@@ -17,12 +17,7 @@ const site = computed(() => findSite(route.params.site));
 const around = computed(() => (site.value ? siteNeighbours(site.value.slug) : null));
 const embed = computed(() => route.query.embed);
 
-watchEffect(() => {
-  setHead(
-    site.value ? `${site.value.name} - example site - PIX CSS` : 'Page not found - PIX CSS',
-    site.value?.about || siteDescription,
-  );
-});
+watchEffect(() => setHead(site.value ? siteHead(site.value) : missingHead()));
 
 // a thumbnail is a picture of the top of the page: no scroll bar in it
 watchEffect(() => {

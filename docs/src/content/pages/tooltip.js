@@ -42,6 +42,25 @@ export default {
       ],
     },
     {
+      id: 'edges',
+      title: 'Near an edge',
+      items: [
+        p(`Above and below, the bubble is centered on the element: next to the left or right edge of the screen, half of it would be cut. <code>tooltip-start</code> makes the bubble begin at the left edge of the element, <code>tooltip-end</code> makes it end at the right edge. The arrow stays on the middle of the element.`),
+        ex(
+          `<div class="flex w-full justify-between">
+  <div class="tooltip tooltip-start tooltip-open" data-tip="Begins here and grows to the right">
+    <span class="notif normal-case">tooltip-start</span>
+  </div>
+  <div class="tooltip tooltip-bottom tooltip-end tooltip-open" data-tip="Grows to the left and ends here">
+    <span class="notif normal-case">tooltip-end</span>
+  </div>
+</div>`,
+          { stage: 'py-16' },
+        ),
+        p(`On the left and right sides of the page, <code>tooltip-right</code> and <code>tooltip-left</code> do the same job: pick the one that points inwards. In a page written from right to left, start and end are swapped.`),
+      ],
+    },
+    {
       id: 'state',
       title: 'Open and hide',
       items: [
@@ -133,7 +152,7 @@ export default {
 </div>`,
           { stage: 'flex-col gap-28 pt-6 pb-24' },
         ),
-        note(`The bubble is drawn by CSS alone: it cannot tell when it reaches the edge of the screen. Near an edge, pick the position that points inwards (<code>tooltip-right</code> on the left side of the page, and so on). A screen reader does not read the bubble either: when the tip is the only label of a control, repeat it in <code>aria-label</code>.`),
+        note(`The bubble is drawn by CSS alone: it cannot tell when it reaches the edge of the screen. Near an edge, pick the position or the alignment that points inwards, see <a href="#edges">Near an edge</a>. A screen reader does not read the bubble either: when the tip is the only label of a control, repeat it in <code>aria-label</code>.`),
       ],
     },
     {
@@ -145,6 +164,7 @@ export default {
           [
             ['tooltip', 'base class, on the wrapper'],
             ['tooltip-top / -right / -bottom / -left', 'position, top by default'],
+            ['tooltip-start / tooltip-end', 'above and below: the bubble begins / ends at the edge of the element, centered by default'],
             ['tooltip-open / tooltip-hide', 'force visible / force hidden'],
             ['data-tip="..."', 'attribute: the text of the bubble'],
             ['tooltip-{color}', 'bubble color, with automatic text color'],

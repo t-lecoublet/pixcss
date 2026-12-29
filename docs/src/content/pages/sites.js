@@ -5,8 +5,8 @@ export default {
   slug: 'sites',
   title: 'Example sites',
   lead: `<p>Whole landing pages made with the library, each for another public and in
-    another style: a game, a game server, a bakery, a developer tool, a game jam and
-    a portfolio. Pick one, try it at the width of a phone, open it in full page and
+    another style: a game, a sailing school, a bakery, a developer tool, a game server,
+    a game jam, a desktop app and a portfolio. Pick one, try it at the width of a phone, open it in full page and
     copy what you need.</p>`,
   sections: [
     {
@@ -14,7 +14,7 @@ export default {
       title: 'The sites',
       items: [
         p(`Every site is plain HTML with Tailwind utilities and the classes of the library:
-          no JavaScript of its own. Menus, tabs, price switches and accordions are checkboxes,
+          no JavaScript of its own. Menus, tabs, dialogs, price switches and accordions are checkboxes,
           radio buttons and <code>details</code>. The preview below is the real page, not a picture.`),
         siteExplorer(sites),
       ],
@@ -34,7 +34,8 @@ export default {
           <code>--pix-color-*</code> variables, and the thickness of the lines from
           <code>--pix-border-size</code>: see <a href="/docs/customization">Customization</a>.`),
         note(`The names, people, prices and reviews of these sites are invented, and the pictures
-          are drawn for them by a script of the documentation (<code>docs/tools/site-art.mjs</code>).
+          are drawn for them by scripts of the documentation (<code>docs/tools/site-art.mjs</code> and the
+          <code>site-art-*.mjs</code> files next to it).
           Links and forms lead nowhere.`),
       ],
     },

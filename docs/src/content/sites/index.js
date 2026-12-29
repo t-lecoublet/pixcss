@@ -6,7 +6,8 @@
  *   uses             slugs of the doc pages of the components it is made of
  *   theme            its @theme: CSS variables, applied to the page as they are
  *   html             the page: plain HTML with the classes of the library
- * The pictures are the SVG files of public/sites, drawn by tools/site-art.mjs.
+ * The pictures are the SVG files of public/sites, drawn by tools/site-art.mjs
+ * and the site-art-<site>.mjs files next to it.
  */
 import emberfall from './emberfall';
 import blockhaven from './blockhaven';
@@ -14,8 +15,10 @@ import pixelAndCrumb from './pixel-and-crumb';
 import nori from './nori';
 import neonJam from './neon-jam';
 import marlowFinch from './marlow-finch';
+import saltwind from './saltwind';
+import tilewright from './tilewright';
 
-export const sites = [emberfall, blockhaven, pixelAndCrumb, nori, neonJam, marlowFinch];
+export const sites = [emberfall, saltwind, pixelAndCrumb, nori, blockhaven, neonJam, tilewright, marlowFinch];
 
 export const findSite = (slug) => sites.find((site) => site.slug === slug);
 

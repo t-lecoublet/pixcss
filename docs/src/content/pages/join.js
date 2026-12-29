@@ -30,6 +30,7 @@ export default {
   <button class="btn btn-[#3c8527] corner-full">Generate</button>
 </div>`,
         ),
+        p(`A join is never wider than the place it is in. When the row gets too wide, on a phone for instance, the field gets narrower and the button keeps its text. Next to something else in a flex row, a join keeps its full width like any flex item: add <code>min-w-0</code> to it there.`),
       ],
     },
     {

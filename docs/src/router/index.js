@@ -41,4 +41,13 @@ const router = createRouter({
   },
 });
 
+/* The build writes one HTML file per page (pages/docs/button.html, see
+   tools/seo.mjs) and the server answers /docs/button with it. Opened by its
+   file name, or with a slash at the end, it is still /docs/button. */
+router.beforeEach((to) => {
+  const path = to.path.replace(/^\/pages(\/.+)\.html$/, '$1').replace(/\/index\.html$/, '/');
+  const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (clean !== to.path) return { path: clean || '/', query: to.query, hash: to.hash, replace: true };
+});
+
 export default router;
