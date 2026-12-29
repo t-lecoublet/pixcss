@@ -212,8 +212,7 @@ the sections above are enough.
 | --- | --- |
 | [`library/`](library/) | The package published as `pixcss`: `index.css` and one file per component in `src/components/`. See its [README](library/README.md). |
 | [`docs/`](docs/) | The site, [pixcss.com](https://pixcss.com): home page and documentation (Vue 3, Vite). Each documentation page is a data file in `docs/src/content/pages/`. |
-| [`bin/`](bin/) | A playground: one page with every component, to check a change by eye. |
-| [`fonts/`](fonts/) | The pixel fonts used by the site and the playground. They are not in the package; see its [README](fonts/README.md). |
+| [`fonts/`](fonts/) | The pixel fonts used by the site. They are not in the package; see its [README](fonts/README.md). |
 | [`docker/`](docker/) | The development setup. |
 
 ### Run it
@@ -222,11 +221,10 @@ the sections above are enough.
 docker compose -f ./docker/docker-compose.yml up --build
 ```
 
-- playground: http://localhost:5173
-- site and documentation: http://localhost:5174
+The site and its documentation are then on http://localhost:5174.
 
-The two apps do not copy the library: Docker mounts `library/` and `fonts/`
-inside each of them, so a change to a component shows up at once.
+The site does not copy the library: Docker mounts `library/` and `fonts/`
+inside it, so a change to a component shows up at once.
 
 ### Check the library
 
@@ -257,7 +255,3 @@ node tools/corner-round.mjs
 They are in `docs/public/readme/`, so the site serves them too and the package
 README can show them. `library/LICENCE.md` is a copy of the licence for the npm
 package: `npm pack` and `npm publish` refresh it.
-
-### What is planned
-
-See [TODO.md](TODO.md).
